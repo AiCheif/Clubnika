@@ -49,8 +49,12 @@
       const link = make('a','performance-link');
       link.href = `https://www.youtube.com/watch?v=${entry.videoId}&t=${entry.seconds}s`;
       link.target = '_blank'; link.rel = 'noopener noreferrer';
-      link.setAttribute('aria-label', `${group.song}: смотреть исполнение ${date}, ${entry.time}`);
-      link.title = `${date} · ${entry.time}`;
+      link.dataset.videoId = entry.videoId;
+      link.dataset.start = String(entry.seconds);
+      link.dataset.videoTitle = `${group.song} — ${group.artist}`;
+      link.dataset.videoMeta = `Эфир от ${date}`;
+      link.setAttribute('aria-label', `${group.song}: смотреть исполнение (${date})`);
+      link.title = date;
       const preview = make('span','performance-preview');
       const image = make('img'); image.alt = ''; image.loading = 'lazy'; image.decoding = 'async';
       const fallback = `https://i.ytimg.com/vi/${entry.videoId}/hqdefault.jpg`;
@@ -59,8 +63,7 @@
         else image.hidden = true;
       });
       image.src = entry.cover;
-      const play = make('span','performance-play','▶'); play.setAttribute('aria-hidden','true');
-      preview.append(image,play,make('span','performance-time',entry.time));
+      preview.append(image);
       link.append(preview,make('span','performance-entry-date',date));
       fragment.append(link);
     }
@@ -125,7 +128,7 @@
           const searchable = normalize([item.song,item.artist,item.sourceSong,item.sourceArtist].filter(Boolean).join(' '));
           if (searchable && !group.searchKey.includes(searchable)) group.searchKey += ` ${searchable}`;
           if (group.entries.some(entry=>entry.videoId===stream.videoId && entry.seconds===item.seconds)) continue;
-          group.entries.push({videoId:stream.videoId,date,seconds:item.seconds,time:item.time,cover});
+          group.entries.push({videoId:stream.videoId,date,seconds:item.seconds,cover});
           group.latest = Math.max(group.latest,date ? Date.parse(date) : 0);
         }
       }

@@ -22,6 +22,10 @@
     link.href = `https://www.youtube.com/shorts/${item.id}`;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
+    link.dataset.videoId = item.id;
+    link.dataset.videoType = 'short';
+    link.dataset.videoTitle = item.song || item.title;
+    link.dataset.videoMeta = category(item);
     const preview = make('span', 'short-preview');
     const img = make('img');
     const fallback = `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`;
@@ -29,9 +33,7 @@
     img.addEventListener('error', () => { if (img.src !== fallback) img.src = fallback; }, {once: true});
     img.alt = '';
     img.loading = 'lazy';
-    const play = make('span', 'short-play', '▶');
-    play.setAttribute('aria-hidden', 'true');
-    preview.append(img, make('span', 'short-badge', 'Shorts'), play);
+    preview.append(img, make('span', 'short-badge', 'Shorts'));
     const copy = make('span', 'short-copy');
     copy.append(make('span', 'short-category', category(item)), make('strong', '', item.song || item.title));
     if (item.song) copy.append(make('span', 'short-category', item.title));

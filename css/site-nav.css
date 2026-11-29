@@ -8,6 +8,7 @@
   padding: 10px 0;
   gap: 16px;
 }
+.top .nav.wrap { width: min(1480px, calc(100% - 40px)); }
 
 .top .site-nav {
   gap: 4px;
@@ -67,6 +68,26 @@
   }
 }
 
+/* Приоритетная навигация: ширина строки независима от количества пунктов. */
+.top .site-nav-actions { display: flex; flex: 1 1 0; min-width: 0; align-items: center; justify-content: flex-end; gap: 4px; }
+.top .site-nav-primary { display: flex; flex: 0 1 auto; min-width: 0; gap: 4px; flex-wrap: nowrap; }
+.top .site-nav-primary[hidden], .top .site-menu[hidden] { display: none; }
+.top .site-nav-primary a, .top .site-nav-primary a:first-child { width: auto; flex: 0 0 auto; padding: 7px 9px; white-space: nowrap; min-height: 38px; font-size: 13px; gap: 4px; }
+.top .site-nav-primary .nav-icon { display: none; }
+.top .site-menu { flex: 0 0 auto; }
+.top .site-menu > summary { display: flex; align-items: center; gap: 6px; min-height: 38px; padding: 7px 10px; white-space: nowrap; }
+.top .site-menu:not([open]) > .site-nav-overflow { display: none; }
+.top .site-menu[open] > .site-nav-overflow { position: absolute; top: calc(100% + 8px); right: 0; display: grid; min-width: 215px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 90px); overflow-y: auto; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 12px 35px #0005; z-index: 20; }
+.top .site-nav-overflow a, .top .site-nav-overflow a:first-child { width: 100%; min-height: 44px; padding: 10px 12px; gap: 10px; font-size: 14px; }
+.top .site-nav-overflow .nav-icon { display: block; width: 18px; height: 18px; flex: 0 0 18px; }
+.top .site-nav .site-nav-premiere { color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--panel)); font-weight: 750; text-shadow: 0 0 12px color-mix(in srgb, var(--gold) 30%, transparent); }
+@media (max-width: 740px) {
+  .top .nav.wrap { width: calc(100% - 24px); gap: 8px; }
+  .top .site-menu > summary { min-height: 44px; padding: 8px 11px; }
+  .top .site-menu > summary span { display: none; }
+  .top .site-nav-primary a, .top .site-nav-primary a:first-child { padding: 7px 6px; font-size: 12px; min-height: 44px; }
+}
+
 /* Верхняя панель остаётся на экране, кроме каталога песен на телефоне. */
 html.site-header-ready { scroll-padding-top: 80px; }
 .top[data-page] { position: sticky; top: 0; }
@@ -91,11 +112,9 @@ html.site-header-ready { scroll-padding-top: 80px; }
 .site-settings-controls { display: grid; gap: 8px; }
 .site-settings-controls label { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); font-size: 13px; }
 .site-settings-controls select { min-width: 0; width: 148px; max-width: 65%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; }
-@media (max-width: 1050px) {
-  .top .site-settings-trigger { width: 100%; min-height: 44px; justify-content: flex-start; padding: 10px 12px; color: var(--text); font-size: 14px; }
-  .site-settings-trigger span { display: inline; }
-  .site-settings-trigger svg { width: 18px; height: 18px; color: var(--gold); }
-}
+.top .site-nav-overflow .site-settings-trigger { width: 100%; min-height: 44px; justify-content: flex-start; padding: 10px 12px; color: var(--text); font-size: 14px; }
+.site-nav-overflow .site-settings-trigger span { display: inline; }
+.site-nav-overflow .site-settings-trigger svg { width: 18px; height: 18px; color: var(--gold); }
 @media (max-width: 740px) {
   .top[data-page="songs.html"] { position: relative; top: auto; }
   html.site-song-page { scroll-padding-top: 20px; }

@@ -12,20 +12,75 @@
   document.documentElement.classList.toggle('site-song-page',page==='songs.html');
   const active=header.querySelectorAll('.site-nav a');
   for(const item of active)if(item.getAttribute('href')===page)item.setAttribute('aria-current','page');
-  const mq=matchMedia('(max-width:1050px)');
   const nav=header.querySelector('.site-nav');
+  const order=['index.html','release.html','songs.html','originals.html','shorts.html','news.html','signs.html','about.html','support.html'];
+  const priority=['release.html','songs.html','originals.html','shorts.html','news.html','signs.html','about.html','support.html','index.html'];
+  const links=order.map(href=>nav.querySelector(`a[href="${href}"]`)).filter(Boolean);
+  const premiere=links.find(link=>link.getAttribute('href')==='release.html');
+  if(premiere){premiere.classList.add('site-nav-premiere');premiere.querySelector('span').textContent='✦ Премьера';}
+  nav.classList.add('site-nav-overflow');
+  nav.setAttribute('aria-label','Дополнительные разделы');
+  menu.open=false;
+  const actions=document.createElement('div');
+  actions.className='site-nav-actions';
+  menu.before(actions);
+  const primary=document.createElement('nav');
+  primary.className='site-nav site-nav-primary';
+  primary.setAttribute('aria-label','Главная навигация');
+  actions.append(primary,menu);
   nav.insertAdjacentHTML('beforeend',`<button type="button" class="site-settings-trigger" id="site-settings-trigger" aria-label="Настройки сайта" title="Настройки сайта" aria-expanded="false" aria-controls="site-settings-panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 2.8 2.2 1.3 2.8-.8 2 3.5-2.1 2v2.4l2.1 2-2 3.5-2.8-.8-2.2 1.3L14 22h-4l-.7-2.8-2.2-1.3-2.8.8-2-3.5 2.1-2v-2.4l-2.1-2 2-3.5 2.8.8 2.2-1.3z"/><circle cx="12" cy="12" r="3"/></svg><span>Настройки</span></button>`);
   header.querySelector('.nav').insertAdjacentHTML('beforeend',`<div class="site-settings-panel" id="site-settings-panel" hidden><div class="site-settings-heading"><strong>Настройки сайта</strong><button type="button" class="site-settings-close" aria-label="Закрыть настройки">×</button></div><div class="site-settings-controls"><label class="theme-picker" for="theme-picker"><span>Тема</span><select id="theme-picker" aria-label="Тема сайта"><option value="scarlet">Алое золото</option><option value="berry">Клубничная</option><option value="winter">Зимняя сказка</option><option value="lavender">Лавандовая</option><option value="honey">Медовая</option><option value="lime">Лаймовая</option><option value="coral">Коралловая</option></select></label><label class="mascot-picker" for="mascot-picker"><span>Маскот</span><select id="mascot-picker" aria-label="Выбор маскота"><option value="off">Откл.</option><option value="default">Казачок</option><option value="second">Красавица</option></select></label></div></div>`);
   const settings=header.querySelector('#site-settings-panel');
   const gear=header.querySelector('#site-settings-trigger');
-  const setSettingsOpen=open=>{settings.hidden=!open;gear.setAttribute('aria-expanded',String(open));if(open&&mq.matches)menu.open=false;};
+  const summary=menu.querySelector('summary');
+  const phone=matchMedia('(max-width:740px)');
+  const settingsFocus=()=>nav.contains(gear)?summary:gear;
+  const setSettingsOpen=open=>{settings.hidden=!open;gear.setAttribute('aria-expanded',String(open));if(open)menu.open=false;};
   gear.addEventListener('click',()=>{const open=settings.hidden;setSettingsOpen(open);if(open)settings.querySelector('select').focus();});
-  settings.querySelector('.site-settings-close').addEventListener('click',()=>{setSettingsOpen(false);(mq.matches?menu.querySelector('summary'):gear).focus();});
-  const sync=()=>{menu.open=!mq.matches;setSettingsOpen(false);};
-  sync();
-  mq.addEventListener?.('change',sync);
-  document.addEventListener('click',e=>{if(mq.matches&&menu.open&&!menu.contains(e.target))menu.open=false;if(!settings.hidden&&!settings.contains(e.target)&&!gear.contains(e.target))setSettingsOpen(false);});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!settings.hidden){setSettingsOpen(false);(mq.matches?menu.querySelector('summary'):gear).focus();}});
+  settings.querySelector('.site-settings-close').addEventListener('click',()=>{setSettingsOpen(false);settingsFocus().focus();});
+  const layout=()=>{
+    const wasOpen=menu.open;
+    const gearInMenu=phone.matches;
+    // Измеряем реальные размеры пунктов при текущем шрифте и доступной ширине.
+    primary.hidden=false;
+    primary.append(...links);
+    actions.append(gear);
+    menu.hidden=false;
+    const gap=parseFloat(getComputedStyle(primary).columnGap)||0;
+    const groupGap=parseFloat(getComputedStyle(actions).columnGap)||0;
+    const width=actions.getBoundingClientRect().width;
+    const gearWidth=gear.getBoundingClientRect().width;
+    const menuWidth=summary.getBoundingClientRect().width;
+    const sizes=new Map(links.map(link=>[link,link.getBoundingClientRect().width]));
+    const fullWidth=links.reduce((total,link)=>total+sizes.get(link),0)+gap*Math.max(0,links.length-1)+gearWidth+groupGap;
+    const visible=new Set();
+    if(!gearInMenu&&fullWidth<=width-1){links.forEach(link=>visible.add(link));}
+    else{
+      let remaining=width-menuWidth-groupGap-(gearInMenu?0:gearWidth+groupGap)-1;
+      for(const href of priority){
+        const link=links.find(item=>item.getAttribute('href')===href);
+        if(!link)continue;
+        const cost=sizes.get(link)+(visible.size?gap:0);
+        if(cost>remaining)break;
+        visible.add(link);remaining-=cost;
+      }
+    }
+    primary.replaceChildren(...links.filter(link=>visible.has(link)));
+    primary.hidden=!visible.size;
+    nav.replaceChildren(...links.filter(link=>!visible.has(link)));
+    if(gearInMenu)nav.append(gear);
+    menu.hidden=!nav.children.length;
+    menu.open=!menu.hidden&&wasOpen;
+  };
+  let layoutFrame=0;
+  const scheduleLayout=()=>{cancelAnimationFrame(layoutFrame);layoutFrame=requestAnimationFrame(layout);};
+  layout();
+  addEventListener('resize',scheduleLayout);
+  phone.addEventListener?.('change',scheduleLayout);
+  if('ResizeObserver' in window){const observer=new ResizeObserver(scheduleLayout);observer.observe(header.querySelector('.nav'));observer.observe(header.querySelector('.brandarea'));}
+  document.fonts?.ready.then(scheduleLayout);
+  document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;if(!settings.hidden&&!settings.contains(e.target)&&!gear.contains(e.target))setSettingsOpen(false);});
+  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!settings.hidden){setSettingsOpen(false);settingsFocus().focus();}else if(menu.open){menu.open=false;summary.focus();}});
 
   const mascotMode=document.body?.dataset.mascot||(page==='index.html'?'home':'');
   const mascotPicker=settings.querySelector('#mascot-picker');

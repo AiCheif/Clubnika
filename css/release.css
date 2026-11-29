@@ -134,9 +134,10 @@
 .release-page .presave-action .button { width: 100%; }
 .release-page .presave-action .button + .button { margin-top: 8px; }
 .release-page .presave-action .fan-note { color: var(--muted); margin-bottom: 0; }
-.release-page .bandlink-widget { grid-column: 1 / -1; text-align: center; }
-.release-page .bandlink-widget iframe { display: block; width: min(100%, 480px); height: 760px; margin-inline: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-.release-page .bandlink-widget .fan-note { color: var(--muted); }
+.release-page .bandlink-widget { margin: 12px 0 20px; }
+.release-page .bandlink-widget iframe { display: block; width: 100%; height: 760px; border: 0; border-radius: 16px; }
+.release-page .release.release-no-cover { grid-template-columns: minmax(0, 1fr); text-align: center; }
+.release-page .release-no-cover .actions { justify-content: center; }
 .release-page .release-share { text-align: center; }
 .release-page .release-share .actions { justify-content: center; }
 .release-page .status:empty { display: none; }

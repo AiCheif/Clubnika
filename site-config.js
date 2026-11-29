@@ -1,5 +1,18 @@
 /* One place for platform links and shared footer contents. */
 window.NikaSiteConfig = {
+  "release": {
+    "title": "Окаянная",
+    "description": "Очень жду момента, когда смогу поделиться с вами новой песней. Спасибо, что вы рядом! 🍓",
+    "date": "",
+    "cover": "img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg",
+    "presave": "https://band.link/dcUeW",
+    "snippets": {
+      "vk": "https://vk.ru/clip-211665841_456240296?c=1",
+      "youtube": "https://youtube.com/shorts/4_LbOZCFSVM",
+      "tiktok": "https://vt.tiktok.com/ZSsDpAdUt/"
+    },
+    "story": "", "teaser": "", "tiktokSound": "", "youtubeSound": "", "platforms": []
+  },
   "originalSongLinks": {
     "Парень удалой": "https://band.link/paren_ydaloi",
     "Казачка": "https://band.link/nikamsvakazachka",
@@ -107,3 +120,4 @@ window.NikaSiteConfig = {
   ]
 };
 window.NikaSiteConfig.liveDefaults=Object.fromEntries(window.NikaSiteConfig.platforms.find(section=>section.id==='stream-platforms').links.map(link=>[link.attrs.match(/data-live-platform="([^"]+)"/)[1],link.href]));
+window.NikaSiteConfig.isReleaseOut=()=>{const date=Date.parse(window.NikaSiteConfig.release.date);return Number.isFinite(date)&&Date.now()>=date;};

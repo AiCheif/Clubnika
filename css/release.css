@@ -127,7 +127,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(220px, 32%);
   align-items: center;
   gap: 22px;
-  scroll-margin-top: 20px;
+  scroll-margin-top: 4px;
   background: linear-gradient(125deg, color-mix(in srgb, var(--panel) 88%, var(--pink)), var(--panel));
 }
 .release-page .presave-action { text-align: center; }
@@ -278,7 +278,7 @@
   }
 
   .release-page .cover {
-    max-width: 290px;
+    max-width: 240px;
     width: 100%;
     margin: auto;
   }

@@ -4,7 +4,7 @@ const script=document.currentScript;
 if(!script)return;
 
 const rootUrl=script.src?new URL('../',script.src):new URL('./',location.href);
-const cssHref=new URL('css/site-live-panel.css?v=3',rootUrl).href;
+const cssHref=new URL('css/site-live-panel.css?v=4',rootUrl).href;
 if(!Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(l=>l.href.split('?')[0]===cssHref.split('?')[0])){
   const linkEl=document.createElement('link');
   linkEl.rel='stylesheet';
@@ -530,9 +530,9 @@ function formatStreamDateHTML(ts,isToday){
     localSuffix=` <span class="live-date-local">· у вас ${localLabel}</span>`;
   }
   if(isToday){
-    return `<time datetime="${iso}">${fmtMskDateOnly.format(ts)}, около ${mskTime} МСК</time>${localSuffix}`;
+    return `<time datetime="${iso}">${fmtMskDateOnly.format(ts)}<span class="live-date-time">, около ${mskTime} МСК</span></time>${localSuffix}`;
   }
-  return `<time datetime="${iso}">${fmtMskFull.format(ts)} (МСК)</time>${localSuffix}`;
+  return `<time datetime="${iso}">${fmtMskDateOnly.format(ts)}<span class="live-date-time"> в ${mskTime} (МСК)</span></time>${localSuffix}`;
 }
 
 function setRefreshRate(ms){

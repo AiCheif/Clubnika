@@ -17,7 +17,9 @@
   const priority=['release.html','songs.html','originals.html','shorts.html','news.html','signs.html','about.html','support.html','index.html'];
   const links=order.map(href=>nav.querySelector(`a[href="${href}"]`)).filter(Boolean);
   const premiere=links.find(link=>link.getAttribute('href')==='release.html');
-  if(premiere){premiere.classList.add('site-nav-premiere');premiere.querySelector('span').textContent='✦ Премьера';}
+  if(premiere){premiere.classList.add('site-nav-premiere');premiere.querySelector('span').innerHTML='<span class="premiere-nav-star" aria-hidden="true">✦</span><span class="premiere-nav-title">Премьера</span>';}
+  const signs=links.find(link=>link.getAttribute('href')==='signs.html');
+  if(signs)signs.querySelector('span').textContent='Фото с эфиров';
   nav.classList.add('site-nav-overflow');
   nav.setAttribute('aria-label','Дополнительные разделы');
   menu.open=false;
@@ -75,6 +77,14 @@
   let layoutFrame=0;
   const scheduleLayout=()=>{cancelAnimationFrame(layoutFrame);layoutFrame=requestAnimationFrame(layout);};
   layout();
+  const updatePremiereMenu=()=>{
+    if(!premiere)return;
+    const out=Boolean(window.NikaSiteConfig?.isReleaseOut?.());
+    const title=premiere.querySelector('.premiere-nav-title');
+    const text=out?'Новая песня':'Премьера';
+    if(title.textContent!==text){title.textContent=text;scheduleLayout();}
+  };
+  updatePremiereMenu();setInterval(updatePremiereMenu,30000);
   addEventListener('resize',scheduleLayout);
   phone.addEventListener?.('change',scheduleLayout);
   if('ResizeObserver' in window){const observer=new ResizeObserver(scheduleLayout);observer.observe(header.querySelector('.nav'));observer.observe(header.querySelector('.brandarea'));}

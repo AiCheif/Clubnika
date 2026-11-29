@@ -21,7 +21,7 @@
     if(a.matches('#order .pay')){track('song_payment_click',{...params,song_title:document.getElementById('orderTitle')?.textContent,song_artist:document.getElementById('orderArtist')?.textContent});return;}
     if(a.matches('[data-live-platform],#watch-youtube,#watch-twitch,#watch-vkLive')){const key=a.dataset.livePlatform||a.id.replace(/^watch-/,'');track('watch_stream',{platform:key==='vkLive'?'vk_video':key||p});return;}
     if(a.matches('#youtube-link,#vk-link')&&page==='support.html'){track('leave_comment',{platform:a.id==='youtube-link'?'youtube':'vk_video'});return;}
-    if(a.id==='presave-link'){track(a.dataset.analyticsReady==='true'?'presave':'presave_interest',params);return;}
+    if(['presave-link','presave-hero'].includes(a.id)){track(a.dataset.analyticsReady==='true'?'presave':'presave_interest',params);return;}
     if(a.matches('#youtube-sound,#tiktok-sound')){track(a.dataset.analyticsReady==='true'?'create_short':'create_short_interest',{platform:a.id==='youtube-sound'?'youtube':'tiktok'});return;}
     if(a.closest('#listen,#platform-links')||p==='bandlink'){track('music_listen',params);return;}
     if(url.origin===location.origin){const destination=url.pathname.split('/').pop();if(destination==='support.html'&&page!=='support.html'){track('comment_page_open');return;}if(destination==='songs.html'&&page!=='songs.html'){track('song_catalog_open');return;}}

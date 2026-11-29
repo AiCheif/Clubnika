@@ -284,6 +284,9 @@ main > .site-live-panel.is-post-stream{border-color:color-mix(in srgb,var(--gold
 .site-live-order:not(.is-comment-cta):hover{filter:brightness(1.08)}
 
 @media(min-width:741px){
+  .site-live-body:has(.site-live-clock:not([hidden])) { flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; min-height: 0; }
+  .site-live-body:has(.site-live-clock:not([hidden])) #live-date { margin: 0; flex: 1 1 150px; min-width: 0; }
+  .site-live-body:has(.site-live-clock:not([hidden])) #live-date :is(.live-date-time,.live-date-local) { display: block; }
   main > .site-live-panel{
     display:grid;
     grid-template-columns:minmax(0,1fr) max-content;

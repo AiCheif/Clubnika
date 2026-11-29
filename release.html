@@ -60,7 +60,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-themes.css">
 <link rel="stylesheet" href="css/site-common.css">
 <link rel="stylesheet" href="css/release-achievements.css?v=3">
-<link rel="stylesheet" href="css/release.css?v=4">
+<link rel="stylesheet" href="css/release.css?v=8">
 
 
 <script src="site-config.js?v=2"></script>
@@ -70,12 +70,9 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <body>
 <script src="site-header.js" data-page="release.html"></script>
 <main class="wrap release-page">
-<div class="bandlink-widget" id="bandlink-widget">
-  <iframe id="bandlink-frame" title="BandLink — пресейв песни Окаянная" src="https://band.link/dcUeW" width="480" height="760"></iframe>
-</div>
 <section class="section achievement-board" id="release-achievements" hidden><div class="eyebrow">НАШИ ОБЩИЕ ДОСТИЖЕНИЯ</div><h2 class="achievement-heading">Наши клубничные достижения 🍓</h2><div class="achievement-kpis"><div><strong id="achievement-videos">—</strong><span>Создано роликов</span></div><div><strong id="achievement-views">—</strong><span>Всего просмотров</span></div></div><div class="achievement-platforms" id="achievement-platforms" hidden></div><div class="achievement-goal"><span id="achievement-goal">Первая цель: 10 000</span><span id="achievement-percent">0%</span></div><div class="achievement-progress" id="achievement-progress" role="progressbar" aria-label="Прогресс к следующей цели" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0"><div class="achievement-fill" id="achievement-fill"></div></div><p class="achievement-caption" id="achievement-caption">Загружаем статистику…</p><div class="achievement-milestones" id="achievement-milestones"></div><p class="achievement-message" id="achievement-message" role="status"></p><p class="achievement-source" id="achievement-source">Загружаем статистику…</p><div class="achievement-demo" id="achievement-demo" hidden><h3>Тестовый режим</h3><label>Просмотры <input id="achievement-slider" aria-label="Тестовое количество просмотров" type="range" min="0" max="500000" step="100" value="0"></label><label>Точное число просмотров <input id="achievement-demo-views" type="number" min="0" step="1" value="0"></label><label>Количество роликов <input id="achievement-demo-videos" type="number" min="0" step="1" value="0"></label><div class="achievement-demo-buttons"><button class="button gold" id="achievement-next" type="button">Следующая цель</button><button class="button" id="achievement-reset" type="button">Сброс</button><a class="button" href="release.html#fan-clips">Выйти из теста</a></div></div><div class="achievement-sparks" id="achievement-sparks" aria-hidden="true"></div></section>
-<section class="release release-no-cover" aria-labelledby="release-title">
-  <div class="cover" hidden><div class="release-disc" id="cover-placeholder" aria-hidden="true" hidden><span>♫</span></div><img id="cover" src="img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg" alt="Обложка сингла Окаянная" width="1120" height="1120"></div>
+<section class="release" aria-labelledby="release-title">
+  <div class="cover"><div class="release-disc" id="cover-placeholder" aria-hidden="true" hidden><span>♫</span></div><img id="cover" src="img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg" alt="Обложка сингла Окаянная" width="1120" height="1120"></div>
   <div class="release-copy">
     <div class="eyebrow" id="release-status">СКОРО ПРЕМЬЕРА</div>
     <p class="release-artist">Ника Моисеева · новый сингл</p>
@@ -89,7 +86,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <section class="section" id="story-section" hidden><h2>История песни</h2><p id="story"></p></section><section class="section" id="teaser-section" hidden><h2>Тизер</h2><video id="teaser" controls playsinline preload="none"></video></section><section class="section" id="platform-section" hidden><h2>Слушать песню</h2><div class="actions" id="platform-links"></div></section>
 <section class="section presave" id="presave-section">
   <div class="presave-copy"><div class="eyebrow">ПОДДЕРЖКА ДО ПРЕМЬЕРЫ</div><h2>Сохрани песню заранее</h2><p>Добавь «Окаянную» в свою медиатеку ещё до выхода. Если площадка поддерживает пресейв, песня появится в твоей музыке в день премьеры.</p></div>
-  <div class="presave-action"><a class="button gold" id="presave-link" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true">Открыть BandLink ↗</a><p class="fan-note" id="presave-note">Если виджет не загрузился, открой BandLink по ссылке.</p></div>
+  <div class="presave-action"><a class="button gold" id="presave-link" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true">Сохранить песню заранее ↗</a><p class="fan-note" id="presave-note">Выбери свою музыкальную площадку на BandLink.</p></div>
 </section>
 <section class="section" id="fan-clips"><div class="eyebrow">СОЗДАЁМ ВМЕСТЕ С НИКОЙ</div><h2>Сними свой клип под «Окаянную»!</h2><p class="fan-intro">Дорогие клубнички, давайте вместе подарим песне жизнь! Мне хочется увидеть ваши истории и эмоции — даже несколько секунд видео станут маленьким творческим подарком.</p><p><strong>Ничего скачивать не нужно.</strong> Снимите ролик на телефон и выберите официальный звук песни прямо в приложении. Когда музыка станет доступна на площадках, здесь появятся прямые ссылки.</p>
 <div class="fan-grid"><article class="fan-card"><h3>♫ TikTok</h3><ol><li>Откройте приложение и нажмите «+».</li><li>Выберите «Добавить звук».</li><li>Найдите Нику Моисееву и название новой песни, выберите официальный звук.</li><li>Выберите фрагмент, снимите или добавьте своё видео.</li><li>Добавьте хештег и опубликуйте ролик.</li></ol><a class="button" id="tiktok-sound" href="https://www.tiktok.com/@nika.moiseeva" target="_blank" rel="noopener noreferrer">TikTok Ники</a><p class="fan-note" id="tiktok-note">Прямая ссылка на звук появится позже.</p></article>

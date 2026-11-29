@@ -2,6 +2,10 @@
   const grid = document.getElementById('shorts-grid');
   if (typeof shortsCatalog === 'undefined') return;
   const {items, updated} = shortsCatalog;
+  const manualTitles = shortsCatalog.manualTitles || {};
+  const getManualTitle = item => (manualTitles[item.id] || item.customTitle || '').trim();
+  const getDisplayTitle = item => getManualTitle(item) || item.song || item.title;
+
   const channelOrder = new Map((shortsCatalog.chronology || []).map((id, index) => [id, index]));
   const newestFirst = (a, b) => (channelOrder.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (channelOrder.get(b.id) ?? Number.MAX_SAFE_INTEGER);
   const countFormat = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 1});
@@ -18,13 +22,15 @@
   };
 
   function card(item, animate = false) {
+    const manualTitle = getManualTitle(item);
+    const displayTitle = manualTitle || item.song || item.title;
     const link = make('a', animate ? 'short-card is-new' : 'short-card');
     link.href = `https://www.youtube.com/shorts/${item.id}`;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.dataset.videoId = item.id;
     link.dataset.videoType = 'short';
-    link.dataset.videoTitle = item.song || item.title;
+    link.dataset.videoTitle = displayTitle;
     link.dataset.videoMeta = category(item);
     const preview = make('span', 'short-preview');
     const img = make('img');
@@ -35,8 +41,10 @@
     img.loading = 'lazy';
     preview.append(img, make('span', 'short-badge', 'Shorts'));
     const copy = make('span', 'short-copy');
-    copy.append(make('span', 'short-category', category(item)), make('strong', '', item.song || item.title));
-    if (item.song) copy.append(make('span', 'short-category', item.title));
+    copy.append(make('span', 'short-category', category(item)), make('strong', '', displayTitle));
+    if (!manualTitle && item.song && item.title && item.title !== item.song) {
+      copy.append(make('span', 'short-category', item.title));
+    }
     if (Number.isFinite(item.views)) copy.append(make('span', 'short-views', `${formatViews(item.views)} просмотров`));
     link.append(preview, copy);
     return link;
@@ -62,7 +70,6 @@
   const total = document.getElementById('shorts-total-number');
   const date = document.getElementById('shorts-updated');
   if (total) total.textContent = formatViews(displayed.reduce((sum, item) => sum + (Number.isFinite(item.views) ? item.views : 0), 0));
-
 
   const daily = document.getElementById('my-music');
   const songLinks = window.NikaSiteConfig?.originalSongLinks;
@@ -164,11 +171,11 @@
     currentResult = displayed.filter(item =>
       (filter === 'all' || item.type === filter) &&
       (!songFilter?.value || item.song === songFilter.value) &&
-      `${item.title} ${item.song || ''} ${item.search || ''}`.toLocaleLowerCase('ru').includes(query)
+      `${getManualTitle(item)} ${item.title} ${item.song || ''} ${item.search || ''}`.toLocaleLowerCase('ru').includes(query)
     );
     currentResult.sort(
       sort?.value === 'newest' ? newestFirst :
-      sort?.value === 'title' ? (a, b) => a.title.localeCompare(b.title, 'ru') :
+      sort?.value === 'title' ? (a, b) => getDisplayTitle(a).localeCompare(getDisplayTitle(b), 'ru') :
       byViews
     );
 

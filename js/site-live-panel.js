@@ -4,8 +4,8 @@ const script=document.currentScript;
 if(!script)return;
 
 const rootUrl=script.src?new URL('../',script.src):new URL('./',location.href);
-const cssHref=new URL('css/site-live-panel.css',rootUrl).href;
-if(!Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(l=>l.href===cssHref)){
+const cssHref=new URL('css/site-live-panel.css?v=3',rootUrl).href;
+if(!Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(l=>l.href.split('?')[0]===cssHref.split('?')[0])){
   const linkEl=document.createElement('link');
   linkEl.rel='stylesheet';
   linkEl.href=cssHref;
@@ -69,7 +69,7 @@ script.insertAdjacentHTML(
             `<span class="live-replay-play" aria-hidden="true">▶</span>`+
           `</div>`+
           `<div class="live-replay-main">`+
-            `<span class="live-replay-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5" fill="#fff"/><path d="m10 8 6 4-6 4z" fill="#e0002a"/></svg></span>`+
+            `<span class="live-replay-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="5" fill="#fff"/><path d="m10 8 6 4-6 4z" fill="#e0002a"/></svg></span>`+
             `<span class="live-replay-copy">`+
               `<span class="live-replay-stream-title" id="live-replay-yt-title" hidden></span>`+
               `<strong>Написать на YouTube</strong>`+
@@ -83,7 +83,7 @@ script.insertAdjacentHTML(
             `<span class="live-replay-play" aria-hidden="true">▶</span>`+
           `</div>`+
           `<div class="live-replay-main">`+
-            `<span class="live-replay-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5.5a2 2 0 0 1 3-.2l9 5.2a1.8 1.8 0 0 1 0 3l-9 5.2a2 2 0 0 1-3-1.7z" fill="#fff"/><path d="m8 5 5 3-5 9z" fill="#0077ff"/></svg></span>`+
+            `<span class="live-replay-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M7 5.5a2 2 0 0 1 3-.2l9 5.2a1.8 1.8 0 0 1 0 3l-9 5.2a2 2 0 0 1-3-1.7z" fill="#fff"/><path d="m8 5 5 3-5 9z" fill="#0077ff"/></svg></span>`+
             `<span class="live-replay-copy">`+
               `<span class="live-replay-stream-title" id="live-replay-vk-title" hidden></span>`+
               `<strong>Написать в ВК</strong>`+

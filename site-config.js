@@ -21,17 +21,17 @@ window.NikaSiteConfig = {
         {
           "href": "https://www.youtube.com/@nikamoiseeva/live",
           "attrs": "data-live-platform=\"youtube\"  target=\"_blank\" rel=\"noopener noreferrer\"",
-          "html": "<span class=\"platform-mark\" aria-hidden=\"true\"><svg class=\"platform-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"1\" y=\"4\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#ff0033\"/><path d=\"m10 8 6 4-6 4z\" fill=\"#fff\"/></svg></span><span>YouTube</span>"
+          "html": "<span class=\"platform-mark\" aria-hidden=\"true\"><svg class=\"platform-icon\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"1\" y=\"4\" width=\"22\" height=\"16\" rx=\"5\" fill=\"#ff0033\"/><path d=\"m10 8 6 4-6 4z\" fill=\"#fff\"/></svg></span><span>YouTube</span>"
         },
         {
           "href": "https://www.twitch.tv/nikaclub",
           "attrs": "data-live-platform=\"twitch\"  target=\"_blank\" rel=\"noopener noreferrer\"",
-          "html": "<span class=\"platform-mark\" aria-hidden=\"true\"><svg class=\"platform-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#9146ff\" d=\"M5 2h18v13l-6 6h-5l-4 3v-3H3V6z\"/><path fill=\"#fff\" d=\"M7 4h14v10l-5 5h-4l-3 2v-2H7z\"/><path stroke=\"#9146ff\" stroke-width=\"2\" d=\"M12 7v6m5-6v6\"/></svg></span><span>Twitch</span>"
+          "html": "<span class=\"platform-mark\" aria-hidden=\"true\"><svg class=\"platform-icon\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#9146ff\" d=\"M5 2h18v13l-6 6h-5l-4 3v-3H3V6z\"/><path fill=\"#fff\" d=\"M7 4h14v10l-5 5h-4l-3 2v-2H7z\"/><path stroke=\"#9146ff\" stroke-width=\"2\" d=\"M12 7v6m5-6v6\"/></svg></span><span>Twitch</span>"
         },
         {
           "href": "https://live.vkvideo.ru/clubnika",
           "attrs": "data-live-platform=\"vkLive\"  target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"VK Video Live\"",
-          "html": "<span class=\"platform-mark\" aria-hidden=\"true\"><svg class=\"platform-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"1\" y=\"2\" width=\"22\" height=\"20\" rx=\"6\" fill=\"#0077ff\"/><path d=\"M7 5.5a2 2 0 0 1 3-.2l9 5.2a1.8 1.8 0 0 1 0 3l-9 5.2a2 2 0 0 1-3-1.7z\" fill=\"#fff\"/><path d=\"m8 5 5 3-5 9z\" fill=\"#ff355e\"/></svg></span><span>VK Video Live</span>"
+          "html": "<span class=\"platform-mark\" aria-hidden=\"true\"><svg class=\"platform-icon\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"1\" y=\"2\" width=\"22\" height=\"20\" rx=\"6\" fill=\"#0077ff\"/><path d=\"M7 5.5a2 2 0 0 1 3-.2l9 5.2a1.8 1.8 0 0 1 0 3l-9 5.2a2 2 0 0 1-3-1.7z\" fill=\"#fff\"/><path d=\"m8 5 5 3-5 9z\" fill=\"#ff355e\"/></svg></span><span>VK Video Live</span>"
         }
       ]
     },

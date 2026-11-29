@@ -133,9 +133,16 @@
 .release-page .presave-action { text-align: center; }
 .release-page .presave-action .button { width: 100%; }
 .release-page .presave-action .fan-note { color: var(--muted); margin-bottom: 0; }
-.release-page .release-share { text-align: center; }
-.release-page .release-share .actions { justify-content: center; }
-.release-page .status:empty { display: none; }
+.release-page .release-snippet { background: linear-gradient(125deg, color-mix(in srgb, var(--panel) 88%, var(--pink)), var(--panel)); }
+.release-page .snippet-platforms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.release-page .snippet-link { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font-size: 13px; font-weight: 650; }
+.release-page .snippet-link:hover { border-color: var(--gold); }
+.release-page .snippet-icon { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 9px; color: white; font-weight: 800; font-size: 17px; }
+.release-page .snippet-vk { background: #0077ff; font-size: 13px; }
+.release-page .snippet-youtube { background: #ff0033; }
+.release-page .snippet-instagram { background: linear-gradient(135deg, #833ab4, #e1306c, #f77737); font-size: 24px; }
+.release-page .snippet-tiktok { background: #151515; text-shadow: 1px 1px #ff0050, -1px -1px #00f2ea; }
+.release-page .snippet-arrow { margin-left: auto; color: var(--gold); }
 
 .release-page .actions {
   display: flex;
@@ -261,6 +268,9 @@
 
 /* 5. Адаптация */
 @media (max-width: 740px) {
+  .release-page .snippet-platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .release-page .snippet-link { padding: 8px; gap: 6px; font-size: 12px; }
+  .release-page .snippet-icon { flex-basis: 26px; height: 26px; }
   .release-page .release,
   .release-page .presave,
   .release-page .fan-grid {

@@ -9,7 +9,7 @@
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(20px, 4vw, 48px);
   align-items: center;
-  margin: 28px 0;
+  margin: 12px 0 20px;
   padding: clamp(20px, 4vw, 44px);
   border: 1px solid color-mix(in srgb, var(--gold) 65%, var(--line));
   border-radius: 24px;
@@ -33,7 +33,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
+.release-page .release-copy { min-width: 0; }
+.release-page .release-artist { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
 
 .release-page .release-disc {
   width: 75%;
@@ -120,8 +123,23 @@
 }
 
 .release-page .presave {
-  background: linear-gradient(125deg, color-mix(in srgb, var(--panel) 80%, var(--pink)), var(--panel));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 32%);
+  align-items: center;
+  gap: 22px;
+  scroll-margin-top: 20px;
+  background: linear-gradient(125deg, color-mix(in srgb, var(--panel) 88%, var(--pink)), var(--panel));
 }
+.release-page .presave-action { text-align: center; }
+.release-page .presave-action .button { width: 100%; }
+.release-page .presave-action .button + .button { margin-top: 8px; }
+.release-page .presave-action .fan-note { color: var(--muted); margin-bottom: 0; }
+.release-page .bandlink-widget { grid-column: 1 / -1; text-align: center; }
+.release-page .bandlink-widget iframe { display: block; width: min(100%, 480px); height: 760px; margin-inline: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.release-page .bandlink-widget .fan-note { color: var(--muted); }
+.release-page .release-share { text-align: center; }
+.release-page .release-share .actions { justify-content: center; }
+.release-page .status:empty { display: none; }
 
 .release-page .actions {
   display: flex;
@@ -197,6 +215,7 @@
   background: var(--bg);
   border-radius: 15px;
   padding: 18px;
+  border-top: 3px solid var(--gold);
 }
 
 .release-page .fan-card h3 {
@@ -247,12 +266,13 @@
 /* 5. Адаптация */
 @media (max-width: 740px) {
   .release-page .release,
+  .release-page .presave,
   .release-page .fan-grid {
     grid-template-columns: 1fr;
   }
 
   .release-page .cover {
-    max-width: 330px;
+    max-width: 290px;
     width: 100%;
     margin: auto;
   }
@@ -260,4 +280,7 @@
   .release-page .actions .button {
     flex: 1;
   }
+  .release-page .release-copy { text-align: center; }
+  .release-page .release { gap: 16px; }
+  .release-page .presave { gap: 16px; }
 }

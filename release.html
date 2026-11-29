@@ -13,18 +13,18 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Ника Моисеева">
-<meta property="og:title" content="Новый релиз — Ника Моисеева">
+<meta property="og:title" content="Окаянная — Ника Моисеева">
 <meta property="og:description" content="Скоро премьера новой песни Ники Моисеевой. Следите за новостями!">
 <meta property="og:url" content="https://nikamoiseeva.ru/release.html">
-<meta property="og:image" content="https://nikamoiseeva.ru/og-preview.jpg">
+<meta property="og:image" content="https://nikamoiseeva.ru/img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ника Моисеева в студии звукозаписи — Музыка от души">
+<meta property="og:image:width" content="1120">
+<meta property="og:image:height" content="1120">
+<meta property="og:image:alt" content="Обложка сингла Окаянная — Ника Моисеева">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Новый релиз — Ника Моисеева">
+<meta name="twitter:title" content="Окаянная — Ника Моисеева">
 <meta name="twitter:description" content="Скоро премьера новой песни Ники Моисеевой. Следите за новостями!">
-<meta name="twitter:image" content="https://nikamoiseeva.ru/og-preview.jpg">
+<meta name="twitter:image" content="https://nikamoiseeva.ru/img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg">
 <meta name="theme-color" content="#15080a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ника Моисеева">
@@ -54,13 +54,13 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 })();
 </script>
 <meta name="description" content="Скоро премьера новой песни Ники Моисеевой. Следите за новостями!">
-<title>Новый релиз — Ника Моисеева</title>
+<title>Окаянная — Ника Моисеева | Скоро премьера</title>
 
 <link rel="stylesheet" href="css/site-nav.css">
 <link rel="stylesheet" href="css/site-themes.css">
 <link rel="stylesheet" href="css/site-common.css">
 <link rel="stylesheet" href="css/release-achievements.css?v=3">
-<link rel="stylesheet" href="css/release.css">
+<link rel="stylesheet" href="css/release.css?v=3">
 
 
 <script src="site-config.js?v=2"></script>
@@ -70,25 +70,53 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <body>
 <script src="site-header.js" data-page="release.html"></script>
 <main class="wrap release-page">
-<section class="section achievement-board" id="release-achievements"><div class="eyebrow">НАШИ ОБЩИЕ ДОСТИЖЕНИЯ</div><h2 class="achievement-heading">Наши клубничные достижения 🍓</h2><div class="achievement-kpis"><div><strong id="achievement-videos">—</strong><span>Создано роликов</span></div><div><strong id="achievement-views">—</strong><span>Всего просмотров</span></div></div><div class="achievement-platforms" id="achievement-platforms" hidden></div><div class="achievement-goal"><span id="achievement-goal">Первая цель: 10 000</span><span id="achievement-percent">0%</span></div><div class="achievement-progress" id="achievement-progress" role="progressbar" aria-label="Прогресс к следующей цели" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0"><div class="achievement-fill" id="achievement-fill"></div></div><p class="achievement-caption" id="achievement-caption">Загружаем статистику…</p><div class="achievement-milestones" id="achievement-milestones"></div><p class="achievement-message" id="achievement-message" role="status"></p><p class="achievement-source" id="achievement-source">Загружаем статистику…</p><div class="achievement-demo" id="achievement-demo" hidden><h3>Тестовый режим</h3><label>Просмотры <input id="achievement-slider" aria-label="Тестовое количество просмотров" type="range" min="0" max="500000" step="100" value="0"></label><label>Точное число просмотров <input id="achievement-demo-views" type="number" min="0" step="1" value="0"></label><label>Количество роликов <input id="achievement-demo-videos" type="number" min="0" step="1" value="0"></label><div class="achievement-demo-buttons"><button class="button gold" id="achievement-next" type="button">Следующая цель</button><button class="button" id="achievement-reset" type="button">Сброс</button><a class="button" href="release.html#fan-clips">Выйти из теста</a></div></div><div class="achievement-sparks" id="achievement-sparks" aria-hidden="true"></div></section>
-<section class="release"><div class="cover"><div class="release-disc" id="cover-placeholder" aria-hidden="true"><span>♫</span></div><img id="cover" alt="Обложка новой песни" hidden></div><div><div class="eyebrow" id="release-status">СКОРО ПРЕМЬЕРА</div><h1 id="release-title">Моя новая песня</h1><p id="release-description">Очень жду момента, когда смогу поделиться с вами новой песней. Спасибо, что вы рядом! 🍓</p><p class="date" id="release-date">Дату премьеры объявлю совсем скоро</p><div class="countdown" id="countdown" hidden aria-label="До премьеры"><div><strong id="days">0</strong><small>дней</small></div><div><strong id="hours">0</strong><small>часов</small></div><div><strong id="minutes">0</strong><small>минут</small></div><div><strong id="seconds">0</strong><small>секунд</small></div></div><div class="actions"><a class="button gold" href="https://t.me/nikamoiseeva" target="_blank" rel="noopener">Следить за новостями</a></div></div></section>
+<section class="section achievement-board" id="release-achievements" hidden><div class="eyebrow">НАШИ ОБЩИЕ ДОСТИЖЕНИЯ</div><h2 class="achievement-heading">Наши клубничные достижения 🍓</h2><div class="achievement-kpis"><div><strong id="achievement-videos">—</strong><span>Создано роликов</span></div><div><strong id="achievement-views">—</strong><span>Всего просмотров</span></div></div><div class="achievement-platforms" id="achievement-platforms" hidden></div><div class="achievement-goal"><span id="achievement-goal">Первая цель: 10 000</span><span id="achievement-percent">0%</span></div><div class="achievement-progress" id="achievement-progress" role="progressbar" aria-label="Прогресс к следующей цели" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0"><div class="achievement-fill" id="achievement-fill"></div></div><p class="achievement-caption" id="achievement-caption">Загружаем статистику…</p><div class="achievement-milestones" id="achievement-milestones"></div><p class="achievement-message" id="achievement-message" role="status"></p><p class="achievement-source" id="achievement-source">Загружаем статистику…</p><div class="achievement-demo" id="achievement-demo" hidden><h3>Тестовый режим</h3><label>Просмотры <input id="achievement-slider" aria-label="Тестовое количество просмотров" type="range" min="0" max="500000" step="100" value="0"></label><label>Точное число просмотров <input id="achievement-demo-views" type="number" min="0" step="1" value="0"></label><label>Количество роликов <input id="achievement-demo-videos" type="number" min="0" step="1" value="0"></label><div class="achievement-demo-buttons"><button class="button gold" id="achievement-next" type="button">Следующая цель</button><button class="button" id="achievement-reset" type="button">Сброс</button><a class="button" href="release.html#fan-clips">Выйти из теста</a></div></div><div class="achievement-sparks" id="achievement-sparks" aria-hidden="true"></div></section>
+<section class="release" aria-labelledby="release-title">
+  <div class="cover"><div class="release-disc" id="cover-placeholder" aria-hidden="true" hidden><span>♫</span></div><img id="cover" src="img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg" alt="Обложка сингла Окаянная" width="1120" height="1120"></div>
+  <div class="release-copy">
+    <div class="eyebrow" id="release-status">СКОРО ПРЕМЬЕРА</div>
+    <p class="release-artist">Ника Моисеева · новый сингл</p>
+    <h1 id="release-title">Окаянная</h1>
+    <p id="release-description">Очень жду момента, когда смогу поделиться с вами новой песней. Спасибо, что вы рядом! 🍓</p>
+    <p class="date" id="release-date">Дату премьеры объявлю позже</p>
+    <div class="countdown" id="countdown" hidden aria-label="До премьеры"><div><strong id="days">0</strong><small>дней</small></div><div><strong id="hours">0</strong><small>часов</small></div><div><strong id="minutes">0</strong><small>минут</small></div><div><strong id="seconds">0</strong><small>секунд</small></div></div>
+    <div class="actions"><a class="button gold" id="presave-jump" href="#presave-section">Сохранить заранее ↓</a><a class="button" href="https://t.me/nikamoiseeva" target="_blank" rel="noopener">Следить за новостями</a></div>
+  </div>
+</section>
 <section class="section" id="story-section" hidden><h2>История песни</h2><p id="story"></p></section><section class="section" id="teaser-section" hidden><h2>Тизер</h2><video id="teaser" controls playsinline preload="none"></video></section><section class="section" id="platform-section" hidden><h2>Слушать песню</h2><div class="actions" id="platform-links"></div></section>
-<section class="section presave" id="presave-section"><div class="eyebrow">ПОДДЕРЖКА ДО ПРЕМЬЕРЫ</div><h2>🎧 Сохрани песню заранее</h2><p>Дорогие клубнички, поддержать мою новую песню можно ещё до её выхода! Пресейв — это предварительное сохранение: если ваша музыкальная площадка поддерживает эту функцию, песня появится в медиатеке после премьеры.</p><div class="actions"><a class="button gold" id="presave-link" href="https://t.me/nikamoiseeva" target="_blank" rel="noopener noreferrer">Узнать, когда откроется пресейв</a></div><p class="fan-note" id="presave-note">Ссылку на пресейв опубликую, как только она будет готова.</p></section>
-<section class="section" id="fan-clips"><div class="eyebrow">СОЗДАЁМ ВМЕСТЕ С НИКОЙ</div><h2>🎬 Сними свой клип под мою песню!</h2><p class="fan-intro">Дорогие клубнички! Давайте вместе подарим новой песне жизнь. Мне очень хочется увидеть ваши истории, улыбки и эмоции. Даже несколько секунд простого видео могут стать маленьким творческим подарком!</p><p><strong>Ничего скачивать не нужно.</strong> Снимите ролик на телефон и выберите официальный звук песни прямо в приложении. Когда музыка станет доступна на площадках, здесь появятся прямые ссылки.</p>
+<section class="section presave" id="presave-section">
+  <div class="presave-copy"><div class="eyebrow">ПОДДЕРЖКА ДО ПРЕМЬЕРЫ</div><h2>Сохрани песню заранее</h2><p>Добавь «Окаянную» в свою медиатеку ещё до выхода. Если площадка поддерживает пресейв, песня появится в твоей музыке в день премьеры.</p></div>
+  <div class="presave-action"><button class="button gold" type="button" id="bandlink-open" aria-controls="bandlink-widget" aria-expanded="false">Выбрать музыкальную площадку ↓</button><a class="button" id="presave-link" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true">Открыть BandLink ↗</a><p class="fan-note" id="presave-note">Выбери свою музыкальную площадку на BandLink.</p></div>
+  <div class="bandlink-widget" id="bandlink-widget" hidden>
+    <iframe id="bandlink-frame" title="BandLink — пресейв песни Окаянная" data-src="https://band.link/dcUeW" width="480" height="760" loading="lazy"></iframe>
+    <p class="fan-note">Если виджет не загрузился, воспользуйся ссылкой «Открыть BandLink» выше.</p>
+  </div>
+</section>
+<section class="section" id="fan-clips"><div class="eyebrow">СОЗДАЁМ ВМЕСТЕ С НИКОЙ</div><h2>Сними свой клип под «Окаянную»!</h2><p class="fan-intro">Дорогие клубнички, давайте вместе подарим песне жизнь! Мне хочется увидеть ваши истории и эмоции — даже несколько секунд видео станут маленьким творческим подарком.</p><p><strong>Ничего скачивать не нужно.</strong> Снимите ролик на телефон и выберите официальный звук песни прямо в приложении. Когда музыка станет доступна на площадках, здесь появятся прямые ссылки.</p>
 <div class="fan-grid"><article class="fan-card"><h3>♫ TikTok</h3><ol><li>Откройте приложение и нажмите «+».</li><li>Выберите «Добавить звук».</li><li>Найдите Нику Моисееву и название новой песни, выберите официальный звук.</li><li>Выберите фрагмент, снимите или добавьте своё видео.</li><li>Добавьте хештег и опубликуйте ролик.</li></ol><a class="button" id="tiktok-sound" href="https://www.tiktok.com/@nika.moiseeva" target="_blank" rel="noopener noreferrer">TikTok Ники</a><p class="fan-note" id="tiktok-note">Прямая ссылка на звук появится позже.</p></article>
 <article class="fan-card"><h3>▶ YouTube Shorts</h3><ol><li>Откройте YouTube на телефоне и найдите официальный Shorts Ники с песней.</li><li>Нажмите значок звука внизу ролика или «Ремикс» на странице видео.</li><li>Выберите «Использовать этот звук», если функция доступна.</li><li>Снимите или добавьте своё видео.</li><li>Добавьте хештег и опубликуйте Shorts.</li></ol><a class="button" id="youtube-sound" href="https://www.youtube.com/@nikamoiseeva/shorts" target="_blank" rel="noopener noreferrer">Shorts Ники</a><p class="fan-note" id="youtube-note">Прямая ссылка появится позже. Доступность звука зависит от региона и прав на музыку.</p></article></div>
 <h3>Что можно снять?</h3><div class="ideas"><span>🌿 Красивые виды природы</span><span>🐾 Домашние любимцы</span><span>❤️ Семейные моменты</span><span>💃 Танец</span><span>🏙 Любимый город</span><span>📷 История в фотографиях</span><span>✨ Ваши эмоции</span></div><p>Не нужен профессиональный монтаж. Главное — ваше настроение и фантазия! Используйте общий хештег <span class="hashtag">#ПоёмСНикой</span>, чтобы мы могли найти ваши работы. По желанию поделитесь ссылкой на ролик в сообществе Ники.</p><div class="actions"><a class="button" href="https://t.me/nikamoiseeva" target="_blank" rel="noopener noreferrer">Сообщество в Telegram</a><a class="button" href="https://vk.ru/nikamoiseevaa" target="_blank" rel="noopener noreferrer">Сообщество ВКонтакте</a></div></section>
-<section class="section"><h2>Будем ждать вместе!</h2><p>Самые свежие новости о премьере — в моём Telegram. А пока можно поделиться впечатлениями от наших музыкальных встреч.</p><div class="actions"><button class="button" type="button" id="share">Поделиться премьерой</button><a class="button" href="support.html">❤️ Поддержать добрым словом</a><a class="button" href="./">На главную</a></div><p id="status" class="status" role="status"></p></section>
+<section class="section release-share"><div class="eyebrow">ПОДЕЛИСЬ С ДРУЗЬЯМИ</div><h2>Будем ждать вместе!</h2><p>Расскажите близким о премьере «Окаянной» и поделитесь ссылкой.</p><div class="actions"><button class="button gold" type="button" id="share">Поделиться премьерой ↗</button><a class="button" href="support.html">❤️ Поддержать добрым словом</a><a class="button" href="./">На главную</a></div><p id="status" class="status" role="status"></p></section>
 </main>
 <script src="site-footer.js" data-hide-platforms></script>
 <script>
 // Fill in when the official title, date and release materials are available.
 const release={title:'',description:'',date:'',cover:'',story:'',teaser:'',presave:'',tiktokSound:'',youtubeSound:'',platforms:[]};
+document.getElementById('bandlink-open').addEventListener('click',()=>{
+  const widget=document.getElementById('bandlink-widget');
+  const frame=document.getElementById('bandlink-frame');
+  const button=document.getElementById('bandlink-open');
+  const open=widget.hidden;
+  widget.hidden=!open;
+  if(open&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;
+  button.setAttribute('aria-expanded',String(open));
+  button.textContent=open?'Свернуть виджет ↑':'Выбрать музыкальную площадку ↓';
+});
 const $=id=>document.getElementById(id);if(release.title)$('release-title').textContent=release.title;if(release.description)$('release-description').textContent=release.description;if(release.cover){$('cover').onload=()=>{$('cover').hidden=false;$('cover-placeholder').hidden=true};$('cover').src=release.cover}if(release.story){$('story').textContent=release.story;$('story-section').hidden=false}if(release.teaser){$('teaser').src=release.teaser;$('teaser-section').hidden=false}for(const p of release.platforms){try{const u=new URL(p.url);if(u.protocol!=='https:')continue;const a=document.createElement('a');a.className='button gold';a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=p.name;$('platform-links').append(a)}catch{}}$('platform-section').hidden=!$('platform-links').children.length;
 const target=Date.parse(release.date);if(Number.isFinite(target)){$('release-date').textContent=new Intl.DateTimeFormat('ru-RU',{dateStyle:'long',timeZone:'Europe/Moscow'}).format(target);const tick=()=>{const remaining=Math.max(0,Math.ceil((target-Date.now())/1000));$('countdown').hidden=!remaining;$('release-status').textContent=remaining?'СКОРО ПРЕМЬЕРА':($('platform-section').hidden?'ДЕНЬ ПРЕМЬЕРЫ':'ПРЕМЬЕРА СОСТОЯЛАСЬ');$('days').textContent=Math.floor(remaining/86400);$('hours').textContent=Math.floor(remaining/3600)%24;$('minutes').textContent=Math.floor(remaining/60)%60;$('seconds').textContent=remaining%60};tick();setInterval(tick,1000)}
 function enableLink(id,note,value,label,message){if(!value)return;try{const u=new URL(value);if(u.protocol!=='https:')return;$(id).href=u.href;$(id).textContent=label;$(id).classList.add('gold');$(id).dataset.analyticsReady='true';$(note).textContent=message}catch{}}
-enableLink('presave-link','presave-note',release.presave,'Сохранить песню заранее','Выберите свою музыкальную площадку на странице пресейва.');enableLink('tiktok-sound','tiktok-note',release.tiktokSound,'Создать клип в TikTok','Откройте официальный звук и выберите создание видео.');enableLink('youtube-sound','youtube-note',release.youtubeSound,'Создать YouTube Shorts','Откройте официальный звук и выберите создание Shorts.');if(Number.isFinite(target)){const switchPresave=()=>{$('presave-section').hidden=Date.now()>=target};switchPresave();setInterval(switchPresave,1000)}
+enableLink('presave-link','presave-note',release.presave,'Сохранить песню заранее','Выберите свою музыкальную площадку на странице пресейва.');enableLink('tiktok-sound','tiktok-note',release.tiktokSound,'Создать клип в TikTok','Откройте официальный звук и выберите создание видео.');enableLink('youtube-sound','youtube-note',release.youtubeSound,'Создать YouTube Shorts','Откройте официальный звук и выберите создание Shorts.');if(Number.isFinite(target)){const switchPresave=()=>{$('presave-jump').hidden=$('presave-section').hidden=Date.now()>=target};switchPresave();setInterval(switchPresave,1000)}
 $('share').addEventListener('click',async()=>{const url='https://nikamoiseeva.ru/release.html';try{if(navigator.share){await navigator.share({title:document.title,url});return}if(navigator.clipboard){await navigator.clipboard.writeText(url);$('status').textContent='Ссылка скопирована!';return}}catch(e){if(e.name==='AbortError')return}$('status').textContent=url});
 </script>
-<script src="release-achievements.js?v=5"></script>
+<script src="release-achievements.js?v=6"></script>
 </body></html>

@@ -16,6 +16,8 @@
   if (!board) return;
 
   const demo = new URLSearchParams(location.search).get('demo') === '1';
+  if (board.hidden && !demo) return;
+  if (demo) board.hidden = false;
   const count = n => typeof n === 'number' && Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
 
   function plural(n, one, few, many) {

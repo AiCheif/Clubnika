@@ -19,7 +19,7 @@
   const premiere=links.find(link=>link.getAttribute('href')==='release.html');
   if(premiere){premiere.classList.add('site-nav-premiere');premiere.querySelector('span').innerHTML='<span class="premiere-nav-star" aria-hidden="true">✦</span><span class="premiere-nav-title">Премьера</span>';}
   const signs=links.find(link=>link.getAttribute('href')==='signs.html');
-  if(signs)signs.querySelector('span').textContent='Фото с эфиров';
+  if(signs)signs.querySelector('span').textContent='Сигны';
   nav.classList.add('site-nav-overflow');
   nav.setAttribute('aria-label','Дополнительные разделы');
   menu.open=false;

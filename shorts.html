@@ -62,6 +62,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-anim.css?v=1">
 <script src="js/site-anim.js?v=3" defer></script>
 <link rel="stylesheet" href="css/shorts.css">
+<link rel="stylesheet" href="css/performances.css?v=3">
 <script src="site-config.js?v=3"></script>
 <script src="site-analytics.js?v=2" defer></script>
 <script src="site-settings.js"></script>
@@ -71,7 +72,8 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <script src="site-header.js?v=5" data-page="shorts.html"></script>
 <main class="wrap shorts-page">
 <script src="js/site-premiere.js?v=4"></script>
-<section class="shorts-section" id="translations">
+<div class="video-tabs" role="tablist" aria-label="Мои видео"><button id="video-tab-shorts" type="button" role="tab" aria-selected="true" aria-controls="translations">Шортсы</button><button id="video-tab-performances" type="button" role="tab" aria-selected="false" aria-controls="performances" tabindex="-1">Песни из эфиров</button></div>
+<section class="shorts-section" id="translations" role="tabpanel" aria-labelledby="video-tab-shorts">
   <div class="sectionhead">
     <div><div class="eyebrow">ПЕРЕВОДЫ, КАВЕРЫ И АВТОРСКИЕ ПЕСНИ</div><h1>Песни без границ</h1><p>Мировые хиты на русском, любимые песни в новом исполнении и мои авторские композиции.</p></div>
     <div class="shorts-total"><strong id="shorts-total-number">17,6 млн</strong><span>просмотров роликов коллекции</span></div>
@@ -90,8 +92,16 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   </div>
   <div class="shorts-footer"><small id="shorts-updated">Просмотры по данным YouTube на 23 ноября 2026 г.</small><a class="outline" href="https://www.youtube.com/@nikamoiseeva/shorts" target="_blank" rel="noopener noreferrer">Все Shorts на YouTube →</a></div>
 </section>
+<section class="shorts-section performances-section" id="performances" role="tabpanel" aria-labelledby="video-tab-performances" hidden>
+  <div class="sectionhead"><div><div class="eyebrow">МУЗЫКА В ПРЯМОМ ЭФИРЕ</div><h2>Песни из эфиров</h2><p>Найдите любимую песню и послушайте её исполнение на записи эфира.</p></div><div class="shorts-total" id="performances-total" hidden><strong></strong><span>исполнений в архиве</span></div></div>
+  <div class="shorts-controls"><div class="search"><span aria-hidden="true">⌕</span><input id="performances-search" type="search" placeholder="Найти песню или исполнителя" aria-label="Поиск песен из эфиров"></div><label class="shorts-sort">Сортировка: <select id="performances-sort"><option value="title">По названию</option><option value="newest">Сначала новые</option><option value="count">По числу исполнений</option></select></label></div>
+  <p class="shorts-count" id="performances-count" role="status">Загрузка архива…</p>
+  <div id="performances-list" class="performances-list"></div>
+  <button type="button" class="performance-more" id="performances-more" hidden>Показать ещё</button>
+</section>
 </main>
 <script src="site-footer.js?v=2"></script>
 <script src="shorts-data.js?v=5"></script>
 <script src="shorts.js?v=10"></script>
+<script src="js/performances.js?v=3"></script>
 </body></html>

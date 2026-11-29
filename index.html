@@ -61,7 +61,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-common.css?v=2">
 <link rel="stylesheet" href="css/site-anim.css?v=1">
 
-<link rel="stylesheet" href="css/index.css?v=4">
+<link rel="stylesheet" href="css/index.css?v=5">
 <link rel="stylesheet" href="css/site-premiere.css?v=5">
 <link rel="stylesheet" href="css/site-live-panel.css?v=4">
 <script src="site-config.js?v=3"></script>
@@ -80,7 +80,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 </div></section>
 
 <div class="home-feature-pair" data-reveal>
-  <script src="site-tv-card.js"></script>
+  <script src="site-tv-card.js?v=2"></script>
 
   <section class="shorts-section" id="translations">
     <div class="shorts-text-col">
@@ -92,16 +92,17 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
         </div>
       </div>
 
+      <div class="shorts-caption">
       <a class="shorts-active-info" id="shorts-active-info" href="shorts.html" target="_blank" rel="noopener noreferrer" hidden>
         <strong class="shorts-active-title" id="shorts-active-title"></strong>
         <span class="shorts-active-meta" id="shorts-active-meta"></span>
       </a>
+      <small id="shorts-updated">Просмотры по данным YouTube на 23 ноября 2026 г.</small>
+      </div>
 
       <div class="shorts-footer">
-        <small id="shorts-updated">Просмотры по данным YouTube на 23 ноября 2026 г.</small>
-        <a class="outline youtube-button" href="shorts.html">
-          <svg class="youtube-button-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg>
-          <span>Все переводы и каверы</span>
+        <a class="outline home-card-action" href="shorts.html">
+          <span>Все переводы и каверы →</span>
         </a>
       </div>
     </div>
@@ -273,7 +274,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   <script src="site-original-songs.js"></script>
   <script src="signs/data.js"></script>
   <script src="signs/albums.js"></script>
-  <script src="site-home-signs.js"></script>
+  <script src="site-home-signs.js?v=2"></script>
 </div>
 
 <script>

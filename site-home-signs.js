@@ -101,10 +101,6 @@
           <h2>Сигны с эфиров</h2>
           <p>Тёплые фото-приветы для зрителей. Нажмите на карточку, чтобы открыть альбом.</p>
         </div>
-        <button type="button" class="outline home-signs-shuffle" id="home-signs-shuffle">
-          <span class="home-signs-shuffle-icon" aria-hidden="true">↻</span>
-          <span>Другая сигна</span>
-        </button>
       </div>
 
       <div class="home-signs-carousel" id="home-signs-carousel" aria-label="Карусель сигн с эфиров">
@@ -115,7 +111,13 @@
 
       <div class="home-signs-footer">
         <small id="home-signs-meta"></small>
-        <a class="outline" href="signs.html">Все альбомы сигн ↗</a>
+        <div class="home-signs-actions">
+          <button type="button" class="outline home-signs-shuffle" id="home-signs-shuffle">
+            <span class="home-signs-shuffle-icon" aria-hidden="true">↻</span>
+            <span>Другая сигна</span>
+          </button>
+          <a class="outline" href="signs.html">Все альбомы сигн →</a>
+        </div>
       </div>
     `;
 

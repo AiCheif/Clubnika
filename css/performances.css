@@ -1,0 +1,29 @@
+.video-tabs{display:flex;gap:6px;margin:18px 0 0;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.video-tabs button{flex:1;min-width:0;min-height:44px;border:1px solid transparent;border-radius:10px;padding:8px 12px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
+.video-tabs button[aria-selected="true"]{border-color:var(--gold);background:var(--gold);color:var(--accent-ink)}
+.video-tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.video-tabs+.shorts-section,.video-tabs~.performances-section{margin-top:12px}
+.shorts-page [hidden]{display:none!important}
+.performances-section h2{margin:8px 0 0;font-size:clamp(30px,4vw,44px);color:var(--text)}
+.performances-list{display:grid;gap:6px}
+.performance-card{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.performance-card.is-open{border-color:var(--gold)}
+.performance-card-header{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:9px 14px;border:0;border-radius:9px;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.performance-card-header:hover{background:color-mix(in srgb,var(--gold) 7%,var(--bg))}
+.performance-card-header:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.performance-card-copy{flex:1;min-width:0}
+.performance-song{display:block;font-size:17px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.performance-artist{display:block;margin-top:2px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.performance-count{flex:none;font-size:12px;color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:3px 9px}
+.performance-toggle{flex:none;width:8px;height:8px;margin:0 3px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+.performance-card-header[aria-expanded="true"] .performance-toggle{transform:rotate(225deg);border-color:var(--gold)}
+.performance-dates{display:flex;flex-wrap:wrap;gap:7px;padding:2px 14px 12px}
+.performance-link{display:block;width:clamp(88px,18vw,144px);min-width:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;color:var(--text);transition:border-color .15s}
+.performance-link:hover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--bg))}
+.performance-preview{display:grid;place-items:center;position:relative;aspect-ratio:16/9;background:var(--panel);overflow:hidden}
+.performance-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.performance-play{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#000b;color:white;font-size:13px}
+.performance-time{position:absolute;right:4px;bottom:4px;padding:1px 4px;border-radius:4px;background:#000c;color:white;font-size:11px;font-variant-numeric:tabular-nums}
+.performance-entry-date{display:block;padding:4px 3px;text-align:center;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.performance-more{display:block;margin:16px auto 0;padding:10px 20px;border:1px solid var(--gold);border-radius:9px;color:var(--gold);background:transparent;font-weight:700;min-height:44px}
+@media(max-width:540px){.video-tabs button{padding:8px 5px;font-size:14px}.performance-card-header{padding:8px 10px;gap:8px}.performance-dates{padding:2px 10px 10px}.performance-link{min-height:44px}.performance-count{font-size:11px;padding:3px 6px}.performance-song{font-size:16px}}

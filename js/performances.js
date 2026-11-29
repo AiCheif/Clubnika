@@ -1,0 +1,165 @@
+(() => {
+  const tabs = [document.getElementById('video-tab-shorts'), document.getElementById('video-tab-performances')];
+  const panels = [document.getElementById('translations'), document.getElementById('performances')];
+  if (tabs.some(tab => !tab) || panels.some(panel => !panel)) return;
+  const search = document.getElementById('performances-search');
+  const sort = document.getElementById('performances-sort');
+  const list = document.getElementById('performances-list');
+  const count = document.getElementById('performances-count');
+  const total = document.getElementById('performances-total');
+  const more = document.getElementById('performances-more');
+  const normalize = text => String(text || '').toLocaleLowerCase('ru-RU').replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+  const dateFormat = new Intl.DateTimeFormat('ru-RU', {day:'2-digit', month:'2-digit', year:'numeric', timeZone:'Europe/Moscow'});
+  const make = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  };
+  let groups = [], loaded = false, loading = false, limit = 20;
+  let selectedKey = null, expanded = null;
+
+  function coverFor(stream) {
+    const cover = typeof stream.cover === 'string' ? stream.cover : '';
+    const localPath = `data/stream-covers/${stream.videoId}.`;
+    if (cover.startsWith(localPath) && /^(?:jpe?g|png|webp|avif)$/i.test(cover.slice(localPath.length))) return cover;
+    if (/^https:\/\/(?:i\.ytimg\.com|img\.youtube\.com)\//i.test(cover)) return cover;
+    return `https://i.ytimg.com/vi/${stream.videoId}/hqdefault.jpg`;
+  }
+
+  function collapseExpanded() {
+    if (!expanded) return;
+    expanded.header.setAttribute('aria-expanded','false');
+    expanded.card.classList.remove('is-open');
+    expanded.dates.hidden = true;
+    expanded.dates.replaceChildren();
+    expanded = null;
+    selectedKey = null;
+  }
+
+  function expandGroup(group, card, header, dates) {
+    collapseExpanded();
+    selectedKey = group.id;
+    expanded = {card,header,dates};
+    header.setAttribute('aria-expanded','true');
+    card.classList.add('is-open');
+    const fragment = document.createDocumentFragment();
+    for (const entry of group.entries) {
+      const date = entry.date ? dateFormat.format(new Date(entry.date)) : 'Дата неизвестна';
+      const link = make('a','performance-link');
+      link.href = `https://www.youtube.com/watch?v=${entry.videoId}&t=${entry.seconds}s`;
+      link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', `${group.song}: смотреть исполнение ${date}, ${entry.time}`);
+      link.title = `${date} · ${entry.time}`;
+      const preview = make('span','performance-preview');
+      const image = make('img'); image.alt = ''; image.loading = 'lazy'; image.decoding = 'async';
+      const fallback = `https://i.ytimg.com/vi/${entry.videoId}/hqdefault.jpg`;
+      image.addEventListener('error',()=>{
+        if (image.src !== fallback) image.src = fallback;
+        else image.hidden = true;
+      });
+      image.src = entry.cover;
+      const play = make('span','performance-play','▶'); play.setAttribute('aria-hidden','true');
+      preview.append(image,play,make('span','performance-time',entry.time));
+      link.append(preview,make('span','performance-entry-date',date));
+      fragment.append(link);
+    }
+    dates.replaceChildren(fragment);
+    dates.hidden = false;
+  }
+
+  function render() {
+    if (!loaded) return;
+    const words = normalize(search.value).split(' ').filter(Boolean);
+    const filtered = groups.filter(group => words.every(word => group.searchKey.includes(word)));
+    filtered.sort((a,b) => sort.value === 'newest' ? b.latest-a.latest : sort.value === 'count' ? b.entries.length-a.entries.length || a.song.localeCompare(b.song,'ru') : a.song.localeCompare(b.song,'ru') || a.artist.localeCompare(b.artist,'ru'));
+    const fragment = document.createDocumentFragment();
+    const previouslySelected = selectedKey;
+    expanded = null;
+    selectedKey = null;
+    for (const [index,group] of filtered.slice(0,limit).entries()) {
+      const card = make('article','performance-card');
+      const header = make('button','performance-card-header'); header.type = 'button';
+      header.setAttribute('aria-expanded','false');
+      const copy = make('span','performance-card-copy');
+      copy.append(make('span','performance-song',group.song),make('span','performance-artist',group.artist));
+      const toggle = make('span','performance-toggle'); toggle.setAttribute('aria-hidden','true');
+      header.append(copy,make('span','performance-count',`${group.entries.length} ${group.entries.length%10>=2 && group.entries.length%10<=4 && !(group.entries.length%100>=12 && group.entries.length%100<=14) ? 'раза' : 'раз'}`),toggle);
+      const dates = make('div','performance-dates');
+      dates.id = `performance-details-${index}`;
+      dates.hidden = true;
+      header.setAttribute('aria-controls',dates.id);
+      header.addEventListener('click',()=>{
+        if (selectedKey === group.id) collapseExpanded();
+        else expandGroup(group,card,header,dates);
+      });
+      card.append(header,dates); fragment.append(card);
+      if (previouslySelected === group.id) expandGroup(group,card,header,dates);
+    }
+    list.replaceChildren(fragment);
+    count.textContent = filtered.length ? `Найдено: ${filtered.length} из ${groups.length} песен · ${filtered.reduce((n,g)=>n+g.entries.length,0)} исполнений` : 'Песни не найдены. Попробуйте изменить запрос.';
+    more.hidden = filtered.length <= limit;
+  }
+
+  async function load() {
+    if (loaded || loading) return;
+    loading = true;
+    count.textContent = 'Загрузка архива…';
+    try {
+      const response = await fetch('data/performances.json',{cache:'no-cache'});
+      if (!response.ok) throw new Error('Archive unavailable');
+      const streams = await response.json();
+      const map = new Map();
+      for (const stream of streams) {
+        if (!/^[\w-]{11}$/.test(stream.videoId)) continue;
+        const date = stream.date && Number.isFinite(Date.parse(stream.date)) ? stream.date : null;
+        const cover = coverFor(stream);
+        for (const item of stream.performances || []) {
+          if (!item.song || !item.artist || !Number.isSafeInteger(item.seconds) || item.seconds < 0) continue;
+          const artist = item.artist.replace(/\s*\(авторская(?: песня)?\)\s*$/i,'').trim();
+          const nameKey = normalize(item.song)+' | '+normalize(artist);
+          const songId = item.songId == null ? '' : String(item.songId).trim();
+          const key = songId ? `id:${songId}` : `name:${nameKey}`;
+          if (!map.has(key)) map.set(key,{id:key,searchKey:nameKey,song:item.song,artist,entries:[],latest:0});
+          const group = map.get(key);
+          const searchable = normalize([item.song,item.artist,item.sourceSong,item.sourceArtist].filter(Boolean).join(' '));
+          if (searchable && !group.searchKey.includes(searchable)) group.searchKey += ` ${searchable}`;
+          if (group.entries.some(entry=>entry.videoId===stream.videoId && entry.seconds===item.seconds)) continue;
+          group.entries.push({videoId:stream.videoId,date,seconds:item.seconds,time:item.time,cover});
+          group.latest = Math.max(group.latest,date ? Date.parse(date) : 0);
+        }
+      }
+      groups = [...map.values()];
+      for (const group of groups) group.entries.sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0)||a.seconds-b.seconds);
+      total.querySelector('strong').textContent = groups.reduce((n,g)=>n+g.entries.length,0);
+      total.hidden = false;
+      loaded = true;
+      render();
+    } catch { count.textContent = 'Не удалось загрузить архив. Попробуйте открыть вкладку ещё раз.'; }
+    finally { loading = false; }
+  }
+
+  function activate(index, updateUrl = true) {
+    tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;panels[i].hidden=i!==index;});
+    if (index===1) load(); else collapseExpanded();
+    if (updateUrl) {
+      const url = new URL(location.href);
+      if (index===1) url.searchParams.set('view','performances'); else url.searchParams.delete('view');
+      history.replaceState(history.state,'',url);
+    }
+  }
+  tabs.forEach((tab,index)=>{
+    tab.addEventListener('click',()=>activate(index));
+    tab.addEventListener('keydown',event=>{
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const next=event.key==='Home'?0:event.key==='End'?1:1-index;
+      activate(next);tabs[next].focus();
+    });
+  });
+  search.addEventListener('input',()=>{limit=20;render();});
+  sort.addEventListener('change',()=>{limit=20;render();});
+  more.addEventListener('click',()=>{limit+=20;render();});
+  const params = new URLSearchParams(location.search);
+  if (params.get('view')==='performances') { search.value=params.get('q')||''; activate(1,false); }
+})();

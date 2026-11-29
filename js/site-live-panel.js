@@ -616,7 +616,7 @@ function render(){
 
   panel.classList.toggle('is-today',today||late);
   panel.classList.toggle('is-late',late);
-  updateCta((canOrder&&isStreamDay)?'order':'comment');
+  updateCta((canOrder&&isStreamDay)?'order':'hidden');
   setRefreshRate(late?20000:60000);
 
   if(live){

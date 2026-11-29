@@ -1,7 +1,7 @@
 (() => {
-  const tabs = [document.getElementById('video-tab-shorts'), document.getElementById('video-tab-performances')];
-  const panels = [document.getElementById('translations'), document.getElementById('performances')];
-  if (tabs.some(tab => !tab) || panels.some(panel => !panel)) return;
+  const tabs = [...document.querySelectorAll('.video-tabs [role="tab"]')];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  if (!tabs.length || panels.some(panel => !panel) || !panels.some(panel => panel.id === 'performances')) return;
   const search = document.getElementById('performances-search');
   const sort = document.getElementById('performances-sort');
   const list = document.getElementById('performances-list');
@@ -141,19 +141,21 @@
 
   function activate(index, updateUrl = true) {
     tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;panels[i].hidden=i!==index;});
-    if (index===1) load(); else collapseExpanded();
+    const panelId = panels[index].id;
+    if (panelId==='performances') load(); else collapseExpanded();
     if (updateUrl) {
       const url = new URL(location.href);
-      if (index===1) url.searchParams.set('view','performances'); else url.searchParams.delete('view');
+      if (panelId==='translations') url.searchParams.delete('view'); else url.searchParams.set('view',panelId);
       history.replaceState(history.state,'',url);
     }
+    document.dispatchEvent(new CustomEvent('video-tab-change',{detail:{panelId}}));
   }
   tabs.forEach((tab,index)=>{
     tab.addEventListener('click',()=>activate(index));
     tab.addEventListener('keydown',event=>{
       if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
       event.preventDefault();
-      const next=event.key==='Home'?0:event.key==='End'?1:1-index;
+      const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
       activate(next);tabs[next].focus();
     });
   });
@@ -161,5 +163,9 @@
   sort.addEventListener('change',()=>{limit=20;render();});
   more.addEventListener('click',()=>{limit+=20;render();});
   const params = new URLSearchParams(location.search);
-  if (params.get('view')==='performances') { search.value=params.get('q')||''; activate(1,false); }
+  const initial = panels.findIndex(panel => panel.id === params.get('view'));
+  if (initial>=0) {
+    if (panels[initial].id==='performances') search.value=params.get('q')||'';
+    activate(initial,false);
+  }
 })();

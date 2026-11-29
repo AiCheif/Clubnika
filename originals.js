@@ -14,7 +14,7 @@
  const link=(label,href,cls='original-button')=>{const a=el('a',cls,label);a.href=href;return a};
  for(const title of songs){
   const videos=clips.filter(c=>c.type==='original'&&c.song===title).sort((a,b)=>(b.views||0)-(a.views||0));
-  const shortsURL='shorts.html?type=original&song='+encodeURIComponent(title);
+  const shortsURL='videos.html?type=original&song='+encodeURIComponent(title);
   const premiere=title===release?.title;
   const card=el('article','original-card'+(premiere?' original-premiere':''));const cover=premiere?link('','release.html','original-cover'):videos.length?link('',shortsURL,'original-cover'):el('div','original-cover','♫');
   if(title==='Письмецо')card.id='pismetso';

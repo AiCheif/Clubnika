@@ -186,7 +186,7 @@ html.reload-top body{overflow-anchor:none}
 @media(max-width:900px){.shorts-page .shorts-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:740px){.shorts-page .shorts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shorts-page .shorts-controls{align-items:stretch;flex-direction:column}.shorts-page .shorts-sort{justify-content:space-between}.shorts-page .short-copy{padding:10px}.shorts-page .short-copy strong{font-size:15px}.shorts-page .short-views{font-size:14px}}
 .shorts-page .shorts-song-filter{margin-bottom:14px}.shorts-page .shorts-song-filter[hidden]{display:none!important}.short-copy .short-category:not(:first-child){border:0;padding:0;font-size:13px;overflow-wrap:anywhere}
-/* Compact layout for shorts.html (#translations) */
+/* Compact layout for videos.html (#translations) */
 .shorts-page .shorts-section {
   margin: 14px 0;
   padding: clamp(14px, 2.2vw, 22px);

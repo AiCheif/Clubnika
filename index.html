@@ -70,11 +70,11 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <script src="js/site-anim.js?v=3" defer></script>
 </head>
 <body class="site-unified-panels">
-<script src="site-header.js?v=5" data-page="index.html"></script>
+<script src="site-header.js?v=6" data-page="index.html"></script>
 <main class="wrap">
 <script src="js/site-premiere.js?v=4"></script>
 <script src="js/site-live-panel.js?v=7" data-show-order></script>
-<section class="hero"><h1 class="eyebrow hero-heading">ПЕСНИ, КОТОРЫЕ МЫ ЛЮБИМ</h1><div class="photo-gallery"><div class="photo-visual"><div class="photo-frame"><img id="hero-photo" src="img/photo_2026-11-22_14-20-12.jpg" alt="Ника Моисеева в студии звукозаписи" width="1536" height="2048"><div class="photo-controls" id="photo-controls" hidden aria-label="Выбор фотографии"></div></div></div></div><div class="hero-copy"><p class="hero-intro">Привет, я Ника! На моих музыкальных эфирах звучат любимые песни, душевные мелодии и мои авторские композиции. Мне нравится открывать знакомую музыку заново и делиться с вами новыми песнями. Здесь можно выбрать композицию для ближайшего эфира, спеть вместе со мной и просто провести вечер в тёплой компании. Буду рада видеть вас в нашей клубничной семье! 🍓</p><div class="hero-actions hero-about"><a class="outline about-cta" href="about.html">Узнать обо мне</a></div><div class="hero-stats" aria-label="Репертуар Ники"><a href="songs.html"><strong id="total" data-count="734">734</strong><span>Песни в репертуаре</span></a><a href="originals.html"><strong data-count="10">10</strong><span>Авторских песен </span></a><a href="shorts.html"><strong id="hero-views" data-count="auto">69,3 млн</strong><span>Просмотров <svg class="youtube-button-icon" viewBox="-7 -7 31 31" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg></span></a></div>
+<section class="hero"><h1 class="eyebrow hero-heading">ПЕСНИ, КОТОРЫЕ МЫ ЛЮБИМ</h1><div class="photo-gallery"><div class="photo-visual"><div class="photo-frame"><img id="hero-photo" src="img/photo_2026-11-22_14-20-12.jpg" alt="Ника Моисеева в студии звукозаписи" width="1536" height="2048"><div class="photo-controls" id="photo-controls" hidden aria-label="Выбор фотографии"></div></div></div></div><div class="hero-copy"><p class="hero-intro">Привет, я Ника! На моих музыкальных эфирах звучат любимые песни, душевные мелодии и мои авторские композиции. Мне нравится открывать знакомую музыку заново и делиться с вами новыми песнями. Здесь можно выбрать композицию для ближайшего эфира, спеть вместе со мной и просто провести вечер в тёплой компании. Буду рада видеть вас в нашей клубничной семье! 🍓</p><div class="hero-actions hero-about"><a class="outline about-cta" href="about.html">Узнать обо мне</a></div><div class="hero-stats" aria-label="Репертуар Ники"><a href="songs.html"><strong id="total" data-count="734">734</strong><span>Песни в репертуаре</span></a><a href="originals.html"><strong data-count="10">10</strong><span>Авторских песен </span></a><a href="videos.html"><strong id="hero-views" data-count="auto">69,3 млн</strong><span>Просмотров <svg class="youtube-button-icon" viewBox="-7 -7 31 31" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg></span></a></div>
   <script src="viewer-comments.js"></script>
   <script src="site-viewer-quotes.js" data-show-support></script>
 </div></section>
@@ -93,7 +93,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       </div>
 
       <div class="shorts-caption">
-      <a class="shorts-active-info" id="shorts-active-info" href="shorts.html" target="_blank" rel="noopener noreferrer" hidden>
+      <a class="shorts-active-info" id="shorts-active-info" href="videos.html" target="_blank" rel="noopener noreferrer" hidden>
         <strong class="shorts-active-title" id="shorts-active-title"></strong>
         <span class="shorts-active-meta" id="shorts-active-meta"></span>
       </a>
@@ -101,7 +101,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       </div>
 
       <div class="shorts-footer">
-        <a class="outline home-card-action" href="shorts.html">
+        <a class="outline home-card-action" href="videos.html">
           <span>Все переводы и каверы →</span>
         </a>
       </div>
@@ -153,7 +153,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       }
 
       function getShortHref(item) {
-        return item.url || (item.id ? `https://www.youtube.com/shorts/${encodeURIComponent(item.id)}` : "shorts.html");
+        return item.url || (item.id ? `https://www.youtube.com/shorts/${encodeURIComponent(item.id)}` : "videos.html");
       }
 
       function esc(v) {
@@ -271,7 +271,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 </div>
 
 <div class="home-feature-pair" data-reveal>
-  <script src="site-original-songs.js"></script>
+  <script src="site-original-songs.js?v=2"></script>
   <script src="signs/data.js"></script>
   <script src="signs/albums.js"></script>
   <script src="site-home-signs.js?v=2"></script>
@@ -290,4 +290,4 @@ document.addEventListener('click',e=>{for(const menu of moreMenus)if(menu.open&&
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const opened=moreMenus.find(m=>m.open);moreMenus.forEach(m=>m.open=false);if(opened)opened.querySelector('summary').focus()}});
 for(const menu of moreMenus)menu.addEventListener('toggle',()=>{if(menu.open)for(const other of moreMenus)if(other!==menu)other.open=false});
 </script>
-<script src="shorts-data.js?v=6"></script><script src="shorts.js?v=11"></script></body></html>
+<script src="shorts-data.js?v=6"></script><script src="shorts.js?v=12"></script></body></html>

@@ -87,7 +87,7 @@
     }
   }
 
-  if (date) date.textContent = `Просмотры по данным YouTube на ${updated}`;
+  if (date) date.textContent = `На ${updated}`;
 
   const sentinel = make('div', 'shorts-sentinel');
   sentinel.setAttribute('aria-hidden', 'true');

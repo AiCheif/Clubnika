@@ -61,6 +61,20 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-common.css?v=2">
 <link rel="stylesheet" href="css/site-anim.css?v=1">
 <link rel="stylesheet" href="css/about.css?v=1">
+<style>
+  .about-page .about-feature-pair{grid-template-columns:minmax(0,1fr)}
+  .about-page #about-shorts .about-shorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:860px;margin-inline:auto}
+  .about-page #about-shorts .about-short{min-width:0;display:flex;flex-direction:column;gap:6px}
+  .about-page #about-shorts .about-short-preview{position:relative;display:block;width:100%;max-width:210px;max-height:none;aspect-ratio:9/16;margin-inline:auto;overflow:hidden}
+  .about-page #about-shorts .about-short-preview img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:640px){
+    .about-page #about-shorts .about-shorts{grid-template-columns:minmax(0,1fr);gap:8px}
+    .about-page #about-shorts .about-short{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:1fr 1fr;gap:4px 12px;text-align:left;align-items:center}
+    .about-page #about-shorts .about-short-preview{grid-row:1/3;max-width:none;margin:0}
+    .about-page #about-shorts .about-short>strong{align-self:end;overflow-wrap:anywhere}
+    .about-page #about-shorts .about-short>small{align-self:start}
+  }
+</style>
 <script src="site-config.js?v=3"></script>
 <script src="site-analytics.js?v=2" defer></script>
 <script src="site-settings.js"></script>
@@ -110,6 +124,14 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
           </span>
           <strong>А как бы вы ответили на эти вопросы?</strong>
           <small>Мини-интервью · YouTube Shorts</small>
+        </a>
+        <a class="about-short" data-spotlight href="https://www.youtube.com/shorts/CWLd3CSnxoY" target="_blank" rel="noopener noreferrer">
+          <span class="about-short-preview">
+            <img src="https://i.ytimg.com/vi/CWLd3CSnxoY/oardefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CWLd3CSnxoY/hqdefault.jpg'" alt="" loading="lazy">
+            <span class="tv-play" aria-hidden="true">▶</span>
+          </span>
+          <strong>Ещё немного обо мне</strong>
+          <small>YouTube Shorts</small>
         </a>
       </div>
     </section>

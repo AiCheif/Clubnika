@@ -36,7 +36,7 @@ foreach ($stream in $streams) {
         continue
     }
 
-    & $ytDlp --no-playlist --skip-download --write-auto-subs `
+    & $ytDlp --cookies-from-browser firefox --js-runtimes node --ignore-no-formats-error --no-playlist --skip-download --write-auto-subs `
         --sub-langs ru --sub-format vtt `
         -o "$output\${date}_${id}.%(ext)s" `
         "https://www.youtube.com/watch?v=$id"

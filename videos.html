@@ -152,14 +152,19 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   const closeBtn = document.getElementById('video-modal-close');
   if (!modal || !iframe || typeof modal.showModal !== 'function') return;
 
-  function openPlayer(link) {
+  let savedScrollY = 0;
+  let lastTrigger = null;
 
+  function openPlayer(link) {
     const videoId = link.dataset.videoId;
     if (!/^[\w-]{11}$/.test(videoId || '')) return false;
     const isShort = link.dataset.videoType === 'short';
     const start = Math.max(0, parseInt(link.dataset.start || '0', 10) || 0);
     const params = new URLSearchParams({autoplay: '1', rel: '0', playsinline: '1'});
     if (start > 0) params.set('start', String(start));
+
+    savedScrollY = window.scrollY;
+    lastTrigger = link;
 
     modal.classList.toggle('is-short', isShort);
     titleEl.textContent = link.dataset.videoTitle || link.textContent.trim();
@@ -184,6 +189,10 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   });
   modal.addEventListener('close', () => {
     iframe.src = 'about:blank';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus({preventScroll: true});
+    }
+    window.scrollTo({top: savedScrollY, behavior: 'instant'});
   });
 })();
 </script>

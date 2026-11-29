@@ -290,4 +290,4 @@ document.addEventListener('click',e=>{for(const menu of moreMenus)if(menu.open&&
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const opened=moreMenus.find(m=>m.open);moreMenus.forEach(m=>m.open=false);if(opened)opened.querySelector('summary').focus()}});
 for(const menu of moreMenus)menu.addEventListener('toggle',()=>{if(menu.open)for(const other of moreMenus)if(other!==menu)other.open=false});
 </script>
-<script src="shorts-data.js?v=5"></script><script src="shorts.js?v=8"></script></body></html>
+<script src="shorts-data.js?v=6"></script><script src="shorts.js?v=11"></script></body></html>

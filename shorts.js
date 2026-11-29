@@ -1,11 +1,14 @@
 (() => {
   const grid = document.getElementById('shorts-grid');
-  if (!grid || typeof shortsCatalog === 'undefined') return;
+  if (typeof shortsCatalog === 'undefined') return;
   const {items, updated} = shortsCatalog;
   const channelOrder = new Map((shortsCatalog.chronology || []).map((id, index) => [id, index]));
   const newestFirst = (a, b) => (channelOrder.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (channelOrder.get(b.id) ?? Number.MAX_SAFE_INTEGER);
   const countFormat = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 1});
   const formatViews = n => n >= 1000000 ? `${countFormat.format(n / 1000000)} млн` : n >= 1000 ? `${countFormat.format(n / 1000)} тыс.` : countFormat.format(n);
+  const heroViews = document.getElementById('hero-views');
+  if (heroViews) heroViews.textContent = formatViews(items.reduce((sum, item) => sum + (Number.isFinite(item.views) ? item.views : 0), 0));
+  if (!grid) return;
   const category = item => item.type === 'original' ? 'Авторская песня' : item.type === 'cover' ? 'Кавер' : 'Перевод песни';
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
@@ -58,8 +61,6 @@
   const date = document.getElementById('shorts-updated');
   if (total) total.textContent = formatViews(displayed.reduce((sum, item) => sum + (Number.isFinite(item.views) ? item.views : 0), 0));
 
-  const heroViews = document.getElementById('hero-views');
-  if (heroViews) heroViews.textContent = formatViews(items.reduce((sum, item) => sum + (Number.isFinite(item.views) ? item.views : 0), 0));
 
   const daily = document.getElementById('my-music');
   const songLinks = window.NikaSiteConfig?.originalSongLinks;

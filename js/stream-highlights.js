@@ -34,25 +34,19 @@
     link.rel = 'noopener noreferrer';
     const date = item.date.split('-').reverse().join('.');
     link.dataset.videoId = item.videoId;
+    link.dataset.videoType = 'short';
     link.dataset.start = String(item.start);
     link.dataset.videoTitle = item.title;
-    link.dataset.videoMeta = `${item.category} · ${date}`;
-    link.setAttribute('aria-label',`${item.title}. ${item.description}. ${date}`);
+    link.dataset.videoMeta = date;
+    link.setAttribute('aria-label',`${item.title} (${date}). ${item.description}`);
 
-    const meta = make('span','moment-meta');
-    meta.append(
-      make('span','moment-category',item.category),
+    const head = make('span','moment-head');
+    head.append(
+      make('strong','moment-title',item.title),
       make('span','moment-date',date)
     );
 
-    const copy = make('span','moment-copy');
-    copy.append(
-      meta,
-      make('strong','moment-title',item.title),
-      make('span','moment-description',item.description)
-    );
-
-    link.append(copy);
+    link.append(head, make('span','moment-description',item.description));
     return link;
   }
 

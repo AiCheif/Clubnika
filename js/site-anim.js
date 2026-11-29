@@ -73,7 +73,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Встраивание переключателя «Анимации» в блок настроек (.footer-settings)
+     1. Встраивание переключателя «Анимации» в верхнее меню настроек
      ------------------------------------------------------------------------ */
   function mountFooterControl(container) {
     if (!container || document.getElementById('clubnika-anim-select')) return true;
@@ -104,7 +104,7 @@
 
   function initFooterSetting() {
     try {
-      const existing = document.querySelector('.footer-settings');
+      const existing = document.querySelector('.site-settings-controls');
       if (mountFooterControl(existing)) return;
 
       if (!document.body) {
@@ -113,7 +113,7 @@
       }
 
       const observer = new MutationObserver(() => {
-        const target = document.querySelector('.footer-settings');
+        const target = document.querySelector('.site-settings-controls');
         if (mountFooterControl(target)) observer.disconnect();
       });
       observer.observe(document.body, { childList: true, subtree: true });

@@ -21,21 +21,6 @@
   const showPlatforms = !script.hasAttribute('data-hide-platforms');
   if (showPlatforms) main.insertAdjacentHTML('beforeend', markup);
 
-  const themeMarkup = `
-    <div class="footer-settings">
-      <label class="theme-picker" for="theme-picker"><span>Тема</span>
-        <select id="theme-picker" aria-label="Тема сайта">
-          <option value="scarlet">Алое золото</option>
-          <option value="berry">Клубничная</option>
-          <option value="winter">Зимняя сказка</option>
-          <option value="lavender">Лавандовая</option>
-          <option value="honey">Медовая</option>
-          <option value="lime">Лаймовая</option>
-          <option value="coral">Коралловая</option>
-        </select>
-      </label>
-    </div>
-  `;
 
   script.insertAdjacentHTML('beforebegin', `
     <footer class="wrap">
@@ -46,7 +31,6 @@
         <span class="footer-sep" aria-hidden="true">·</span>
         <button type="button" class="footer-share-btn" id="footer-share-btn">Поделиться</button>
       </div>
-      ${themeMarkup}
     </footer>
   `);
 

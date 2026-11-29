@@ -7,26 +7,48 @@
   script.insertAdjacentHTML('beforebegin',"<header class=\"top\"><div class=\"wrap nav\"><div class=\"brandarea\"><a class=\"brand\" href=\"index.html\"><span class=\"berry logo-image-mode\"><img class=\"selected-logo\" src=\"img/logo-ruby.png\" alt=\"\" width=\"44\" height=\"44\"></span><span>Ника <b>Моисеева</b><small>МУЗЫКА ОТ ДУШИ <span class=\"brand-note\" aria-hidden=\"true\">♫</span></small></span></a></div><details class=\"site-menu\" open><summary aria-label=\"Меню сайта\">☰ <span>Меню</span></summary><nav class=\"site-nav\" aria-label=\"Навигация по сайту\"><a href=\"index.html\"><svg class=\"nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m3 10 9-7 9 7v10h-6v-6H9v6H3z\"/></svg><span>Главная</span></a><a href=\"songs.html\"><svg class=\"nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9 18V5l12-2v13M9 7l12-2\"/><ellipse cx=\"6\" cy=\"18\" rx=\"3\" ry=\"2\"/><ellipse cx=\"18\" cy=\"16\" rx=\"3\" ry=\"2\"/></svg><span>Заказать песню</span></a><a href=\"about.html\"><svg class=\"nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21v-2a8 8 0 0 1 16 0v2\"/></svg><span>Обо мне</span></a><a href=\"originals.html\"><svg class=\"nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 5h13M3 10h9M3 15h6\"/><path d=\"M17 17V5l4 2v3M17 17c0 2-3 3-5 2s-1-4 2-4h3\"/></svg><span>Моё творчество</span></a><a href=\"release.html\"><svg class=\"nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M12 5a7 7 0 0 1 7 7M12 19a7 7 0 0 1-7-7\"/></svg><span>Новый релиз</span></a><a href=\"news.html\"><svg class=\"nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 5h12v14H4z\"/><path d=\"M16 9h4v8a2 2 0 0 1-2 2h-2\"/><path d=\"M8 9h4M8 13h4\"/></svg><span>Новости</span></a><a href=\"shorts.html\"><svg class=\"nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"4\"/><path d=\"m10 9 5 3-5 3z\" fill=\"currentColor\" stroke=\"none\"/></svg><span>Мои видео</span></a><a href=\"signs.html\"><svg class=\"nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><circle cx=\"8\" cy=\"9\" r=\"2\"/><path d=\"m3 17 5-5 4 4 4-5 5 5\"/></svg><span>Сигны</span></a><a href=\"support.html\"><svg class=\"nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20.8 5.4a5 5 0 0 0-7.1 0L12 7.1l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.5a5 5 0 0 0 0-7.1Z\"/></svg><span>Доброе слово</span></a></nav></details>\n</div></header>");
   const header=script.previousElementSibling,menu=header.querySelector('.site-menu');
   const page=script.dataset.page||location.pathname.split('/').pop()||'index.html';
+  header.dataset.page=page;
+  document.documentElement.classList.add('site-header-ready');
+  document.documentElement.classList.toggle('site-song-page',page==='songs.html');
   const active=header.querySelectorAll('.site-nav a');
   for(const item of active)if(item.getAttribute('href')===page)item.setAttribute('aria-current','page');
-  const mq=matchMedia('(max-width:900px)');
-  const sync=()=>menu.open=!mq.matches;
+  const mq=matchMedia('(max-width:1050px)');
+  const nav=header.querySelector('.site-nav');
+  nav.insertAdjacentHTML('beforeend',`<button type="button" class="site-settings-trigger" id="site-settings-trigger" aria-label="Настройки сайта" title="Настройки сайта" aria-expanded="false" aria-controls="site-settings-panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 2.8 2.2 1.3 2.8-.8 2 3.5-2.1 2v2.4l2.1 2-2 3.5-2.8-.8-2.2 1.3L14 22h-4l-.7-2.8-2.2-1.3-2.8.8-2-3.5 2.1-2v-2.4l-2.1-2 2-3.5 2.8.8 2.2-1.3z"/><circle cx="12" cy="12" r="3"/></svg><span>Настройки</span></button>`);
+  header.querySelector('.nav').insertAdjacentHTML('beforeend',`<div class="site-settings-panel" id="site-settings-panel" hidden><div class="site-settings-heading"><strong>Настройки сайта</strong><button type="button" class="site-settings-close" aria-label="Закрыть настройки">×</button></div><div class="site-settings-controls"><label class="theme-picker" for="theme-picker"><span>Тема</span><select id="theme-picker" aria-label="Тема сайта"><option value="scarlet">Алое золото</option><option value="berry">Клубничная</option><option value="winter">Зимняя сказка</option><option value="lavender">Лавандовая</option><option value="honey">Медовая</option><option value="lime">Лаймовая</option><option value="coral">Коралловая</option></select></label><label class="mascot-picker" for="mascot-picker"><span>Маскот</span><select id="mascot-picker" aria-label="Выбор маскота"><option value="off">Откл.</option><option value="default">Казачок</option><option value="second">Красавица</option></select></label></div></div>`);
+  const settings=header.querySelector('#site-settings-panel');
+  const gear=header.querySelector('#site-settings-trigger');
+  const setSettingsOpen=open=>{settings.hidden=!open;gear.setAttribute('aria-expanded',String(open));if(open&&mq.matches)menu.open=false;};
+  gear.addEventListener('click',()=>{const open=settings.hidden;setSettingsOpen(open);if(open)settings.querySelector('select').focus();});
+  settings.querySelector('.site-settings-close').addEventListener('click',()=>{setSettingsOpen(false);(mq.matches?menu.querySelector('summary'):gear).focus();});
+  const sync=()=>{menu.open=!mq.matches;setSettingsOpen(false);};
   sync();
   mq.addEventListener?.('change',sync);
-  document.addEventListener('click',e=>{if(mq.matches&&menu.open&&!menu.contains(e.target))menu.open=false});
+  document.addEventListener('click',e=>{if(mq.matches&&menu.open&&!menu.contains(e.target))menu.open=false;if(!settings.hidden&&!settings.contains(e.target)&&!gear.contains(e.target))setSettingsOpen(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!settings.hidden){setSettingsOpen(false);(mq.matches?menu.querySelector('summary'):gear).focus();}});
 
   const mascotMode=document.body?.dataset.mascot||(page==='index.html'?'home':'');
-  if(mascotMode!=='off'){
-    const preload=document.createElement('link');
-    preload.rel='preload';
-    preload.as='fetch';
-    preload.href='./floating-menu.json';
-    preload.crossOrigin='anonymous';
-    document.head.append(preload);
-
+  const mascotPicker=settings.querySelector('#mascot-picker');
+  const mascotKey='clubnika_mascot_id';
+  const root=document.documentElement;
+  let choice='off',mascotLoading=false;
+  try{const saved=localStorage.getItem(mascotKey);if(['default','second','off'].includes(saved))choice=saved;}catch{}
+  root.dataset.mascotChoice=choice;
+  mascotPicker.value=choice;
+  const loadMascot=()=>{
+    if(mascotMode==='off'||root.dataset.mascotChoice==='off'||mascotLoading||document.getElementById('mascot-dock'))return;
+    mascotLoading=true;
     const mascotScript=document.createElement('script');
-    mascotScript.src='./mascot.js';
+    mascotScript.src='./mascot.js?v=2';
     if(mascotMode)mascotScript.dataset.mode=mascotMode;
+    mascotScript.onload=mascotScript.onerror=()=>{mascotLoading=false;mascotScript.remove();};
     document.head.append(mascotScript);
-  }
+  };
+  mascotPicker.addEventListener('change',()=>{
+    root.dataset.mascotChoice=mascotPicker.value;
+    try{localStorage.setItem(mascotKey,mascotPicker.value);}catch{}
+    window.ClubnikaMascot?.destroy();
+    loadMascot();
+  });
+  loadMascot();
 })();

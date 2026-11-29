@@ -9,7 +9,7 @@
     if (!body || !main) return;
 
     const mode = currentScript?.dataset.mode || body.dataset.mascot || '';
-    if (mode === 'off' || document.getElementById('mascot-dock')) return;
+    if (mode === 'off' || document.documentElement.dataset.mascotChoice === 'off' || document.getElementById('mascot-dock')) return;
 
     const basePath = new URL('./', baseHref).pathname.replace(/\/+$/, '');
     const currentPath = location.pathname.replace(/\/+$/, '');
@@ -86,14 +86,6 @@
       <div class="mascot-dock is-hidden" id="mascot-dock">
         <div class="mascot-popover" id="mascot-popover" role="dialog" aria-label="Меню маскота" aria-hidden="true" hidden>
           <div class="mascot-screen" data-screen="main"></div>
-          <div class="mascot-screen" data-screen="settings" hidden>
-            <button type="button" class="mascot-back-btn" data-go="main">‹ Назад</button>
-            <div class="footer-settings mascot-menu-settings">
-              <label class="mascot-picker" for="mascot-picker"><span>Маскот</span>
-                <select id="mascot-picker" aria-label="Выбор маскота"></select>
-              </label>
-            </div>
-          </div>
         </div>
         <button type="button" class="mascot-trigger" id="mascot-trigger" aria-expanded="false" aria-controls="mascot-popover" aria-label="Открыть меню">
           <span class="mascot-media" id="mascot-media"></span>
@@ -108,30 +100,10 @@
     const mediaBox = document.getElementById('mascot-media');
     const labelBox = document.getElementById('mascot-label');
     const mainScreen = popover.querySelector('[data-screen="main"]');
-    const settingsScreen = popover.querySelector('[data-screen="settings"]');
-    const settingsSlot = settingsScreen.querySelector('.mascot-menu-settings');
-    const mascotPickerLabel = settingsScreen.querySelector('.mascot-picker');
-    const mascotSelect = settingsScreen.querySelector('#mascot-picker');
 
     // Гарантируем работу pointer-перетаскивания на сенсорных экранах
     trigger.style.touchAction = 'none';
 
-    const themeLabel = document.querySelector('footer.wrap .theme-picker');
-    const themeHomeParent = themeLabel?.parentElement || null;
-
-    const syncThemePickerLocation = dockVisible => {
-      if (!themeLabel) return;
-      if (dockVisible && settingsSlot && dock.isConnected) {
-        if (themeLabel.parentElement !== settingsSlot) settingsSlot.append(themeLabel);
-      } else {
-        const fallbackParent = themeHomeParent?.isConnected
-          ? themeHomeParent
-          : document.querySelector('footer.wrap .footer-settings');
-        if (fallbackParent && themeLabel.parentElement !== fallbackParent) {
-          fallbackParent.append(themeLabel);
-        }
-      }
-    };
 
     let isOpen = false;
     let isReady = false;
@@ -315,7 +287,6 @@
       clearTimeout(dragResetTimer);
       dragResetTimer = 0;
       resizeObserver?.disconnect();
-      syncThemePickerLocation(false);
       dock.remove();
       delete window.ClubnikaMascot;
     };
@@ -346,7 +317,6 @@
       if (signal.aborted || !isReady || isOpen) return;
       const show = window.scrollY >= scrollThreshold;
       dock.classList.toggle('is-hidden', !show);
-      syncThemePickerLocation(show);
 
       if (!Object.keys(animations).length) {
         syncPlayback();
@@ -505,25 +475,11 @@
         id: x.id != null && String(x.id).trim() !== '' ? String(x.id) : `mascot-${idx}`
       }));
 
-      let savedId = '';
-      try { savedId = localStorage.getItem(MASCOT_STORAGE_KEY) || ''; } catch {}
+      let savedId = document.documentElement.dataset.mascotChoice || '';
+      if (!savedId) try { savedId = localStorage.getItem(MASCOT_STORAGE_KEY) || ''; } catch {}
+      if (savedId === 'off') { destroy(); return; }
       const currentMascot = list.find(x => x.id === savedId) || list[0];
-      const hasMultiple = list.length > 1;
 
-      if (mascotSelect) {
-        mascotSelect.innerHTML = list.map(x => `<option value="${esc(x.id)}">${esc(x.name || x.id)}</option>`).join('');
-        mascotSelect.value = currentMascot.id;
-        mascotSelect.disabled = !hasMultiple;
-        if (mascotPickerLabel) mascotPickerLabel.hidden = !hasMultiple;
-
-        mascotSelect.onchange = () => {
-          const next = list.find(x => x.id === mascotSelect.value) || list[0];
-          try { localStorage.setItem(MASCOT_STORAGE_KEY, next.id); } catch {}
-          applyMascot(next);
-          if (isOpen) playAnimation('invite');
-          else update();
-        };
-      }
 
       applyMascot(currentMascot);
 
@@ -547,16 +503,7 @@
         `;
       }).join('');
 
-      const hasSettings = hasMultiple || Boolean(themeLabel);
-      const settingsBtnMarkup = hasSettings ? `
-        <button type="button" class="mascot-item mascot-nav-btn" data-go="settings">
-          <span class="mascot-item-icon" aria-hidden="true">⚙️</span>
-          <span class="mascot-item-body"><span class="mascot-item-title">Настройки</span></span>
-          <span class="mascot-item-arrow" aria-hidden="true">›</span>
-        </button>
-      ` : '';
-
-      mainScreen.innerHTML = `${linksMarkup}${settingsBtnMarkup}`;
+      mainScreen.innerHTML = linksMarkup;
 
       isReady = true;
       update();

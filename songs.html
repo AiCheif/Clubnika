@@ -54,9 +54,9 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 </script>
 <meta name="description" content="Репертуар Ники Моисеевой. Найдите и закажите любимую песню на стриме.">
 <title>Заказать песню — Ника Моисеева</title>
-<link rel="stylesheet" href="css/site-nav.css">
+<link rel="stylesheet" href="css/site-nav.css?v=2">
 <link rel="stylesheet" href="css/site-themes.css">
-<link rel="stylesheet" href="css/site-common.css">
+<link rel="stylesheet" href="css/site-common.css?v=2">
 <link rel="stylesheet" href="css/site-anim.css?v=1">
 <link rel="stylesheet" href="css/songs.css?v=4">
 <style>
@@ -90,7 +90,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-live-panel.css?v=3">
 </head>
 <body>
-<script src="site-header.js" data-page="songs.html"></script>
+<script src="site-header.js?v=2" data-page="songs.html"></script>
 <main class="wrap">
 <script src="js/site-premiere.js?v=3"></script>
 <script src="js/site-live-panel.js?v=6"></script>
@@ -200,7 +200,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 
 <details class="order-prices" data-reveal><summary class="order-prices-summary">Условия заказа песен</summary><div class="order-prices-body"><div class="price-grid"><article class="price-card" data-spotlight><strong>от 250 ₽</strong><b>🎵 Заказ песни</b><small>В порядке очереди</small></article><article class="price-card" data-spotlight><strong>от 700 ₽</strong><b>💌 Песня с сигной</b><small>В порядке очереди + персональная сигна</small></article><article class="price-card priority" data-spotlight><strong>от 1 000 ₽</strong><b>⭐ Песня вне очереди</b><small>Приоритет + персональная сигна</small></article></div><div class="sign-explainer"><p><strong>Что такое сигна?</strong> Это персональная фотография или короткое видео-приветствие от Ники специально для вас.</p><a class="outline" href="signs.html">🍓 Посмотреть примеры</a></div><p class="order-note">Если не успею исполнить вашу песню в текущем эфире, заказ может быть перенесён на следующую трансляцию. Особенно это касается песен в порядке очереди. Спасибо за понимание! 🍓</p></div></details>
 </main>
-<script src="site-footer.js" data-hide-platforms></script>
+<script src="site-footer.js?v=2" data-hide-platforms></script>
 
 <dialog id="order">
   <button type="button" id="close" class="close" aria-label="Закрыть">×</button>
@@ -1076,5 +1076,5 @@ Promise.resolve(document.getElementById('catalog-data').textContent)
     $('songs').textContent = 'Обновите страницу или откройте исходный сонглист.';
   });
 </script>
-<script src="js/site-anim.js" defer></script>
+<script src="js/site-anim.js?v=3" defer></script>
 </body></html>

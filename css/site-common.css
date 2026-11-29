@@ -356,7 +356,7 @@ select {
   outline: 1px solid var(--line);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1050px) {
   .site-menu summary { display: flex; align-items: center; gap: 7px; min-height: 44px; }
   .site-menu:not([open]) > .site-nav { display: none; }
   .site-menu[open] > .site-nav {

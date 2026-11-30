@@ -125,6 +125,7 @@ export async function initHighlightsPrivate({ panel, getItems, onChange }) {
       }
     } catch (err) {
       console.error('Firebase read error:', err);
+      console.error('Firebase read error. Текущий UID:', currentUser?.uid, err);
       showToast('Нет доступа к базе: проверьте Rules и UID');
     }
   }

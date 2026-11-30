@@ -1816,5 +1816,419 @@
       "file": "1(1).txt",
       "line": 3780
     }
+  },
+  {
+    "id": "m2-9SQVVffw-154",
+    "date": "2026-11-07",
+    "title": "Картошка задержала эфир",
+    "category": "Юмор с чатом",
+    "description": "Ника признаётся, что опоздала на трансляцию из-за приготовления пюре, а затем ещё и перепутала время начала эфира в превью.",
+    "videoId": "m2-9SQVVffw",
+    "start": 154,
+    "end": 219,
+    "startTime": "2:34",
+    "endTime": "3:39",
+    "url": "https://www.youtube.com/watch?v=m2-9SQVVffw&t=154s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 26097
+    }
+  },
+  {
+    "id": "m2-9SQVVffw-226",
+    "date": "2026-11-07",
+    "title": "Первый снег выпил",
+    "category": "Оговорка",
+    "description": "Рассказывая о первом снеге, Ника вместо «выпал» говорит «выпил». Зрители подхватывают оговорку.",
+    "videoId": "m2-9SQVVffw",
+    "start": 226,
+    "end": 248,
+    "startTime": "3:46",
+    "endTime": "4:08",
+    "url": "https://www.youtube.com/watch?v=m2-9SQVVffw&t=226s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 26106
+    }
+  },
+  {
+    "id": "m2-9SQVVffw-6208",
+    "date": "2026-11-07",
+    "title": "Peugeot двухтысячного года",
+    "category": "Юмор с чатом",
+    "description": "Зрители предлагают собирать деньги на машину. Ника объясняет, что сейчас важнее новые песни, и шутит, что разве что на старенький Peugeot накопят.",
+    "videoId": "m2-9SQVVffw",
+    "start": 6208,
+    "end": 6245,
+    "startTime": "1:43:28",
+    "endTime": "1:44:05",
+    "url": "https://www.youtube.com/watch?v=m2-9SQVVffw&t=6208s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 26979
+    }
+  },
+  {
+    "id": "m2-9SQVVffw-6740",
+    "date": "2026-11-07",
+    "title": "Самый честный розыгрыш",
+    "category": "Юмор с чатом",
+    "description": "Родион выигрывает сигну, а Ника предсказывает привычные шуточные обвинения «всё куплено». В конце зрители предлагают даже обменять Peugeot на сигну.",
+    "videoId": "m2-9SQVVffw",
+    "start": 6740,
+    "end": 6818,
+    "startTime": "1:52:20",
+    "endTime": "1:53:38",
+    "url": "https://www.youtube.com/watch?v=m2-9SQVVffw&t=6740s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 27057
+    }
+  },
+  {
+    "id": "K-_hUuXKK-M-1089",
+    "date": "2026-11-03",
+    "title": "Безответная или Безотказная?",
+    "category": "Оговорка",
+    "description": "Пытаясь вспомнить название песни, Ника снова чуть не называет её «Безотказной» и со смехом переключается на «Надежду».",
+    "videoId": "K-_hUuXKK-M",
+    "start": 1089,
+    "end": 1107,
+    "startTime": "18:09",
+    "endTime": "18:27",
+    "url": "https://www.youtube.com/watch?v=K-_hUuXKK-M&t=1089s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 22795
+    }
+  },
+  {
+    "id": "K-_hUuXKK-M-2491",
+    "date": "2026-11-03",
+    "title": "С тридцать пятого раза",
+    "category": "Технический курьёз",
+    "description": "Наконец срабатывает настроенный эффект. Ника смеётся, что у неё с настройками всё получается только с тридцать пятого раза.",
+    "videoId": "K-_hUuXKK-M",
+    "start": 2491,
+    "end": 2509,
+    "startTime": "41:31",
+    "endTime": "41:49",
+    "url": "https://www.youtube.com/watch?v=K-_hUuXKK-M&t=2491s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 23374
+    }
+  },
+  {
+    "id": "K-_hUuXKK-M-4014",
+    "date": "2026-11-03",
+    "title": "Розыгрыш без ключевого слова",
+    "category": "Технический курьёз",
+    "description": "Ника удивляется неожиданному победителю, который даже не участвовал, и понимает, что забыла включить ключевое слово для розыгрыша.",
+    "videoId": "K-_hUuXKK-M",
+    "start": 4014,
+    "end": 4049,
+    "startTime": "1:06:54",
+    "endTime": "1:07:29",
+    "url": "https://www.youtube.com/watch?v=K-_hUuXKK-M&t=4014s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 24067
+    }
+  },
+  {
+    "id": "K-_hUuXKK-M-5650",
+    "date": "2026-11-03",
+    "title": "Две руки и две ноздри",
+    "category": "Юмор с чатом",
+    "description": "Ника объясняет, почему не считает себя недосягаемой звездой: все люди одинаковы — две руки, две ноги, два глаза и даже две ноздри.",
+    "videoId": "K-_hUuXKK-M",
+    "start": 5650,
+    "end": 5681,
+    "startTime": "1:34:10",
+    "endTime": "1:34:41",
+    "url": "https://www.youtube.com/watch?v=K-_hUuXKK-M&t=5650s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 24802
+    }
+  },
+  {
+    "id": "6r6sQq7XfAQ-3720",
+    "date": "2026-10-31",
+    "title": "Автограф Светланы Светличной",
+    "category": "Интересная история",
+    "description": "На киностриме Ника рассказывает, как мама попросила у легендарной актрисы Светланы Светличной автограф для неё.",
+    "videoId": "6r6sQq7XfAQ",
+    "start": 3720,
+    "end": 3758,
+    "startTime": "1:02:00",
+    "endTime": "1:02:38",
+    "url": "https://www.youtube.com/watch?v=6r6sQq7XfAQ&t=3720s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 20189
+    }
+  },
+  {
+    "id": "6r6sQq7XfAQ-5292",
+    "date": "2026-10-31",
+    "title": "Икра баклажанная или кабачковая?",
+    "category": "Юмор с чатом",
+    "description": "Вспоминая «Иван Васильевич меняет профессию», Ника путается в видах икры и в собственных синонимах и антонимах.",
+    "videoId": "6r6sQq7XfAQ",
+    "start": 5292,
+    "end": 5323,
+    "startTime": "1:28:12",
+    "endTime": "1:28:43",
+    "url": "https://www.youtube.com/watch?v=6r6sQq7XfAQ&t=5292s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 20873
+    }
+  },
+  {
+    "id": "6r6sQq7XfAQ-5693",
+    "date": "2026-10-31",
+    "title": "Не тревожь меня, старушка",
+    "category": "Юмор с чатом",
+    "description": "Ника вместе с чатом вспоминает крылатые фразы из фильма «Иван Васильевич меняет профессию», восхищаясь его юмором.",
+    "videoId": "6r6sQq7XfAQ",
+    "start": 5693,
+    "end": 5732,
+    "startTime": "1:34:53",
+    "endTime": "1:35:32",
+    "url": "https://www.youtube.com/watch?v=6r6sQq7XfAQ&t=5693s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 21071
+    }
+  },
+  {
+    "id": "-0JM3Dlkm9U-4438",
+    "date": "2026-10-27",
+    "title": "Джедайский меч или огурец?",
+    "category": "Юмор с чатом",
+    "description": "Зрители продолжают обсуждать знаменитый рисунок. Ника объясняет, что это меч, и смеётся над предложением показывать шедевр на экране.",
+    "videoId": "-0JM3Dlkm9U",
+    "start": 4438,
+    "end": 4484,
+    "startTime": "1:13:58",
+    "endTime": "1:14:44",
+    "url": "https://www.youtube.com/watch?v=-0JM3Dlkm9U&t=4438s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 16787
+    }
+  },
+  {
+    "id": "-0JM3Dlkm9U-6476",
+    "date": "2026-10-27",
+    "title": "Бабка, дед и серый медведь",
+    "category": "Юмор с чатом",
+    "description": "Во время обсуждения розыгрышей Ника вспоминает шуточную ОПГ из бабки, деда и серого медведя и уверяет, что теперь всё честно.",
+    "videoId": "-0JM3Dlkm9U",
+    "start": 6476,
+    "end": 6492,
+    "startTime": "1:47:56",
+    "endTime": "1:48:12",
+    "url": "https://www.youtube.com/watch?v=-0JM3Dlkm9U&t=6476s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 17678
+    }
+  },
+  {
+    "id": "AUIv4LxIjAE-1058",
+    "date": "2026-10-23",
+    "title": "Василёк приснился как таблица Менделеева",
+    "category": "История",
+    "description": "Ника сравнивает создание «Василька» с известной легендой о Менделееве: строчки пришли ночью, и она поспешила записать их.",
+    "videoId": "AUIv4LxIjAE",
+    "start": 1058,
+    "end": 1090,
+    "startTime": "17:38",
+    "endTime": "18:10",
+    "url": "https://www.youtube.com/watch?v=AUIv4LxIjAE&t=1058s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 7133
+    }
+  },
+  {
+    "id": "AUIv4LxIjAE-1979",
+    "date": "2026-10-23",
+    "title": "Рисовала меч, а получилась сигарета",
+    "category": "Юмор с чатом",
+    "description": "Ника показывает сигны с джедайским мечом. Зрители видят совсем другой предмет, а она оправдывается: рисовала от души, ведь она не художница.",
+    "videoId": "AUIv4LxIjAE",
+    "start": 1979,
+    "end": 2055,
+    "startTime": "32:59",
+    "endTime": "34:15",
+    "url": "https://www.youtube.com/watch?v=AUIv4LxIjAE&t=1979s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 7496
+    }
+  },
+  {
+    "id": "AUIv4LxIjAE-2954",
+    "date": "2026-10-23",
+    "title": "Hello, girl! Six seven!",
+    "category": "Импровизация",
+    "description": "Вместо заказанной песни Ника вспоминает фрагмент англоязычной песни, импровизирует и сама смеётся над получившимся выступлением.",
+    "videoId": "AUIv4LxIjAE",
+    "start": 2954,
+    "end": 2978,
+    "startTime": "49:14",
+    "endTime": "49:38",
+    "url": "https://www.youtube.com/watch?v=AUIv4LxIjAE&t=2954s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 7922
+    }
+  },
+  {
+    "id": "AUIv4LxIjAE-7620",
+    "date": "2026-10-23",
+    "title": "У бота есть любимчики",
+    "category": "Юмор с чатом",
+    "description": "Розыгрыш снова выбирает одних и тех же зрителей. Ника шутит, что у бота есть любимчики, которым он постоянно дарит сигны.",
+    "videoId": "AUIv4LxIjAE",
+    "start": 7620,
+    "end": 7650,
+    "startTime": "2:07:00",
+    "endTime": "2:07:30",
+    "url": "https://www.youtube.com/watch?v=AUIv4LxIjAE&t=7620s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 9995
+    }
+  },
+  {
+    "id": "s1JhVH7pBig-0",
+    "date": "2026-10-20",
+    "title": "YouTube не узнаёт Нику",
+    "category": "Юмор с чатом",
+    "description": "В начале эфира зрители шутят, что YouTube не узнаёт Нику в гриме. Она парирует: он и без грима её не узнаёт.",
+    "videoId": "s1JhVH7pBig",
+    "start": 0,
+    "end": 26,
+    "startTime": "0:00",
+    "endTime": "0:26",
+    "url": "https://www.youtube.com/watch?v=s1JhVH7pBig&t=0s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 3566
+    }
+  },
+  {
+    "id": "s1JhVH7pBig-6686",
+    "date": "2026-10-20",
+    "title": "Титан болтунов",
+    "category": "Юмор с чатом",
+    "description": "Ника присваивает разговорчивому зрителю звание босса максимального уровня — титана болтунов.",
+    "videoId": "s1JhVH7pBig",
+    "start": 6686,
+    "end": 6699,
+    "startTime": "1:51:26",
+    "endTime": "1:51:39",
+    "url": "https://www.youtube.com/watch?v=s1JhVH7pBig&t=6686s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 6488
+    }
+  },
+  {
+    "id": "Bhc1PTpNsMk-2803",
+    "date": "2026-10-17",
+    "title": "Как Ника впервые «водила» машину",
+    "category": "История",
+    "description": "Ника вспоминает, как в детстве сидела на коленях у папы и считала, что сама ведёт машину, хотя папа нажимал педали и придерживал руль.",
+    "videoId": "Bhc1PTpNsMk",
+    "start": 2803,
+    "end": 2827,
+    "startTime": "46:43",
+    "endTime": "47:07",
+    "url": "https://www.youtube.com/watch?v=Bhc1PTpNsMk&t=2803s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 1208
+    }
+  },
+  {
+    "id": "Bhc1PTpNsMk-4160",
+    "date": "2026-10-17",
+    "title": "На клубничную вечеринку с мамой",
+    "category": "Юмор с чатом",
+    "description": "Зритель сообщает, что теперь его мама тоже хочет смотреть эфиры. Ника радуется, что на её музыкальные вечеринки приходят целыми семьями.",
+    "videoId": "Bhc1PTpNsMk",
+    "start": 4160,
+    "end": 4231,
+    "startTime": "1:09:20",
+    "endTime": "1:10:31",
+    "url": "https://www.youtube.com/watch?v=Bhc1PTpNsMk&t=4160s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 1781
+    }
+  },
+  {
+    "id": "Bhc1PTpNsMk-5016",
+    "date": "2026-10-17",
+    "title": "Целых три дня без Ники",
+    "category": "Юмор с чатом",
+    "description": "Зрительница пишет, что Ники давно не было. Певица смеётся: прошло всего три дня, а она и так стримит несколько раз в неделю.",
+    "videoId": "Bhc1PTpNsMk",
+    "start": 5016,
+    "end": 5028,
+    "startTime": "1:23:36",
+    "endTime": "1:23:48",
+    "url": "https://www.youtube.com/watch?v=Bhc1PTpNsMk&t=5016s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 2129
+    }
+  },
+  {
+    "id": "Bhc1PTpNsMk-5826",
+    "date": "2026-10-17",
+    "title": "Парень ещё в пелёнках",
+    "category": "Юмор с чатом",
+    "description": "На следующий день после релиза «Парня удалого» зрители уже пытаются его сосватать. Ника возмущается понарошку: ему пока только подгузники нужны.",
+    "videoId": "Bhc1PTpNsMk",
+    "start": 5826,
+    "end": 5848,
+    "startTime": "1:37:06",
+    "endTime": "1:37:28",
+    "url": "https://www.youtube.com/watch?v=Bhc1PTpNsMk&t=5826s",
+    "duringPerformance": false,
+    "source": {
+      "file": "2.txt",
+      "line": 2501
+    }
   }
 ]

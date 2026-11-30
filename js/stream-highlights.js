@@ -8,6 +8,7 @@
   const total = document.getElementById('moments-total');
   const more = document.getElementById('moments-more');
   const batchSize = 20;
+  const isPrivateUrl = new URLSearchParams(location.search).get('private') === '1';
   const normalize = value => String(value || '').toLocaleLowerCase('ru-RU').replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
   const make = (tag, cls, text) => {
     const el = document.createElement(tag);
@@ -26,6 +27,7 @@
     }
   };
   let items = [], result = [], shown = 0, filter = 'all', loaded = false, loading = false;
+  let privateApi = null, privateLoading = false;
 
   function row(item) {
     const link = make('a', 'moment-item');
@@ -47,7 +49,7 @@
     );
 
     link.append(head, make('span', 'moment-description', item.description));
-    return link;
+    return privateApi?.wrapRow ? privateApi.wrapRow(link, item) : link;
   }
 
   function buildBatch(startIndex) {
@@ -65,8 +67,11 @@
   function render() {
     if (!loaded) return;
     const words = normalize(search.value).split(' ').filter(Boolean);
-    result = items.filter(item => filterMatches(item, filter) && words.every(word => item.searchKey.includes(word)));
-    count.textContent = `Найдено: ${result.length} из ${items.length}`;
+    const visibleItems = privateApi?.isDeleted
+      ? items.filter(item => !privateApi.isDeleted(item))
+      : items;
+    result = visibleItems.filter(item => filterMatches(item, filter) && words.every(word => item.searchKey.includes(word)));
+    count.textContent = `Найдено: ${result.length} из ${visibleItems.length}`;
     if (!result.length) {
       list.replaceChildren(make('p', 'moments-empty', 'Моменты не найдены. Попробуйте изменить запрос или категорию.'));
       shown = 0;
@@ -110,6 +115,24 @@
     }
   }
 
+  async function loadPrivateMode() {
+    if (!isPrivateUrl || privateApi || privateLoading) return;
+    privateLoading = true;
+    try {
+      const mod = await import('./stream-highlights-private.js');
+      privateApi = await mod.initHighlightsPrivate({
+        panel,
+        getItems: () => items,
+        onChange: () => { if (loaded) render(); }
+      });
+      if (loaded) render();
+    } catch (err) {
+      console.error('Private mode failed:', err);
+    } finally {
+      privateLoading = false;
+    }
+  }
+
   filters.addEventListener('click', event => {
     const button = event.target.closest('button[data-filter]');
     if (!button) return;
@@ -123,6 +146,14 @@
   });
   search.addEventListener('input', render);
   more.addEventListener('click', () => loaded ? appendBatch() : load());
-  document.addEventListener('video-tab-change', event => { if (event.detail.panelId === 'moments') load(); });
-  if (!panel.hidden) load();
+  document.addEventListener('video-tab-change', event => {
+    if (event.detail.panelId === 'moments') {
+      load();
+      loadPrivateMode();
+    }
+  });
+  if (!panel.hidden) {
+    load();
+    loadPrivateMode();
+  }
 })();

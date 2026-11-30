@@ -91,3 +91,49 @@
   .moment-description{font-size:13.5px}
 }
 @media(prefers-reduced-motion:reduce){.moment-item{transition:none}}
+
+.hl-private-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 8px 12px; margin-bottom: 12px; border-radius: 10px;
+  background: rgba(0, 0, 0, 0.06); font-size: 14px;
+}
+.hl-private-login { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+.hl-private-login input { flex: 1 1 140px; padding: 6px 10px; border-radius: 6px; border: 1px solid #ccc; }
+.hl-private-download {
+  padding: 5px 12px; border-radius: 7px; border: 0;
+  background: #2f7d4a; color: #fff; font-weight: 600; cursor: pointer;
+}
+.hl-private-toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.hl-private-logout { margin-left: auto; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+
+.hl-swipe-row { position: relative; overflow: hidden; border-radius: 12px; min-width: 0; height: 100%; }
+.hl-swipe-bg {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; background: #c53030; color: #fff; font-weight: 600; font-size: 14px;
+  opacity: 0.8; transition: opacity 150ms, background 150ms;
+}
+.hl-swipe-row.is-deleted .hl-swipe-bg { background: #2b6cb0; }
+.hl-swipe-row.is-ready .hl-swipe-bg { opacity: 1; background: #9b2c2c; }
+.hl-swipe-row.is-deleted.is-ready .hl-swipe-bg { background: #2c5282; }
+
+.hl-swipe-fg {
+  position: relative; display: flex; align-items: stretch; height: 100%;
+  background: var(--card-bg, #fff); touch-action: pan-y; user-select: none;
+}
+.hl-swipe-fg > .moment-item { flex: 1; min-width: 0; }
+.hl-del-btn {
+  flex: 0 0 38px; border: 0; border-left: 1px solid rgba(0, 0, 0, 0.08);
+  background: transparent; color: #c53030; cursor: pointer; font-size: 15px;
+}
+.hl-swipe-row.is-deleted { opacity: 0.55; }
+.hl-swipe-row.is-deleted .hl-del-btn { color: #2b6cb0; }
+.hl-swipe-row.is-busy { opacity: 0.4; pointer-events: none; }
+
+.hl-private-toast {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 9999;
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px;
+  background: #1f2328; color: #fff; font-size: 14px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+.hl-private-toast button {
+  background: transparent; border: 0; color: #ff8aa1; font-weight: 600; cursor: pointer;
+}

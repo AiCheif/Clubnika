@@ -3,12 +3,15 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from
 import { getDatabase, ref, get, set, remove } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js';
 
 const firebaseConfig = {
-  apiKey: '...',
-  authDomain: '...',
-  databaseURL: 'https://ВАШ-ПРОЕКТ-default-rtdb.firebaseio.com',
-  projectId: '...',
-};
-
+    apiKey: "AIzaSyB1O1IiUw1co2zn9aBJwUx_J-SlsevvuqM",
+    authDomain: "clubnika-2ceb2.firebaseapp.com",
+    databaseURL: "https://clubnika-2ceb2-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "clubnika-2ceb2",
+    storageBucket: "clubnika-2ceb2.firebasestorage.app",
+    messagingSenderId: "701712687348",
+    appId: "1:701712687348:web:c461da6bad09e441213ea1",
+    measurementId: "G-1F9841MPK6"
+  };
 const DB_PATH = 'deleted_highlights';
 const SWIPE_THRESHOLD = 80;
 const LOCK_DISTANCE = 10;
@@ -115,9 +118,14 @@ export async function initHighlightsPrivate({ panel, getItems, onChange }) {
   async function syncDeletedIds() {
     deletedIds.clear();
     if (!currentUser) return;
-    const snap = await get(ref(db, DB_PATH));
-    if (snap.exists()) {
-      for (const id of Object.keys(snap.val())) deletedIds.add(id);
+    try {
+      const snap = await get(ref(db, DB_PATH));
+      if (snap.exists()) {
+        for (const id of Object.keys(snap.val())) deletedIds.add(id);
+      }
+    } catch (err) {
+      console.error('Firebase read error:', err);
+      showToast('Нет доступа к базе: проверьте Rules и UID');
     }
   }
 

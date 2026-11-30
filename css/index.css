@@ -621,12 +621,12 @@ html.anim-ready:not([data-anim="off"]) .home-sign-card:active {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 12px;
 }
 .home-feature-pair #translations .shorts-active-info {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 10px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -644,7 +644,7 @@ html.anim-ready:not([data-anim="off"]) .home-sign-card:active {
 }
 
 .home-feature-pair #translations .shorts-active-title {
-  font-size: 0.9rem;
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
   line-height: 1.3;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -653,12 +653,45 @@ html.anim-ready:not([data-anim="off"]) .home-sign-card:active {
 }
 
 .home-feature-pair #translations .shorts-active-meta {
+  display: grid;
+  gap: 8px;
+}
+
+#translations .shorts-feature-label {
+  align-self: flex-start;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+#translations .shorts-stat {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: 0.78rem;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 0 9px 10px;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 12%, transparent), transparent);
+}
+
+#translations .shorts-stat-label {
   color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+#translations .shorts-stat strong {
+  color: var(--gold);
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+#translations .shorts-stat-likes strong {
+  color: var(--text);
 }
 
 /* Нижняя часть левой колонки без лишнего разрыва */
@@ -769,13 +802,14 @@ html.anim-ready:not([data-anim="off"]) .home-sign-card:active {
 
 #translations #shorts-track .short-slide-play {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: auto;
+  bottom: 12px;
+  right: 12px;
   left: auto;
   transform: none;
-  width: 28px;
-  height: 28px;
-  font-size: 0.72rem;
+  width: 42px;
+  height: 42px;
+  font-size: 1rem;
   z-index: 2;
 }
 

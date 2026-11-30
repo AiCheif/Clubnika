@@ -1,5 +1,311 @@
 [
   {
+    "id": "zzGHFCVG1jU-2253",
+    "date": "2026-11-19",
+    "title": "Alt+F4 и форматирование диска C",
+    "category": "Юмор с чатом",
+    "description": "Чат предлагает Нике нажать Alt+F4 во время эфира. Она не поддаётся на шутку и позже в шутку объявляет «форматировать диск C» вместо песни.",
+    "videoId": "zzGHFCVG1jU",
+    "start": 2253,
+    "end": 2356,
+    "startTime": "37:33",
+    "endTime": "39:16",
+    "url": "https://www.youtube.com/watch?v=zzGHFCVG1jU&t=2253s",
+    "duringPerformance": false,
+    "source": {
+      "file": "transcript.txt",
+      "line": 2619
+    }
+  },
+  {
+    "id": "zzGHFCVG1jU-3890",
+    "date": "2026-11-19",
+    "title": "Жалоба из больницы",
+    "category": "Юмор с чатом",
+    "description": "Зритель шутит, что Ника слишком волнует пациентов больницы. Она смеётся и спрашивает, как же ей теперь ходить к врачам.",
+    "videoId": "zzGHFCVG1jU",
+    "start": 3890,
+    "end": 3916,
+    "startTime": "1:04:50",
+    "endTime": "1:05:16",
+    "url": "https://www.youtube.com/watch?v=zzGHFCVG1jU&t=3890s",
+    "duringPerformance": false,
+    "source": {
+      "file": "transcript.txt",
+      "line": 2853
+    }
+  },
+  {
+    "id": "zzGHFCVG1jU-4449",
+    "date": "2026-11-19",
+    "title": "Атака клонов",
+    "category": "Юмор с чатом",
+    "description": "В чате появляются необычные ники, в том числе якобы судебный пристав. Ника со смехом объявляет, что на неё началась атака клонов.",
+    "videoId": "zzGHFCVG1jU",
+    "start": 4449,
+    "end": 4484,
+    "startTime": "1:14:09",
+    "endTime": "1:14:44",
+    "url": "https://www.youtube.com/watch?v=zzGHFCVG1jU&t=4449s",
+    "duringPerformance": false,
+    "source": {
+      "file": "transcript.txt",
+      "line": 2925
+    }
+  },
+  {
+    "id": "zzGHFCVG1jU-6214",
+    "date": "2026-11-19",
+    "title": "Всё в дыму, даже ВКонтакте",
+    "category": "Юмор с чатом",
+    "description": "Ника пытается серьёзно поговорить о помощи людям, но чат снова возвращается к любимой песне про дым. Когда ВК перестаёт работать, Ника тоже винит во всём дым.",
+    "videoId": "zzGHFCVG1jU",
+    "start": 6214,
+    "end": 6450,
+    "startTime": "1:43:34",
+    "endTime": "1:47:30",
+    "url": "https://www.youtube.com/watch?v=zzGHFCVG1jU&t=6214s",
+    "duringPerformance": false,
+    "source": {
+      "file": "transcript.txt",
+      "line": 3186
+    }
+  },
+  {
+    "id": "zzGHFCVG1jU-6534",
+    "date": "2026-11-19",
+    "title": "Стримера сломали дымом",
+    "category": "Юмор с чатом",
+    "description": "После очередного заказа песни про дым Ника шутит, что завершает эфир, а затем признаётся, что хотела избежать исполнения. В итоге сдаётся и ищет песню.",
+    "videoId": "zzGHFCVG1jU",
+    "start": 6534,
+    "end": 6696,
+    "startTime": "1:48:54",
+    "endTime": "1:51:36",
+    "url": "https://www.youtube.com/watch?v=zzGHFCVG1jU&t=6534s",
+    "duringPerformance": false,
+    "source": {
+      "file": "transcript.txt",
+      "line": 3235
+    }
+  },
+  {
+    "id": "BsQWgQmxS5w-1362",
+    "date": "2026-11-17",
+    "title": "Педро, Малахов и самовар",
+    "category": "Интересная история",
+    "description": "Ника рассказывает, как пришлось вспоминать русскую часть песни по памяти спустя два года, и напоминает о своём выступлении у Малахова и танцах с самоваром.",
+    "videoId": "BsQWgQmxS5w",
+    "start": 1362,
+    "end": 1421,
+    "startTime": "22:42",
+    "endTime": "23:41",
+    "url": "https://www.youtube.com/watch?v=BsQWgQmxS5w&t=1362s",
+    "duringPerformance": true,
+    "source": {
+      "file": "transcript.txt",
+      "line": 1424
+    }
+  },
+  {
+    "id": "BsQWgQmxS5w-1772",
+    "date": "2026-11-17",
+    "title": "Разговор по-французски",
+    "category": "Юмор с чатом",
+    "description": "На вопрос зрителя о французском языке Ника отвечает по-английски, что говорит по-русски и немного по-английски, а затем смеётся.",
+    "videoId": "BsQWgQmxS5w",
+    "start": 1772,
+    "end": 1792,
+    "startTime": "29:32",
+    "endTime": "29:52",
+    "url": "https://www.youtube.com/watch?v=BsQWgQmxS5w&t=1772s",
+    "duringPerformance": false,
+    "source": {
+      "file": "transcript.txt",
+      "line": 1480
+    }
+  },
+  {
+    "id": "BsQWgQmxS5w-2063",
+    "date": "2026-11-17",
+    "title": "Как вы живёте с таким голосом?",
+    "category": "Юмор с чатом",
+    "description": "Зритель называет голос Ники самым красивым на планете и спрашивает, как она с этим живёт. Ника смеётся и благодарит за комплимент.",
+    "videoId": "BsQWgQmxS5w",
+    "start": 2063,
+    "end": 2087,
+    "startTime": "34:23",
+    "endTime": "34:47",
+    "url": "https://www.youtube.com/watch?v=BsQWgQmxS5w&t=2063s",
+    "duringPerformance": false,
+    "source": {
+      "file": "transcript.txt",
+      "line": 1525
+    }
+  },
+  {
+    "id": "BsQWgQmxS5w-2125",
+    "date": "2026-11-17",
+    "title": "Кружка на два литра",
+    "category": "Юмор с чатом",
+    "description": "Ника объясняет, что огромная кружка путешествует с ней повсюду, но поднимать её одной рукой уже тяжеловато.",
+    "videoId": "BsQWgQmxS5w",
+    "start": 2125,
+    "end": 2148,
+    "startTime": "35:25",
+    "endTime": "35:48",
+    "url": "https://www.youtube.com/watch?v=BsQWgQmxS5w&t=2125s",
+    "duringPerformance": false,
+    "source": {
+      "file": "transcript.txt",
+      "line": 1538
+    }
+  },
+  {
+    "id": "BsQWgQmxS5w-2839",
+    "date": "2026-11-17",
+    "title": "Съём куда-то не туда",
+    "category": "Курьёз во время песни",
+    "description": "На финале «Муси-пуси» Ника сбивается на последнем слове, смеётся над собой и благодарит зрителей за поддержку.",
+    "videoId": "BsQWgQmxS5w",
+    "start": 2839,
+    "end": 2878,
+    "startTime": "47:19",
+    "endTime": "47:58",
+    "url": "https://www.youtube.com/watch?v=BsQWgQmxS5w&t=2839s",
+    "duringPerformance": true,
+    "source": {
+      "file": "transcript.txt",
+      "line": 1648
+    }
+  },
+  {
+    "id": "BsQWgQmxS5w-6454",
+    "date": "2026-11-17",
+    "title": "Кресло для краш-тестов",
+    "category": "Юмор с чатом",
+    "description": "Зритель предлагает производителям геймерских кресел отдавать Нике кресла на краш-тесты. Она смеётся и признаётся, что её кресло уже качается и хрустит.",
+    "videoId": "BsQWgQmxS5w",
+    "start": 6454,
+    "end": 6511,
+    "startTime": "1:47:34",
+    "endTime": "1:48:31",
+    "url": "https://www.youtube.com/watch?v=BsQWgQmxS5w&t=6454s",
+    "duringPerformance": false,
+    "source": {
+      "file": "transcript.txt",
+      "line": 2171
+    }
+  },
+  {
+    "id": "BsQWgQmxS5w-7106",
+    "date": "2026-11-17",
+    "title": "Неожиданный текст колыбельной",
+    "category": "Курьёз во время песни",
+    "description": "Закончив колыбельную, Ника смеётся над найденным вариантом текста, где неожиданно упоминается Сталин, и отмечает, что в оригинале было иначе.",
+    "videoId": "BsQWgQmxS5w",
+    "start": 7106,
+    "end": 7145,
+    "startTime": "1:58:26",
+    "endTime": "1:59:05",
+    "url": "https://www.youtube.com/watch?v=BsQWgQmxS5w&t=7106s",
+    "duringPerformance": true,
+    "source": {
+      "file": "transcript.txt",
+      "line": 2270
+    }
+  },
+  {
+    "id": "62MflCZaPDU-117",
+    "date": "2026-11-11",
+    "title": "Эфир с выключенным микрофоном",
+    "category": "Технический курьёз",
+    "description": "Ника приветствует клубничную семью и признаётся, что сама выключила звук перед эфиром, а потом забыла включить.",
+    "videoId": "62MflCZaPDU",
+    "start": 117,
+    "end": 137,
+    "startTime": "1:57",
+    "endTime": "2:17",
+    "url": "https://www.youtube.com/watch?v=62MflCZaPDU&t=117s",
+    "duringPerformance": false,
+    "source": {
+      "file": "transcript.txt",
+      "line": 22
+    }
+  },
+  {
+    "id": "62MflCZaPDU-173",
+    "date": "2026-11-11",
+    "title": "Куда делись аплодисменты?",
+    "category": "Технический курьёз",
+    "description": "Ника пытается вернуть пропавшие звуковые аплодисменты, признаётся, что растерялась, и в шутку подозревает Любочку.",
+    "videoId": "62MflCZaPDU",
+    "start": 173,
+    "end": 307,
+    "startTime": "2:53",
+    "endTime": "5:07",
+    "url": "https://www.youtube.com/watch?v=62MflCZaPDU&t=173s",
+    "duringPerformance": false,
+    "source": {
+      "file": "transcript.txt",
+      "line": 32
+    }
+  },
+  {
+    "id": "62MflCZaPDU-3913",
+    "date": "2026-11-11",
+    "title": "Забыла слова ещё до начала песни",
+    "category": "Курьёз во время песни",
+    "description": "Объявляя песню «Там, где родился, там и пригодился», Ника пытается вспомнить слова, признаётся, что забыла их, и со смехом начинает исполнение.",
+    "videoId": "62MflCZaPDU",
+    "start": 3913,
+    "end": 3945,
+    "startTime": "1:05:13",
+    "endTime": "1:05:45",
+    "url": "https://www.youtube.com/watch?v=62MflCZaPDU&t=3913s",
+    "duringPerformance": true,
+    "source": {
+      "file": "transcript.txt",
+      "line": 588
+    }
+  },
+  {
+    "id": "62MflCZaPDU-7360",
+    "date": "2026-11-11",
+    "title": "Ника становится ботом Twitch",
+    "category": "Технический курьёз",
+    "description": "Бот розыгрыша выбирает участника из ВК, показывая иконку Twitch. Ника смеётся, решает переиграть розыгрыш и сама стать ботом.",
+    "videoId": "62MflCZaPDU",
+    "start": 7360,
+    "end": 7488,
+    "startTime": "2:02:40",
+    "endTime": "2:04:48",
+    "url": "https://www.youtube.com/watch?v=62MflCZaPDU&t=7360s",
+    "duringPerformance": false,
+    "source": {
+      "file": "transcript.txt",
+      "line": 1124
+    }
+  },
+  {
+    "id": "62MflCZaPDU-7552",
+    "date": "2026-11-11",
+    "title": "Плюс вместо минусовки",
+    "category": "Курьёз во время песни",
+    "description": "Перед исполнением песни «Чужой» Ника замечает, что включила фонограмму с вокалом вместо минусовки, извиняется и запускает песню снова.",
+    "videoId": "62MflCZaPDU",
+    "start": 7552,
+    "end": 7584,
+    "startTime": "2:05:52",
+    "endTime": "2:06:24",
+    "url": "https://www.youtube.com/watch?v=62MflCZaPDU&t=7552s",
+    "duringPerformance": true,
+    "source": {
+      "file": "transcript.txt",
+      "line": 1147
+    }
+  },
+  {
     "id": "m2-9SQVVffw-1342",
     "date": "2026-11-07",
     "title": "Упавшая картина",

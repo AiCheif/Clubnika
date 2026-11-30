@@ -127,6 +127,8 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       const activeBox = document.getElementById("shorts-active-info");
       const activeTitle = document.getElementById("shorts-active-title");
       const activeMeta = document.getElementById("shorts-active-meta");
+      const updatedLabel = document.getElementById("shorts-updated");
+      const initialUpdatedLabel = updatedLabel.textContent;
       const featureLabel = document.getElementById("shorts-feature-label");
       if (!root || !track || !viewport) return;
 
@@ -151,7 +153,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
           const clean = item.cover.trim().replace(/^\/+/, "");
           return clean.startsWith(`${SHORTS_DIR}/`) ? clean : `${SHORTS_DIR}/${clean}`;
         }
-        return item.id ? `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/hqdefault.jpg` : "";
+        return item.thumbnail || (item.id ? `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/hqdefault.jpg` : "");
       }
 
       function getShortHref(item) {
@@ -170,6 +172,9 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 
         activeBox.href = getShortHref(item);
         activeTitle.textContent = item.title || "";
+        const collectedAt = new Date(item.collected_at || "");
+        updatedLabel.textContent = item.views_catalog_date ? `Просмотры по данным YouTube на ${item.views_catalog_date}` : Number.isNaN(collectedAt.getTime()) ? initialUpdatedLabel :
+          `Просмотры по данным YouTube на ${collectedAt.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Moscow" })}`;
         featureLabel.textContent = item.rank ? `★ Топ ${item.rank}` : "★ Популярное";
 
         const metaParts = [];
@@ -292,4 +297,4 @@ document.addEventListener('click',e=>{for(const menu of moreMenus)if(menu.open&&
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const opened=moreMenus.find(m=>m.open);moreMenus.forEach(m=>m.open=false);if(opened)opened.querySelector('summary').focus()}});
 for(const menu of moreMenus)menu.addEventListener('toggle',()=>{if(menu.open)for(const other of moreMenus)if(other!==menu)other.open=false});
 </script>
-<script src="shorts-data.js?v=6"></script><script src="shorts.js?v=12"></script></body></html>
+<script src="data/shorts-data.js?v=7"></script><script src="shorts.js?v=12"></script></body></html>

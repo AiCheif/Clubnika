@@ -10,7 +10,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
-$catalogPath = Join-Path $repo 'shorts-data.js'
+$catalogPath = Join-Path $repo 'data/shorts-data.js'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $initialHash = (Get-FileHash -LiteralPath $catalogPath).Hash
 $source = Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8

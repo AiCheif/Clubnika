@@ -26,8 +26,12 @@ const ORDER_URL=new URL('songs.html',rootUrl).href;
 const LIVE_JSON_URL=new URL('live.json',rootUrl).href;
 const STREAMS_JSON_URL=new URL('streams.json',rootUrl).href;
 const PROMPTS_JSON_URL=new URL('comment-prompts.json',rootUrl).href;
+const FIREBASE_SSE_URL=(typeof site.firebaseLiveUrl==='string'&&site.firebaseLiveUrl.trim())
+  ?site.firebaseLiveUrl.trim()
+  :'https://clubnika-2ceb2-default-rtdb.europe-west1.firebasedatabase.app/siteState.json';
 const GRACE_MIN=45,SOON_MIN=5;
 const YT_ID_RE=/^[a-zA-Z0-9_-]{11}$/;
+const DATA_IMG_RE=/^data:image\/(?:jpeg|jpg|png|webp);base64,[a-zA-Z0-9+/=]+$/i;
 
 const FALLBACK_PROMPTS=[
   'Какая песня сегодня попала прямо в настроение — и почему?',
@@ -45,6 +49,18 @@ const links=platforms.map(link=>{
   return `<a class="site-live-link" id="watch-${key}" href="${link.href}" aria-label="Смотреть на ${label}" title="${label}" ${link.attrs}>${html}</a>`;
 }).join('');
 
+if(!document.getElementById('live-announce-inline-style')){
+  const styleEl=document.createElement('style');
+  styleEl.id='live-announce-inline-style';
+  styleEl.textContent=
+    '.live-announce-preview{margin:0 0 12px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}'+
+    '.live-announce-cover{position:relative;aspect-ratio:16/9;max-height:240px;overflow:hidden;background:rgba(0,0,0,.25)}'+
+    '.live-announce-cover img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s ease}'+
+    '.live-announce-cover img.is-loaded{opacity:1}'+
+    '.live-announce-topic{margin:0;padding:10px 14px;font-weight:600;font-size:.98rem;line-height:1.35}';
+  document.head.appendChild(styleEl);
+}
+
 script.insertAdjacentHTML(
   'beforebegin',
   `<section class="site-live-panel is-loading" id="live-panel" aria-label="Ближайший эфир">`+
@@ -54,6 +70,12 @@ script.insertAdjacentHTML(
       `<div class="site-live-links" aria-label="Площадки трансляций">${links}</div>`+
     `</div>`+
     `<div class="site-live-body">`+
+      `<div class="live-announce-preview" id="live-announce-preview" hidden>`+
+        `<div class="live-announce-cover" id="live-announce-cover" hidden>`+
+          `<img id="live-announce-img" alt="">`+
+        `</div>`+
+        `<p class="live-announce-topic" id="live-announce-topic" hidden></p>`+
+      `</div>`+
       `<div class="site-live-clock" id="live-clock" role="timer" aria-live="off" hidden></div>`+
       `<div class="live-prompt-carousel" id="live-prompt-carousel" hidden>`+
         `<div class="live-prompt-head">`+
@@ -100,6 +122,7 @@ script.insertAdjacentHTML(
 
 const el=id=>document.getElementById(id);
 const panel=el('live-panel'),clockEl=el('live-clock'),dateEl=el('live-date'),ctaEl=el('live-cta'),labelEl=el('live-label'),titleTextEl=el('live-title')?.querySelector('span:last-child');
+const announceBoxEl=el('live-announce-preview'),announceCoverEl=el('live-announce-cover'),announceImgEl=el('live-announce-img'),announceTopicEl=el('live-announce-topic');
 const carouselEl=el('live-prompt-carousel'),promptTextEl=el('live-prompt-text'),promptNextBtn=el('live-prompt-next');
 const replayBoxEl=el('live-replay-actions');
 if(!panel||!clockEl||!dateEl||!ctaEl||!labelEl||!titleTextEl)return;
@@ -112,9 +135,9 @@ const fmtMskTimeOnly=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-d
 const fmtLocalTime=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'});
 const fmtLocalWeekday=new Intl.DateTimeFormat('ru-RU',{weekday:'short'});
 
-let config={},streamsData={},promptsList=[...FALLBACK_PROMPTS],loaded=false,refreshTimer=null,refreshIntervalMs=60000;
-let refreshSeq=0,lastRefreshAt=0;
-let lastLinksKey='',lastDateKey='',lastCtaMode='',lastReplayKey='',lastCarouselPoolKey='';
+let config={},streamsData={},liveCoverDataUrl='',promptsList=[...FALLBACK_PROMPTS],loaded=false,refreshTimer=null,refreshIntervalMs=60000;
+let refreshSeq=0,lastRefreshAt=0,sseConnected=false,eventSource=null;
+let lastLinksKey='',lastDateKey='',lastCtaMode='',lastReplayKey='',lastCarouselPoolKey='',lastAnnounceKey='';
 let promptIndex=0,carouselTimer=null;
 const prevVals={d:null,h:null,m:null,s:null};
 const UNIT_ORDER=['d','h','m','s'];
@@ -136,6 +159,7 @@ function validCoverURL(value){
   if(typeof value!=='string')return null;
   const trimmed=value.trim();
   if(!trimmed||trimmed.startsWith('//'))return null;
+  if(DATA_IMG_RE.test(trimmed))return trimmed;
   if(/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed)){
     try{
       const u=new URL(trimmed);
@@ -309,6 +333,59 @@ function clearClock(){
   prevVals.d=prevVals.h=prevVals.m=prevVals.s=null;
 }
 
+function hideAnnouncePreview(){
+  if(!announceBoxEl)return;
+  announceBoxEl.hidden=true;
+  lastAnnounceKey='';
+}
+
+function showAnnouncePreview(){
+  if(!announceBoxEl||!announceCoverEl||!announceImgEl||!announceTopicEl)return;
+  const coverUrl=validCoverURL(liveCoverDataUrl)||validCoverURL(config.cover)||validCoverURL(streamsData.cover);
+  const topicText=typeof config.title==='string'?config.title.trim():'';
+  if(!coverUrl&&!topicText){
+    hideAnnouncePreview();
+    return;
+  }
+  const sig=`${coverUrl||''}\0${topicText}`;
+  announceBoxEl.hidden=false;
+  if(sig===lastAnnounceKey)return;
+  lastAnnounceKey=sig;
+
+  if(topicText){
+    announceTopicEl.textContent=topicText;
+    announceTopicEl.hidden=false;
+  }else{
+    announceTopicEl.textContent='';
+    announceTopicEl.hidden=true;
+  }
+
+  if(coverUrl){
+    const resolvedUrl=coverUrl.startsWith('data:')?coverUrl:new URL(coverUrl,location.href).href;
+    announceImgEl.alt=topicText||'Анонс ближайшего эфира';
+    announceCoverEl.hidden=false;
+    if(announceImgEl.getAttribute('src')!==resolvedUrl){
+      announceImgEl.classList.remove('is-loaded');
+      announceImgEl.onload=()=>{announceImgEl.classList.add('is-loaded')};
+      announceImgEl.onerror=()=>{
+        announceImgEl.classList.remove('is-loaded');
+        announceImgEl.removeAttribute('src');
+        announceCoverEl.hidden=true;
+      };
+      announceImgEl.src=resolvedUrl;
+      if(announceImgEl.complete&&announceImgEl.naturalWidth>0){
+        announceImgEl.classList.add('is-loaded');
+      }
+    }
+  }else{
+    announceCoverEl.hidden=true;
+    announceImgEl.onload=null;
+    announceImgEl.onerror=null;
+    announceImgEl.classList.remove('is-loaded');
+    announceImgEl.removeAttribute('src');
+  }
+}
+
 function getCarouselPool(){
   const customQ=(typeof streamsData.question==='string'&&streamsData.question.trim())
     ?streamsData.question.trim()
@@ -384,7 +461,7 @@ function setReplayCardCover(key,coverUrl,altText){
     img.alt='';
     return;
   }
-  const resolvedUrl=new URL(coverUrl,location.href).href;
+  const resolvedUrl=coverUrl.startsWith('data:')?coverUrl:new URL(coverUrl,location.href).href;
   img.alt=altText||'';
   coverBox.hidden=false;
   if(img.getAttribute('src')&&img.src===resolvedUrl){
@@ -425,13 +502,14 @@ function setReplayCardTitle(key,titleText){
 }
 
 function updateReplayButtons(){
+  const fallbackCover=validCoverURL(liveCoverDataUrl)||validCoverURL(streamsData.cover);
   const sig=JSON.stringify({
     yt:streamsData.youtube||'',
     vk:streamsData.vk||'',
     title:streamsData.title||'',
     ytTitle:streamsData.youtubeTitle||'',
     vkTitle:streamsData.vkTitle||'',
-    cover:streamsData.cover||'',
+    cover:fallbackCover||'',
     ytCover:streamsData.youtubeCover||'',
     vkCover:streamsData.vkCover||''
   });
@@ -463,7 +541,7 @@ function updateReplayButtons(){
     const initialTitle=customTitle||commonTitle;
     setReplayCardTitle(shortKey,initialTitle);
 
-    let coverUrl=validCoverURL(streamsData[hostKey+'Cover'])||validCoverURL(streamsData.cover);
+    let coverUrl=validCoverURL(streamsData[hostKey+'Cover'])||fallbackCover;
     if(hostKey==='youtube'){
       const videoId=extractYouTubeId(url);
       if(videoId){
@@ -547,6 +625,7 @@ function render(){
   const status=config.status||'scheduled';
   const until=timestamp(config.liveUntil);
   const live=status==='live'&&Number.isFinite(until)&&until>now;
+  const announced=status==='announced';
   const endedPending=status==='ended_pending';
   const replayReady=status==='replay_ready';
   const cancelled=status==='cancelled';
@@ -563,8 +642,9 @@ function render(){
   // Режим 1: Эфир закончен, ждём ссылки на записи -> карусель тем для комментариев
   if(endedPending){
     clearClock();
+    hideAnnouncePreview();
     replayBoxEl.hidden=true;
-    panel.classList.remove('is-today','is-late');
+    panel.classList.remove('is-today','is-late','is-announced');
     setTitleText('Эфир завершился — скоро появятся ссылки на записи');
     startCarousel();
     const pendingMsg='А пока можно подумать, какими впечатлениями поделиться под видео.';
@@ -574,15 +654,16 @@ function render(){
     }
     dateEl.hidden=false;
     updateCta('comment');
-    setRefreshRate(20000);
+    setRefreshRate(sseConnected?60000:20000);
     return;
   }
 
   // Режим 2: Ссылки на записи готовы -> две большие кнопки из streams.json
   if(replayReady){
     clearClock();
+    hideAnnouncePreview();
     stopCarousel();
-    panel.classList.remove('is-today','is-late');
+    panel.classList.remove('is-today','is-late','is-announced');
     setTitleText('Запись эфира уже готова — поделитесь впечатлениями!');
     updateReplayButtons();
     replayBoxEl.hidden=false;
@@ -613,14 +694,17 @@ function render(){
 
   const today=selectedStart!==null&&fmtDayKey.format(selectedStart)===fmtDayKey.format(now);
   const isStreamDay=live||late||today;
+  const showAnnounced=announced&&!live&&!late&&selectedStart!==null;
 
   panel.classList.toggle('is-today',today||late);
   panel.classList.toggle('is-late',late);
+  panel.classList.toggle('is-announced',showAnnounced);
   updateCta((canOrder&&isStreamDay)?'order':'hidden');
-  setRefreshRate(late?20000:60000);
+  setRefreshRate(late&&!sseConnected?20000:60000);
 
   if(live){
     clearClock();
+    hideAnnouncePreview();
     setTitleText('Сейчас в эфире!');
     const liveMsg=(typeof config.title==='string'&&config.title.trim())||'Присоединяйтесь к музыкальному вечеру!';
     if(lastDateKey!=='live:'+liveMsg){
@@ -633,6 +717,7 @@ function render(){
 
   if(late){
     clearClock();
+    hideAnnouncePreview();
     const isSoon=lateMin<SOON_MIN;
     setTitleText(isSoon?'Эфир вот-вот начнётся!':'Чуть задерживаемся');
     const lateMsg=isSoon
@@ -648,17 +733,27 @@ function render(){
 
   if(!selectedStart){
     clearClock();
+    hideAnnouncePreview();
     setTitleText('До нашего эфира');
-    const emptyMsg='Следите за анонсами ближайшего эфира в Telegram.';
-    if(lastDateKey!=='empty'){
-      lastDateKey='empty';
+    const emptyMsg=(cancelled&&typeof config.telegramReminder==='string'&&config.telegramReminder.trim())
+      ?config.telegramReminder.trim()
+      :'Следите за анонсами ближайшего эфира в Telegram.';
+    if(lastDateKey!=='empty:'+emptyMsg){
+      lastDateKey='empty:'+emptyMsg;
       dateEl.textContent=emptyMsg;
     }
     dateEl.hidden=false;
     return;
   }
 
-  setTitleText(today?'Сегодня поём!':'До нашего эфира');
+  if(showAnnounced){
+    showAnnouncePreview();
+    setTitleText(today?'Сегодня поём! Анонс эфира':'Анонс ближайшего эфира');
+  }else{
+    hideAnnouncePreview();
+    setTitleText(today?'Сегодня поём!':'До нашего эфира');
+  }
+
   clockEl.hidden=false;
   dateEl.hidden=false;
 
@@ -729,7 +824,54 @@ async function loadPrompts(){
   }catch{}
 }
 
+function applyFirebaseState(path,data){
+  if(!data||typeof data!=='object'){
+    if(path==='/coverDataUrl'&&typeof data==='string'){
+      liveCoverDataUrl=data;
+      loaded=true;
+      render();
+    }
+    return;
+  }
+  if(path==='/'){
+    if(data.live&&typeof data.live==='object')config=data.live;
+    if(data.streams&&typeof data.streams==='object')streamsData=data.streams;
+    if(typeof data.coverDataUrl==='string')liveCoverDataUrl=data.coverDataUrl;
+  }else if(path==='/live'){
+    config=data;
+  }else if(path==='/streams'){
+    streamsData=data;
+  }
+  loaded=true;
+  render();
+}
+
+function connectFirebaseSSE(){
+  if(!window.EventSource||!FIREBASE_SSE_URL)return;
+  try{
+    eventSource=new EventSource(FIREBASE_SSE_URL);
+    eventSource.onopen=()=>{sseConnected=true};
+    const handleEvent=(event)=>{
+      try{
+        const msg=JSON.parse(event.data);
+        if(msg&&typeof msg.path==='string'){
+          applyFirebaseState(msg.path,msg.data);
+        }
+      }catch{}
+    };
+    eventSource.addEventListener('put',handleEvent);
+    eventSource.addEventListener('patch',handleEvent);
+    eventSource.onerror=()=>{
+      sseConnected=false;
+      if(!loaded)refresh();
+    };
+  }catch{
+    sseConnected=false;
+  }
+}
+
 async function refresh(){
+  if(sseConnected&&loaded)return;
   const seq=++refreshSeq;
   lastRefreshAt=Date.now();
   try{
@@ -741,7 +883,7 @@ async function refresh(){
       readJsonObject(liveRes),
       readJsonObject(streamsRes)
     ]);
-    if(seq!==refreshSeq)return;
+    if(seq!==refreshSeq||sseConnected)return;
     if(liveData)config=liveData;
     if(nextStreamsData)streamsData=nextStreamsData;
   }finally{
@@ -754,13 +896,14 @@ async function refresh(){
 
 loadPrompts();
 setTimeout(()=>{if(!loaded){loaded=true;render()}},1200);
+connectFirebaseSSE();
 refresh();
 setInterval(render,1000);
 setRefreshRate(60000);
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden){
     render();
-    if(Date.now()-lastRefreshAt>=5000)refresh();
+    if(!sseConnected&&Date.now()-lastRefreshAt>=5000)refresh();
   }
 });
 })();

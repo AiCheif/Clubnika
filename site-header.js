@@ -131,12 +131,12 @@
   const isTestEnabled = localStorage.getItem('enable_push_test') === 'true' || location.hostname === 'localhost';
 
   if (isTestEnabled && !document.querySelector('script[src*="OneSignalSDK.page.js"]')) {
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    window.OneSignalDeferred.push(async function(OneSignal) {
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      window.OneSignalDeferred.push(async function(OneSignal) {
       await OneSignal.init({
         appId: "c0ef55e2-6d09-4ac9-8682-c89afad8222a",
-        serviceWorkerParam: { scope: new URL('./', location.href).pathname },
-        serviceWorkerPath: "sw.js"
+        serviceWorkerParam: { scope: "/Clubnika/" },
+        serviceWorkerPath: "/Clubnika/sw.js"
       });
     });
 

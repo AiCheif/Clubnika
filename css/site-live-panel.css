@@ -311,6 +311,18 @@ main > .site-live-panel.is-post-stream{border-color:color-mix(in srgb,var(--gold
   .site-live-order{grid-area:order;margin-top:6px;min-width:210px;align-self:center}
 }
 
+@media(min-width:741px) and (max-width:1000px){
+  main > .site-live-panel:not(:has(.site-live-order[hidden])){
+    grid-template-areas:"label label" "title links" "body body" "order order";
+    row-gap:6px;
+  }
+  .site-live-body:has(.site-live-clock:not([hidden])){gap:14px}
+  .site-live-body:has(.site-live-clock:not([hidden])) .site-live-clock{flex:0 1 auto}
+  .site-live-body:has(.site-live-clock:not([hidden])) #live-date{flex:1 1 190px}
+  .site-live-body:has(.site-live-clock:not([hidden])) #live-date .live-date-time{display:inline}
+  .site-live-order{margin-top:0;min-width:0}
+}
+
 @media(max-width:740px){
   main > .site-live-panel{padding:9px 12px;margin-top:8px;min-height:112px}
   .site-live-heading{align-items:flex-start;gap:6px}

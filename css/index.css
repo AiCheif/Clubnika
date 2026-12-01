@@ -399,6 +399,28 @@ html.anim-ready:not([data-anim="off"]) .home-sign-card:active {
   .hero { gap: 22px; }
 }
 
+@media (min-width: 741px) and (max-width: 980px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+    grid-template-areas:
+      "heading heading"
+      "portrait intro"
+      "portrait actions"
+      "stats stats";
+    grid-template-rows: auto auto 1fr auto;
+    align-items: start;
+    row-gap: 14px;
+  }
+  .hero .hero-copy { display: contents; }
+  .hero .photo-gallery { margin-top: 0; align-self: start; }
+  .hero .hero-intro { grid-area: intro; margin: 0; }
+  .hero .hero-about { grid-area: actions; align-self: start; margin: 0; }
+  .hero .hero-stats { grid-area: stats; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+  .hero .hero-stats a:last-child { grid-column: auto; }
+  .hero .viewer-quote { grid-column: 1 / -1; margin: 0; }
+  .hero .hero-copy > :is(.hero-intro, .hero-about, .hero-stats, .viewer-quote) { position: relative; z-index: 1; }
+}
+
 @media (max-width: 740px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);

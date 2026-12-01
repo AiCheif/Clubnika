@@ -116,4 +116,20 @@
     loadMascot();
   });
   loadMascot();
+// --- Подключение OneSignal Push ---
+  if (!document.querySelector('script[src*="OneSignalSDK.page.js"]')) {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "c0ef55e2-6d09-4ac9-8682-c89afad8222a",
+        serviceWorkerParam: { scope: "/" },
+        serviceWorkerPath: "sw.js" // Указываем ваш существующий sw.js!
+      });
+    });
+
+    const osScript = document.createElement('script');
+    osScript.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
+    osScript.defer = true;
+    document.head.appendChild(osScript);
+  }
 })();

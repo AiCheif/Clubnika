@@ -117,13 +117,26 @@
   });
   loadMascot();
 // --- Подключение OneSignal Push ---
-  if (!document.querySelector('script[src*="OneSignalSDK.page.js"]')) {
+  // --- Подключение OneSignal Push (режим тестирования) ---
+  const urlParams = new URLSearchParams(window.location.search);
+  
+  // Включаем/выключаем режим разработчика по параметру в URL
+  if (urlParams.get('push_test') === '1') {
+    localStorage.setItem('enable_push_test', 'true');
+  } else if (urlParams.get('push_test') === '0') {
+    localStorage.removeItem('enable_push_test');
+  }
+
+  // Запускаем OneSignal только если активирован тестовый флаг (или на localhost)
+  const isTestEnabled = localStorage.getItem('enable_push_test') === 'true' || location.hostname === 'localhost';
+
+  if (isTestEnabled && !document.querySelector('script[src*="OneSignalSDK.page.js"]')) {
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     window.OneSignalDeferred.push(async function(OneSignal) {
       await OneSignal.init({
         appId: "c0ef55e2-6d09-4ac9-8682-c89afad8222a",
         serviceWorkerParam: { scope: "/" },
-        serviceWorkerPath: "sw.js" // Указываем ваш существующий sw.js!
+        serviceWorkerPath: "sw.js"
       });
     });
 

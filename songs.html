@@ -969,6 +969,31 @@ async function copy() {
   $('notice').textContent = '✓ Сообщение скопировано';
 }
 
+function openDonatePopup(url) {
+  const outerW = window.outerWidth || window.innerWidth || 560;
+  const outerH = window.outerHeight || window.innerHeight || 820;
+  const w = Math.min(520, Math.max(360, outerW - 40));
+  const h = Math.min(760, Math.max(540, outerH - 60));
+  const left = Math.round(window.screenX + Math.max(0, (outerW - w) / 2));
+  const top = Math.round(window.screenY + Math.max(0, (outerH - h) / 2));
+  const features = `popup=yes,width=${w},height=${h},left=${left},top=${top},scrollbars=yes,resizable=yes`;
+  const win = window.open(url, 'clubnika_donate', features);
+  if (win) {
+    win.focus();
+    return true;
+  }
+  return false;
+}
+
+for (const link of document.querySelectorAll('#order a.pay')) {
+  link.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (openDonatePopup(link.href)) {
+      e.preventDefault();
+    }
+  });
+}
+
 $('copy').addEventListener('click', copy);
 $('close').addEventListener('click', () => $('order').close());
 $('order').addEventListener('click', e => { if (e.target === $('order')) $('order').close(); });

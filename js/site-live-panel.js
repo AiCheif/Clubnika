@@ -4,7 +4,7 @@ const script=document.currentScript;
 if(!script)return;
 
 const rootUrl=script.src?new URL('../',script.src):new URL('./',location.href);
-const cssHref=new URL('css/site-live-panel.css?v=6',rootUrl).href;
+const cssHref=new URL('css/site-live-panel.css?v=8',rootUrl).href;
 if(!Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(l=>l.href.split('?')[0]===cssHref.split('?')[0])){
   const linkEl=document.createElement('link');
   linkEl.rel='stylesheet';
@@ -634,7 +634,7 @@ function render(){
 
   panel.classList.toggle('is-live',live);
   panel.classList.toggle('is-post-stream',endedPending||replayReady);
-  panel.querySelector('.site-live-links').hidden=!loaded||endedPending;
+  panel.querySelector('.site-live-links').hidden=!loaded||endedPending||replayReady;
   labelEl.hidden=!loaded||!live;
   updateLinks(live);
 

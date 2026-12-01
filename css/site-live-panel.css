@@ -323,6 +323,33 @@ main > .site-live-panel.is-post-stream{border-color:color-mix(in srgb,var(--gold
   .site-live-order{margin-top:0;min-width:0}
 }
 
+@media(min-width:741px){
+  main > .site-live-panel:has(.live-announce-preview:not([hidden])){
+    grid-template-columns:minmax(0,36%) minmax(0,1fr);
+    grid-template-areas:"heading heading" "preview clock" "preview date" "preview order";
+    gap:8px 24px;
+    align-items:center;
+  }
+  main > .site-live-panel:has(.live-announce-preview:not([hidden])):has(.site-live-order[hidden]){
+    grid-template-areas:"heading heading" "preview clock" "preview date";
+  }
+  .site-live-panel:has(.live-announce-preview:not([hidden])) .site-live-heading{
+    display:flex;
+    grid-area:heading;
+  }
+  .site-live-panel:has(.live-announce-preview:not([hidden])) .site-live-body{display:contents}
+  .site-live-panel .live-announce-preview:not([hidden]){grid-area:preview;margin:0;min-width:0}
+  .site-live-panel:has(.live-announce-preview:not([hidden])) .site-live-clock{grid-area:clock;margin:0;align-self:end}
+  .site-live-panel:has(.live-announce-preview:not([hidden])) #live-date{grid-area:date;align-self:start}
+  .site-live-panel:has(.live-announce-preview:not([hidden])) #live-date .live-date-time{display:inline}
+  .site-live-panel:has(.live-announce-preview:not([hidden])) .site-live-order{
+    justify-self:start;
+    width:min(100%,340px);
+    min-width:0;
+    margin:0;
+  }
+}
+
 @media(max-width:740px){
   main > .site-live-panel{padding:9px 12px;margin-top:8px;min-height:112px}
   .site-live-heading{align-items:flex-start;gap:6px}

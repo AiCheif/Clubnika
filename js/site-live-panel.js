@@ -4,7 +4,7 @@ const script=document.currentScript;
 if(!script)return;
 
 const rootUrl=script.src?new URL('../',script.src):new URL('./',location.href);
-const cssHref=new URL('css/site-live-panel.css?v=4',rootUrl).href;
+const cssHref=new URL('css/site-live-panel.css?v=6',rootUrl).href;
 if(!Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(l=>l.href.split('?')[0]===cssHref.split('?')[0])){
   const linkEl=document.createElement('link');
   linkEl.rel='stylesheet';
@@ -67,7 +67,7 @@ script.insertAdjacentHTML(
     `<div class="eyebrow site-live-label" id="live-label" hidden>● ПРЯМОЙ ЭФИР</div>`+
     `<div class="site-live-heading">`+
       `<h2 id="live-title"><span class="live-beacon" aria-hidden="true"></span><span></span></h2>`+
-      `<div class="site-live-links" aria-label="Площадки трансляций">${links}</div>`+
+      `<div class="site-live-links" aria-label="Площадки трансляций" hidden>${links}</div>`+
     `</div>`+
     `<div class="site-live-body">`+
       `<div class="live-announce-preview" id="live-announce-preview" hidden>`+
@@ -79,7 +79,7 @@ script.insertAdjacentHTML(
       `<div class="site-live-clock" id="live-clock" role="timer" aria-live="off" hidden></div>`+
       `<div class="live-prompt-carousel" id="live-prompt-carousel" hidden>`+
         `<div class="live-prompt-head">`+
-          `<span class="live-prompt-tag">💡 О чём можно написать в комментарии:</span>`+
+          `<span class="live-prompt-tag">💡 Не знаете, что написать? Возможно, эти вопросы вас вдохновят.</span>`+
           `<button type="button" class="live-prompt-next" id="live-prompt-next" title="Следующая тема" aria-label="Показать другую тему">↻</button>`+
         `</div>`+
         `<p class="live-prompt-text" id="live-prompt-text"></p>`+
@@ -137,6 +137,7 @@ const fmtLocalWeekday=new Intl.DateTimeFormat('ru-RU',{weekday:'short'});
 
 let config={},streamsData={},liveCoverDataUrl='',promptsList=[...FALLBACK_PROMPTS],loaded=false,refreshTimer=null,refreshIntervalMs=60000;
 let refreshSeq=0,lastRefreshAt=0,sseConnected=false,eventSource=null;
+let initialFirebaseTimer=null;
 let lastLinksKey='',lastDateKey='',lastCtaMode='',lastReplayKey='',lastCarouselPoolKey='',lastAnnounceKey='';
 let promptIndex=0,carouselTimer=null;
 const prevVals={d:null,h:null,m:null,s:null};
@@ -633,7 +634,8 @@ function render(){
 
   panel.classList.toggle('is-live',live);
   panel.classList.toggle('is-post-stream',endedPending||replayReady);
-  labelEl.hidden=!live;
+  panel.querySelector('.site-live-links').hidden=!loaded||endedPending;
+  labelEl.hidden=!loaded||!live;
   updateLinks(live);
 
   if(!loaded)return;
@@ -645,15 +647,11 @@ function render(){
     hideAnnouncePreview();
     replayBoxEl.hidden=true;
     panel.classList.remove('is-today','is-late','is-announced');
-    setTitleText('Эфир завершился — скоро появятся ссылки на записи');
+    setTitleText('Эфир завершился — скоро появятся ссылки на комментарии');
     startCarousel();
-    const pendingMsg='А пока можно подумать, какими впечатлениями поделиться под видео.';
-    if(lastDateKey!=='ended_pending'){
-      lastDateKey='ended_pending';
-      dateEl.textContent=pendingMsg;
-    }
-    dateEl.hidden=false;
-    updateCta('comment');
+    lastDateKey='ended_pending';
+    dateEl.hidden=true;
+    updateCta('hidden');
     setRefreshRate(sseConnected?60000:20000);
     return;
   }
@@ -828,22 +826,28 @@ function applyFirebaseState(path,data){
   if(!data||typeof data!=='object'){
     if(path==='/coverDataUrl'&&typeof data==='string'){
       liveCoverDataUrl=data;
-      loaded=true;
-      render();
+      if(loaded)render();
     }
     return;
   }
+  let receivedLive=false;
   if(path==='/'){
-    if(data.live&&typeof data.live==='object')config=data.live;
+    if(data.live&&typeof data.live==='object'){config=data.live;receivedLive=true;}
     if(data.streams&&typeof data.streams==='object')streamsData=data.streams;
     if(typeof data.coverDataUrl==='string')liveCoverDataUrl=data.coverDataUrl;
   }else if(path==='/live'){
     config=data;
+    receivedLive=true;
   }else if(path==='/streams'){
     streamsData=data;
   }
-  loaded=true;
-  render();
+  if(receivedLive){
+    clearTimeout(initialFirebaseTimer);
+    initialFirebaseTimer=null;
+    ++refreshSeq;
+    loaded=true;
+  }
+  if(loaded)render();
 }
 
 function connectFirebaseSSE(){
@@ -871,6 +875,7 @@ function connectFirebaseSSE(){
 }
 
 async function refresh(){
+  if(initialFirebaseTimer!==null)return;
   if(sseConnected&&loaded)return;
   const seq=++refreshSeq;
   lastRefreshAt=Date.now();
@@ -883,7 +888,7 @@ async function refresh(){
       readJsonObject(liveRes),
       readJsonObject(streamsRes)
     ]);
-    if(seq!==refreshSeq||sseConnected)return;
+    if(seq!==refreshSeq||(sseConnected&&loaded))return;
     if(liveData)config=liveData;
     if(nextStreamsData)streamsData=nextStreamsData;
   }finally{
@@ -895,9 +900,14 @@ async function refresh(){
 }
 
 loadPrompts();
-setTimeout(()=>{if(!loaded){loaded=true;render()}},1200);
+if(window.EventSource&&FIREBASE_SSE_URL){
+  initialFirebaseTimer=setTimeout(()=>{
+    initialFirebaseTimer=null;
+    if(!loaded)refresh();
+  },3000);
+}
 connectFirebaseSSE();
-refresh();
+if(initialFirebaseTimer===null&&!loaded)refresh();
 setInterval(render,1000);
 setRefreshRate(60000);
 document.addEventListener('visibilitychange',()=>{

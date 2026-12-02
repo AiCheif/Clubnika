@@ -10,6 +10,7 @@
   const batchSize = 20;
   const isPrivateUrl = new URLSearchParams(location.search).get('private') === '1';
   const normalize = value => String(value || '').toLocaleLowerCase('ru-RU').replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+  const itemKey = item => item.id || `${item.videoId}-${item.start}`;
   const make = (tag, cls, text) => {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
@@ -26,8 +27,14 @@
       default: return true;
     }
   };
-  let items = [], result = [], shown = 0, filter = 'all', loaded = false, loading = false;
+  let items = [], result = [], shown = 0, limit = batchSize, filter = 'all', loaded = false, loading = false;
   let privateApi = null, privateLoading = false;
+
+  function getVisibleItems() {
+    return privateApi?.isDeleted
+      ? items.filter(item => !privateApi.isDeleted(item))
+      : items;
+  }
 
   function row(item) {
     const link = make('a', 'moment-item');
@@ -49,39 +56,111 @@
     );
 
     link.append(head, make('span', 'moment-description', item.description));
-    return privateApi?.wrapRow ? privateApi.wrapRow(link, item) : link;
+    const node = privateApi?.wrapRow ? privateApi.wrapRow(link, item) : link;
+    node.dataset.momentId = itemKey(item);
+    return node;
   }
 
-  function buildBatch(startIndex) {
+  function buildBatch(startIndex, batchCount = batchSize) {
     const fragment = document.createDocumentFragment();
-    for (const item of result.slice(startIndex, startIndex + batchSize)) fragment.append(row(item));
+    for (const item of result.slice(startIndex, startIndex + batchCount)) fragment.append(row(item));
     return fragment;
   }
 
   function appendBatch() {
-    list.append(buildBatch(shown));
+    list.append(buildBatch(shown, batchSize));
     shown = Math.min(shown + batchSize, result.length);
+    limit = Math.max(limit, shown);
     more.hidden = shown >= result.length;
   }
 
-  function render() {
+  function captureScrollAnchors() {
+    const anchors = [];
+    for (const el of list.children) {
+      const id = el.dataset.momentId;
+      if (!id) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom > 0) {
+        anchors.push({ id, top: rect.top });
+        if (anchors.length >= 5) break;
+      }
+    }
+    return anchors;
+  }
+
+  function restoreScrollAnchors(anchors, fallbackY) {
+    for (const anchor of anchors) {
+      for (const el of list.children) {
+        if (el.dataset.momentId === anchor.id) {
+          const delta = el.getBoundingClientRect().top - anchor.top;
+          if (Math.abs(delta) > 1) {
+            window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior: 'instant' });
+          }
+          return;
+        }
+      }
+    }
+    window.scrollTo({ top: fallbackY, behavior: 'instant' });
+  }
+
+  function removeRenderedItem(id, rowEl) {
     if (!loaded) return;
-    const words = normalize(search.value).split(' ').filter(Boolean);
-    const visibleItems = privateApi?.isDeleted
-      ? items.filter(item => !privateApi.isDeleted(item))
-      : items;
-    result = visibleItems.filter(item => filterMatches(item, filter) && words.every(word => item.searchKey.includes(word)));
+    const idx = result.findIndex(item => itemKey(item) === id);
+    if (idx !== -1) {
+      result.splice(idx, 1);
+      if (idx < shown) shown--;
+    }
+
+    if (rowEl && rowEl.parentNode === list) {
+      rowEl.remove();
+    } else {
+      for (const el of list.children) {
+        if (el.dataset.momentId === id) {
+          el.remove();
+          break;
+        }
+      }
+    }
+
+    const visibleItems = getVisibleItems();
     count.textContent = `Найдено: ${result.length} из ${visibleItems.length}`;
+
     if (!result.length) {
       list.replaceChildren(make('p', 'moments-empty', 'Моменты не найдены. Попробуйте изменить запрос или категорию.'));
       shown = 0;
       more.hidden = true;
       return;
     }
-    shown = Math.min(batchSize, result.length);
-    list.replaceChildren(buildBatch(0));
+
+    if (shown === 0) appendBatch();
+    else more.hidden = shown >= result.length;
+  }
+
+  function render({ keepLimit = false, preserveScroll = false } = {}) {
+    if (!loaded) return;
+    const anchors = preserveScroll ? captureScrollAnchors() : [];
+    const fallbackY = preserveScroll ? window.scrollY : 0;
+
+    if (!keepLimit) limit = batchSize;
+
+    const words = normalize(search.value).split(' ').filter(Boolean);
+    const visibleItems = getVisibleItems();
+    result = visibleItems.filter(item => filterMatches(item, filter) && words.every(word => item.searchKey.includes(word)));
+    count.textContent = `Найдено: ${result.length} из ${visibleItems.length}`;
+
+    if (!result.length) {
+      list.replaceChildren(make('p', 'moments-empty', 'Моменты не найдены. Попробуйте изменить запрос или категорию.'));
+      shown = 0;
+      more.hidden = true;
+      return;
+    }
+
+    shown = Math.min(limit, result.length);
+    list.replaceChildren(buildBatch(0, shown));
     more.textContent = 'Показать ещё';
     more.hidden = shown >= result.length;
+
+    if (preserveScroll) restoreScrollAnchors(anchors, fallbackY);
   }
 
   async function load() {
@@ -105,7 +184,7 @@
       total.querySelector('strong').textContent = items.length;
       total.hidden = false;
       loaded = true;
-      render();
+      render({ keepLimit: true, preserveScroll: true });
     } catch {
       count.textContent = 'Не удалось загрузить моменты. Попробуйте ещё раз.';
       more.textContent = 'Повторить загрузку';
@@ -123,9 +202,10 @@
       privateApi = await mod.initHighlightsPrivate({
         panel,
         getItems: () => items,
-        onChange: () => { if (loaded) render(); }
+        onRemoveItem: removeRenderedItem,
+        onChange: opts => { if (loaded) render(opts); }
       });
-      if (loaded) render();
+      if (loaded) render({ keepLimit: true, preserveScroll: true });
     } catch (err) {
       console.error('Private mode failed:', err);
     } finally {
@@ -144,7 +224,7 @@
     });
     render();
   });
-  search.addEventListener('input', render);
+  search.addEventListener('input', () => render());
   more.addEventListener('click', () => loaded ? appendBatch() : load());
   document.addEventListener('video-tab-change', event => {
     if (event.detail.panelId === 'moments') {

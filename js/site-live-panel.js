@@ -623,10 +623,8 @@ function setRefreshRate(ms){
 
 function render(){
   const now=Date.now();
-  
   window.__nikaLiveConfig=config;
   window.dispatchEvent(new CustomEvent('nika:live-state',{detail:config}));
-  
   const status=config.status||'scheduled';
   const until=timestamp(config.liveUntil);
   const live=status==='live'&&Number.isFinite(until)&&until>now;
@@ -920,10 +918,4 @@ document.addEventListener('visibilitychange',()=>{
     if(!sseConnected&&Date.now()-lastRefreshAt>=5000)refresh();
   }
 });
-if (!document.querySelector('script[src*="site-twitch-player.js"]')) {
-    const twitchScript = document.createElement('script');
-    twitchScript.src = './js/site-twitch-player.js?v=1';
-    twitchScript.defer = true;
-    document.head.append(twitchScript);
-}
 })();

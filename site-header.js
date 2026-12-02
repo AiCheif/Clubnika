@@ -53,12 +53,14 @@
     const width=actions.getBoundingClientRect().width;
     const gearWidth=gear.getBoundingClientRect().width;
     const menuWidth=summary.getBoundingClientRect().width;
+    const liveBtn=actions.querySelector('.live-header-btn');
+    const liveWidth=(liveBtn&&!liveBtn.hidden)?liveBtn.getBoundingClientRect().width+groupGap:0;
     const sizes=new Map(links.map(link=>[link,link.getBoundingClientRect().width]));
-    const fullWidth=links.reduce((total,link)=>total+sizes.get(link),0)+gap*Math.max(0,links.length-1)+gearWidth+groupGap;
+    const fullWidth=links.reduce((total,link)=>total+sizes.get(link),0)+gap*Math.max(0,links.length-1)+gearWidth+groupGap+liveWidth;
     const visible=new Set();
     if(!gearInMenu&&fullWidth<=width-1){links.forEach(link=>visible.add(link));}
     else{
-      let remaining=width-menuWidth-groupGap-(gearInMenu?0:gearWidth+groupGap)-1;
+      let remaining=width-menuWidth-groupGap-(gearInMenu?0:gearWidth+groupGap)-liveWidth-1;
       for(const href of priority){
         const link=links.find(item=>item.getAttribute('href')===href);
         if(!link)continue;
@@ -144,5 +146,12 @@
     osScript.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
     osScript.defer = true;
     document.head.appendChild(osScript);
+  }
+
+  if (!document.querySelector('script[src*="site-live-player.js"]')) {
+    const livePlayerScript = document.createElement('script');
+    livePlayerScript.src = './js/site-live-player.js?v=1';
+    livePlayerScript.defer = true;
+    document.head.append(livePlayerScript);
   }
 })();

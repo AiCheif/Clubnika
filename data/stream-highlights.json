@@ -522,24 +522,6 @@
     }
   },
   {
-    "id": "s1JhVH7pBig-0",
-    "date": "2026-10-20",
-    "title": "YouTube меня не узнаёт",
-    "category": "Технический курьёз",
-    "description": "В начале эфира трансляция на YouTube запускается с задержкой. Зритель шутит, что площадка не узнаёт Нику в гриме, а она отвечает, что и без грима её не узнаёт.",
-    "videoId": "s1JhVH7pBig",
-    "start": 0,
-    "end": 16,
-    "startTime": "0:00",
-    "endTime": "0:16",
-    "url": "https://www.youtube.com/watch?v=s1JhVH7pBig&t=0s",
-    "duringPerformance": false,
-    "source": {
-      "file": "2(1).txt",
-      "line": 3568
-    }
-  },
-  {
     "id": "s1JhVH7pBig-2618",
     "date": "2026-10-20",
     "title": "Весна оказалась оттепелью",
@@ -555,24 +537,6 @@
     "source": {
       "file": "2(1).txt",
       "line": 4747
-    }
-  },
-  {
-    "id": "s1JhVH7pBig-4437",
-    "date": "2026-10-20",
-    "title": "Даже не соскучилась по песне",
-    "category": "Технический курьёз",
-    "description": "Ника пытается найти минусовку, но сервис не работает. Признаётся, что уже не помнит песню, и со смехом добавляет, что даже за столько времени по ней не соскучилась.",
-    "videoId": "s1JhVH7pBig",
-    "start": 4437,
-    "end": 4490,
-    "startTime": "1:13:57",
-    "endTime": "1:14:50",
-    "url": "https://www.youtube.com/watch?v=s1JhVH7pBig&t=4437s",
-    "duringPerformance": false,
-    "source": {
-      "file": "2(1).txt",
-      "line": 5536
     }
   },
   {
@@ -738,24 +702,6 @@
     }
   },
   {
-    "id": "Bhc1PTpNsMk-5120",
-    "date": "2026-10-17",
-    "title": "Группа крови: третья строчка исчезла",
-    "category": "Курьёз во время песни",
-    "description": "Во время исполнения песни Виктора Цоя Ника несколько раз пытается вспомнить слова, признаётся, что забыла куплет, и продолжает петь, как только находит знакомую строчку.",
-    "videoId": "Bhc1PTpNsMk",
-    "start": 5120,
-    "end": 5204,
-    "startTime": "1:25:20",
-    "endTime": "1:26:44",
-    "url": "https://www.youtube.com/watch?v=Bhc1PTpNsMk&t=5120s",
-    "duringPerformance": true,
-    "source": {
-      "file": "2(1).txt",
-      "line": 2182
-    }
-  },
-  {
     "id": "Bhc1PTpNsMk-5543",
     "date": "2026-10-17",
     "title": "Читер сломал систему розыгрыша",
@@ -810,60 +756,6 @@
     }
   },
   {
-    "id": "Hln4E5EnZK8-1407",
-    "date": "2026-10-13",
-    "title": "Потеряла весь чат ВК",
-    "category": "Технический курьёз",
-    "description": "Ника удивляется, почему на ВК никто не пишет. Оказывается, чат просто не подключился, и после проверки она радостно приветствует потерявшихся зрителей.",
-    "videoId": "Hln4E5EnZK8",
-    "start": 1407,
-    "end": 1436,
-    "startTime": "23:27",
-    "endTime": "23:56",
-    "url": "https://www.youtube.com/watch?v=Hln4E5EnZK8&t=1407s",
-    "duringPerformance": false,
-    "source": {
-      "file": "1(3).txt",
-      "line": 12230
-    }
-  },
-  {
-    "id": "Hln4E5EnZK8-1688",
-    "date": "2026-10-13",
-    "title": "Рейд чуть не сбил с песни",
-    "category": "Курьёз во время песни",
-    "description": "В конце исполнения на эфир неожиданно приходит очередной рейд. Ника смеётся от неожиданности и замечает, что день выдался особенно богатым на рейды.",
-    "videoId": "Hln4E5EnZK8",
-    "start": 1688,
-    "end": 1701,
-    "startTime": "28:08",
-    "endTime": "28:21",
-    "url": "https://www.youtube.com/watch?v=Hln4E5EnZK8&t=1688s",
-    "duringPerformance": true,
-    "source": {
-      "file": "1(3).txt",
-      "line": 12344
-    }
-  },
-  {
-    "id": "Hln4E5EnZK8-2321",
-    "date": "2026-10-13",
-    "title": "С совершеннолетием!",
-    "category": "Юмор с чатом",
-    "description": "Зритель поздравляет Нику с совершеннолетием спустя неделю после дня рождения. Она смеётся и вспоминает, что даже праздничные гифки ещё не успела поменять.",
-    "videoId": "Hln4E5EnZK8",
-    "start": 2321,
-    "end": 2339,
-    "startTime": "38:41",
-    "endTime": "38:59",
-    "url": "https://www.youtube.com/watch?v=Hln4E5EnZK8&t=2321s",
-    "duringPerformance": false,
-    "source": {
-      "file": "1(3).txt",
-      "line": 12614
-    }
-  },
-  {
     "id": "Hln4E5EnZK8-2641",
     "date": "2026-10-13",
     "title": "Как быстро растут чужие дети",
@@ -879,60 +771,6 @@
     "source": {
       "file": "1(1).txt",
       "line": 12765
-    }
-  },
-  {
-    "id": "Hln4E5EnZK8-6064",
-    "date": "2026-10-13",
-    "title": "Сигны превратились в «Сигма Бой»",
-    "category": "Оговорка",
-    "description": "Объясняя зрителям, что такое сигны, Ника случайно называет их сигмами и тут же напевает «Сигма Бой».",
-    "videoId": "Hln4E5EnZK8",
-    "start": 6064,
-    "end": 6102,
-    "startTime": "1:41:04",
-    "endTime": "1:41:42",
-    "url": "https://www.youtube.com/watch?v=Hln4E5EnZK8&t=6064s",
-    "duringPerformance": false,
-    "source": {
-      "file": "1(3).txt",
-      "line": 14345
-    }
-  },
-  {
-    "id": "Hln4E5EnZK8-6306",
-    "date": "2026-10-13",
-    "title": "Капитан Арктика потерял навигацию",
-    "category": "Курьёз во время песни",
-    "description": "Ника признаётся прямо во время песни, что не помнит мелодию куплета. В финале путает навигацию с гравитацией, смеётся и говорит, что вспомнила песню с горем пополам.",
-    "videoId": "Hln4E5EnZK8",
-    "start": 6306,
-    "end": 6426,
-    "startTime": "1:45:06",
-    "endTime": "1:47:06",
-    "url": "https://www.youtube.com/watch?v=Hln4E5EnZK8&t=6306s",
-    "duringPerformance": true,
-    "source": {
-      "file": "1(3).txt",
-      "line": 14438
-    }
-  },
-  {
-    "id": "Hln4E5EnZK8-7322",
-    "date": "2026-10-13",
-    "title": "Прости, что забыла мелодию",
-    "category": "Курьёз во время песни",
-    "description": "Во время «Дыма сигарет с ментолом» Ника честно признаётся, что не помнит, как петь этот фрагмент, а затем продолжает песню.",
-    "videoId": "Hln4E5EnZK8",
-    "start": 7322,
-    "end": 7347,
-    "startTime": "2:02:02",
-    "endTime": "2:02:27",
-    "url": "https://www.youtube.com/watch?v=Hln4E5EnZK8&t=7322s",
-    "duringPerformance": true,
-    "source": {
-      "file": "1(3).txt",
-      "line": 14945
     }
   },
   {
@@ -1023,42 +861,6 @@
     "source": {
       "file": "1(1).txt",
       "line": 10134
-    }
-  },
-  {
-    "id": "GIOv4nqFVv4-7220",
-    "date": "2026-10-09",
-    "title": "Тростняк и девичья память",
-    "category": "Оговорка",
-    "description": "Ника пытается вспомнить стихи про зиму, путает слова и со смехом признаёт, что продолжение забыла.",
-    "videoId": "GIOv4nqFVv4",
-    "start": 7220,
-    "end": 7239,
-    "startTime": "2:00:20",
-    "endTime": "2:00:39",
-    "url": "https://www.youtube.com/watch?v=GIOv4nqFVv4&t=7220s",
-    "duringPerformance": false,
-    "source": {
-      "file": "Ника_Стримы.docx",
-      "line": 23768
-    }
-  },
-  {
-    "id": "GIOv4nqFVv4-7326",
-    "date": "2026-10-09",
-    "title": "Может быть, мы в матрице?",
-    "category": "Юмор с чатом",
-    "description": "После розыгрыша зрители спрашивают, откуда берутся победители. Ника ищет объяснение и шутит, что все, возможно, находятся в матрице.",
-    "videoId": "GIOv4nqFVv4",
-    "start": 7326,
-    "end": 7364,
-    "startTime": "2:02:06",
-    "endTime": "2:02:44",
-    "url": "https://www.youtube.com/watch?v=GIOv4nqFVv4&t=7326s",
-    "duringPerformance": false,
-    "source": {
-      "file": "1(1).txt",
-      "line": 11067
     }
   },
   {
@@ -1296,42 +1098,6 @@
     }
   },
   {
-    "id": "YCujB31Ki_k-413",
-    "date": "2026-10-03",
-    "title": "В следующий раз — цистерна",
-    "category": "Юмор с чатом",
-    "description": "После двухлитровой бутылки зрители предлагают купить самовар и бочку. Ника представляет, как однажды будет пить воду через шланг из огромной цистерны.",
-    "videoId": "YCujB31Ki_k",
-    "start": 413,
-    "end": 440,
-    "startTime": "6:53",
-    "endTime": "7:20",
-    "url": "https://www.youtube.com/watch?v=YCujB31Ki_k&t=413s",
-    "duringPerformance": false,
-    "source": {
-      "file": "1(1).txt",
-      "line": 186
-    }
-  },
-  {
-    "id": "YCujB31Ki_k-1246",
-    "date": "2026-10-03",
-    "title": "Дарт Вейдер или Мститель?",
-    "category": "Юмор с чатом",
-    "description": "Люк Скайуокер прячется от Чёрного Мстителя, а Ника пытается разобраться, не перепутал ли он «Звёздные войны» с Marvel.",
-    "videoId": "YCujB31Ki_k",
-    "start": 1246,
-    "end": 1280,
-    "startTime": "20:46",
-    "endTime": "21:20",
-    "url": "https://www.youtube.com/watch?v=YCujB31Ki_k&t=1246s",
-    "duringPerformance": false,
-    "source": {
-      "file": "1(1).txt",
-      "line": 534
-    }
-  },
-  {
     "id": "YCujB31Ki_k-2426",
     "date": "2026-10-03",
     "title": "Берёза без минусовки",
@@ -1347,24 +1113,6 @@
     "source": {
       "file": "1(1).txt",
       "line": 1032
-    }
-  },
-  {
-    "id": "YCujB31Ki_k-3504",
-    "date": "2026-10-03",
-    "title": "Клоны поклонника из Питера",
-    "category": "Юмор с чатом",
-    "description": "В чате одновременно появляются несколько зрителей с похожими именами. Ника удивляется количеству поклонников из Петербурга.",
-    "videoId": "YCujB31Ki_k",
-    "start": 3504,
-    "end": 3520,
-    "startTime": "58:24",
-    "endTime": "58:40",
-    "url": "https://www.youtube.com/watch?v=YCujB31Ki_k&t=3504s",
-    "duringPerformance": false,
-    "source": {
-      "file": "Ника_Стримы.docx",
-      "line": 3263
     }
   },
   {
@@ -1404,24 +1152,6 @@
     }
   },
   {
-    "id": "YCujB31Ki_k-4997",
-    "date": "2026-10-03",
-    "title": "Открыла не те слова",
-    "category": "Курьёз во время песни",
-    "description": "Во время исполнения Ника обнаруживает, что открыла неправильный текст песни, и просит зрителей подождать.",
-    "videoId": "YCujB31Ki_k",
-    "start": 4997,
-    "end": 5023,
-    "startTime": "1:23:17",
-    "endTime": "1:23:43",
-    "url": "https://www.youtube.com/watch?v=YCujB31Ki_k&t=4997s",
-    "duringPerformance": true,
-    "source": {
-      "file": "Ника_Стримы.docx",
-      "line": 4644
-    }
-  },
-  {
     "id": "YCujB31Ki_k-6867",
     "date": "2026-10-03",
     "title": "Раздала люлей — все проблемы ушли",
@@ -1440,60 +1170,6 @@
     }
   },
   {
-    "id": "YCujB31Ki_k-7304",
-    "date": "2026-10-03",
-    "title": "Перепутала половину слов, но от души",
-    "category": "Курьёз во время песни",
-    "description": "После исполнения Ника сама смеётся над тем, что перепутала половину слов, и посвящает песню зрителю.",
-    "videoId": "YCujB31Ki_k",
-    "start": 7304,
-    "end": 7326,
-    "startTime": "2:01:44",
-    "endTime": "2:02:06",
-    "url": "https://www.youtube.com/watch?v=YCujB31Ki_k&t=7304s",
-    "duringPerformance": true,
-    "source": {
-      "file": "Ника_Стримы.docx",
-      "line": 6819
-    }
-  },
-  {
-    "id": "YCujB31Ki_k-8038",
-    "date": "2026-10-03",
-    "title": "Учат в школе, а тут ультиматумы",
-    "category": "Юмор во время песни",
-    "description": "Во время детской песни зритель грозит уйти, потому что не выиграл сигну. Ника с улыбкой замечает, что в чате уже пошли ультиматумы.",
-    "videoId": "YCujB31Ki_k",
-    "start": 8038,
-    "end": 8071,
-    "startTime": "2:13:58",
-    "endTime": "2:14:31",
-    "url": "https://www.youtube.com/watch?v=YCujB31Ki_k&t=8038s",
-    "duringPerformance": true,
-    "source": {
-      "file": "1(1).txt",
-      "line": 3489
-    }
-  },
-  {
-    "id": "YCujB31Ki_k-8170",
-    "date": "2026-10-03",
-    "title": "Нежность или Надежда?",
-    "category": "Оговорка",
-    "description": "После розыгрыша Ника путает «Нежность» с «Надеждой», пробует спеть знакомую строку и снова сомневается.",
-    "videoId": "YCujB31Ki_k",
-    "start": 8170,
-    "end": 8201,
-    "startTime": "2:16:10",
-    "endTime": "2:16:41",
-    "url": "https://www.youtube.com/watch?v=YCujB31Ki_k&t=8170s",
-    "duringPerformance": false,
-    "source": {
-      "file": "Ника_Стримы.docx",
-      "line": 7681
-    }
-  },
-  {
     "id": "YCujB31Ki_k-8419",
     "date": "2026-10-03",
     "title": "Обезвоживание до конца «Надежды»",
@@ -1509,24 +1185,6 @@
     "source": {
       "file": "1(3).txt",
       "line": 3665
-    }
-  },
-  {
-    "id": "YCujB31Ki_k-8663",
-    "date": "2026-10-03",
-    "title": "Без пресейва не звонить!",
-    "category": "Юмор с чатом",
-    "description": "После песни «Позвони мне, позвони» Ника шутит, что дозвониться не получится, пока зрители не сделали пресейв её новой песни.",
-    "videoId": "YCujB31Ki_k",
-    "start": 8663,
-    "end": 8704,
-    "startTime": "2:24:23",
-    "endTime": "2:25:04",
-    "url": "https://www.youtube.com/watch?v=YCujB31Ki_k&t=8663s",
-    "duringPerformance": false,
-    "source": {
-      "file": "1(1).txt",
-      "line": 3780
     }
   },
   {
@@ -3939,24 +3597,6 @@
     "source": {
       "file": "Ника_Стримы_архив_4.docx",
       "line": 34838
-    }
-  },
-  {
-    "id": "BTVKFd5xxPs-6888",
-    "date": "2026-06-27",
-    "title": "Кто помнит дирижабль?",
-    "category": "Юмор с чатом",
-    "description": "Ника загадывает слово «дирижабль» для розыгрыша и удивляется, что зрители не узнали старый мем.",
-    "videoId": "BTVKFd5xxPs",
-    "start": 6888,
-    "end": 6935,
-    "startTime": "1:54:48",
-    "endTime": "1:55:35",
-    "url": "https://www.youtube.com/watch?v=BTVKFd5xxPs&t=6888s",
-    "duringPerformance": false,
-    "source": {
-      "file": "Ника_Стримы_архив_4.docx",
-      "line": 35183
     }
   },
   {

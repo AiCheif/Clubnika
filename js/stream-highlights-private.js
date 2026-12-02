@@ -3,7 +3,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from
 import { getDatabase, ref, get, set, remove } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js';
 
 const firebaseConfig = {
-  apiKey: 'ВСТАВЬТЕ_ВАШ_API_KEY',
+   apiKey: 'AIzaSyB1O1IiUw1co2zn9aBJwUx_J-SlsevvuqM',
   authDomain: 'clubnika-2ceb2.firebaseapp.com',
   databaseURL: 'https://clubnika-2ceb2-default-rtdb.europe-west1.firebasedatabase.app',
   projectId: 'clubnika-2ceb2',

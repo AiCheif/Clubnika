@@ -137,3 +137,8 @@
 .hl-private-toast button {
   background: transparent; border: 0; color: #ff8aa1; font-weight: 600; cursor: pointer;
 }
+#moments,
+#moments-grid,
+.hl-swipe-row {
+  overflow-anchor: none;
+}

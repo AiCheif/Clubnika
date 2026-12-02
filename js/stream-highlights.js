@@ -136,12 +136,12 @@
     else more.hidden = shown >= result.length;
   }
 
-  function render({ keepLimit = false, preserveScroll = false } = {}) {
+  function render({ resetLimit = false, preserveScroll = false } = {}) {
     if (!loaded) return;
     const anchors = preserveScroll ? captureScrollAnchors() : [];
     const fallbackY = preserveScroll ? window.scrollY : 0;
 
-    if (!keepLimit) limit = batchSize;
+    if (resetLimit) limit = batchSize;
 
     const words = normalize(search.value).split(' ').filter(Boolean);
     const visibleItems = getVisibleItems();
@@ -184,7 +184,7 @@
       total.querySelector('strong').textContent = items.length;
       total.hidden = false;
       loaded = true;
-      render({ keepLimit: true, preserveScroll: true });
+      render({ preserveScroll: true });
     } catch {
       count.textContent = 'Не удалось загрузить моменты. Попробуйте ещё раз.';
       more.textContent = 'Повторить загрузку';
@@ -198,14 +198,13 @@
     if (!isPrivateUrl || privateApi || privateLoading) return;
     privateLoading = true;
     try {
-      const mod = await import('./stream-highlights-private.js');
+      const mod = await import('./stream-highlights-private.js?v=3');
       privateApi = await mod.initHighlightsPrivate({
         panel,
         getItems: () => items,
         onRemoveItem: removeRenderedItem,
-        onChange: opts => { if (loaded) render(opts); }
+        onChange: (opts = {}) => { if (loaded) render({ preserveScroll: true, ...opts }); }
       });
-      if (loaded) render({ keepLimit: true, preserveScroll: true });
     } catch (err) {
       console.error('Private mode failed:', err);
     } finally {
@@ -222,9 +221,9 @@
       el.classList.toggle('active', active);
       el.setAttribute('aria-pressed', String(active));
     });
-    render();
+    render({ resetLimit: true });
   });
-  search.addEventListener('input', () => render());
+  search.addEventListener('input', () => render({ resetLimit: true }));
   more.addEventListener('click', () => loaded ? appendBatch() : load());
   document.addEventListener('video-tab-change', event => {
     if (event.detail.panelId === 'moments') {

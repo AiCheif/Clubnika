@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Аудиотека — Ника Моисеева</title>
+  <meta name="description" content="Любимые песни в исполнении Ники Моисеевой из музыкальных эфиров.">
+  <link rel="canonical" href="https://aicheif.github.io/Clubnika/audio.html">
+  <link rel="icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/site-nav.css?v=9">
+  <link rel="stylesheet" href="css/site-themes.css">
+  <link rel="stylesheet" href="css/site-common.css?v=2">
+  <link rel="stylesheet" href="css/audio-player.css">
+  <script src="site-config.js?v=3"></script>
+  <script src="site-settings.js"></script>
+  <script src="js/audio-player.js" defer></script>
+</head>
+<body>
+<script src="site-header.js?v=6" data-page="audio.html"></script>
+<main class="wrap audio-page">
+  <div class="eyebrow">МУЗЫКА ИЗ ЭФИРОВ</div>
+  <h1>Аудиотека</h1>
+  <p>Любимые песни в моём исполнении — слушайте в любое время.</p>
+  <div class="audio-filters">
+    <input id="audio-search" type="search" placeholder="Песня или исполнитель" aria-label="Поиск песен">
+    <select id="audio-date" aria-label="Дата эфира"><option value="">Все эфиры</option></select>
+    <select id="audio-sort" aria-label="Сортировка"><option value="title">По названию</option><option value="newest">Сначала новые</option></select>
+    <button class="outline" id="audio-favorites" aria-pressed="false">♡ Избранное</button>
+  </div>
+  <p id="audio-status" role="status">Загрузка аудиотеки…</p>
+  <button class="outline" id="audio-retry" hidden>Повторить загрузку</button>
+  <div id="audio-list"></div>
+</main>
+<script src="site-footer.js?v=2"></script>
+<section class="audio-dock" aria-label="Аудиоплеер" hidden>
+  <div class="audio-now"><strong id="audio-title"></strong><span id="audio-meta"></span></div>
+  <div class="audio-transport">
+    <button id="audio-shuffle" aria-label="Случайный порядок" aria-pressed="false">⤨</button>
+    <button id="audio-prev" aria-label="Предыдущая песня">⏮</button>
+    <button id="audio-play" class="audio-play" aria-label="Воспроизвести">▶</button>
+    <button id="audio-next" aria-label="Следующая песня">⏭</button>
+    <button id="audio-repeat" aria-label="Повтор песни" aria-pressed="false">↻</button>
+  </div>
+  <div class="audio-progress"><span id="audio-elapsed">0:00</span><input id="audio-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Позиция воспроизведения"><span id="audio-duration">0:00</span></div>
+  <div class="audio-extra"><span id="audio-queue"></span><button id="audio-close" aria-label="Закрыть проигрыватель">×</button></div>
+  <p id="audio-error" role="status"></p>
+  <audio id="audio-element" preload="metadata"></audio>
+</section>
+</body>
+</html>

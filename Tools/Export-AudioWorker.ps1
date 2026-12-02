@@ -56,7 +56,7 @@ export default {
           endSeconds: t.endSeconds,
           youtubeUrl: t.youtubeUrl
         }))
-      });
+      }, {headers: {"Access-Control-Allow-Origin": "*"}});
     }
 
     if (!["GET", "HEAD"].includes(request.method)) {

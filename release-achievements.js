@@ -17,6 +17,8 @@
   document.querySelector('.release-snippet')?.after(board);
 
   const demo = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && new URLSearchParams(location.search).get('demo') === '1';
+  const showAchievements = false;
+  if (!showAchievements && !demo) return;
   if (demo) board.hidden = false;
   const count = n => typeof n === 'number' && Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
 

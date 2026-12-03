@@ -514,3 +514,36 @@
 @media (prefers-reduced-motion: reduce) {
   .release-page .snippet-cards[data-stagger] > * { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* Зимняя сказка: светлая тематическая карточка вместо рубиновой. */
+:root[data-theme="winter"] .release-page .release {
+  --text: inherit;
+  --muted: inherit;
+  --gold: inherit;
+  --bg: inherit;
+  --panel: inherit;
+  --line: inherit;
+  --hero-start: inherit;
+  --hero-end: inherit;
+  --hero-glow: inherit;
+  border-color: var(--line);
+  background: linear-gradient(120deg, var(--hero-start), var(--hero-end));
+}
+:root[data-theme="winter"] .release-page .release::before { opacity: .14; }
+:root[data-theme="winter"] .release-page .release::after {
+  background: linear-gradient(110deg, transparent, color-mix(in srgb, var(--panel) 90%, transparent) 58%);
+}
+:root[data-theme="winter"] .release-page .release-art::before {
+  background: radial-gradient(ellipse, var(--hero-glow), transparent 76%);
+}
+:root[data-theme="winter"] .release-page .release #release-title {
+  color: var(--text);
+  text-shadow: none;
+}
+:root[data-theme="winter"] .release-page .release :is(.eyebrow, .countdown strong) { color: var(--gold); }
+:root[data-theme="winter"] .release-page .release .countdown small { color: var(--muted); }
+@media (max-width: 740px) {
+  :root[data-theme="winter"] .release-page .release::after {
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--panel) 94%, transparent) 52%);
+  }
+}

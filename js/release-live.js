@@ -8,9 +8,10 @@
   const page = hero.closest('.release-page');
 
   const actualTarget = Date.parse(release.date);
+  const demoMode = new URLSearchParams(location.search).get('releaseDemo');
   const demo = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
-    new URLSearchParams(location.search).get('releaseDemo') === '1';
-  const target = demo ? Date.now() + 10000 : actualTarget;
+    ['1', 'out'].includes(demoMode);
+  const target = demo ? Date.now() + (demoMode === 'out' ? -1000 : 10000) : actualTarget;
   const originalTitle = document.title;
   const originalDescription = release.description || $('release-description').textContent;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -90,18 +91,34 @@
   if (release.teaser) { $('teaser').src = release.teaser; $('teaser-section').hidden = false; }
 
   const platforms = [];
+  const platformNames = new Set();
+  const templates = [...$('presave-platforms').querySelectorAll('a')];
+  const nameKey = name => name.trim().toLowerCase();
   for (const p of release.platforms || []) {
     const url = httpsUrl(p?.url);
     if (!url || !p.name) continue;
     const a = document.createElement('a');
-    a.className = 'button gold';
+    a.className = 'snippet-link';
     a.href = url;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    a.textContent = p.name;
+    const icon = templates.find(item => nameKey(item.textContent) === nameKey(p.name))?.querySelector('img, svg');
+    if (icon) a.append(icon.cloneNode(true));
+    a.append(p.name);
     $('platform-links').append(a);
     platforms.push(url);
+    platformNames.add(nameKey(p.name));
   }
+  if (demo) for (const template of templates) {
+    if (platformNames.has(nameKey(template.textContent))) continue;
+    const preview = document.createElement('span');
+    preview.className = 'snippet-link';
+    preview.setAttribute('aria-disabled', 'true');
+    preview.title = 'Пример кнопки: ссылка появится после релиза';
+    for (const child of template.childNodes) preview.append(child.cloneNode(true));
+    $('platform-links').append(preview);
+  }
+  const hasPlatformButtons = $('platform-links').children.length > 0;
 
   const presave = httpsUrl(release.presave);
   const boostyPrerelease = httpsUrl(release.boostyPrerelease);
@@ -110,7 +127,7 @@
   const presaveHero = $('presave-hero');
   for (const id of ['presave-hero', 'presave-section', 'presave-hero-note', 'presave-platforms']) $(id).hidden = !presave;
   $('boosty-prerelease').hidden = !boostyPrerelease;
-  $('platform-section').hidden = !platforms.length;
+  $('platform-section').hidden = !hasPlatformButtons;
   if (presave) {
     presaveHero.href = presave;
     enableLink('presave-link', 'presave-note', presave, '❤️ Поддержать премьеру ↗', 'Выберите музыкальную площадку и нажмите «Пресейв».');
@@ -177,8 +194,9 @@
   let wasVisible = !document.hidden;
   function apply(out) {
     page.dataset.state = out ? 'out' : 'upcoming';
+    setText($('countdown-label'), out ? 'С момента премьеры прошло' : 'До премьеры осталось');
     hero.classList.toggle('is-out', out);
-    setText($('release-status'), demo ? (out ? 'ПРЕМЬЕРА СОСТОЯЛАСЬ · ТЕСТ' : 'СКОРО ПРЕМЬЕРА · ТЕСТ') : out ? 'ПРЕМЬЕРА СОСТОЯЛАСЬ' : 'СКОРО ПРЕМЬЕРА');
+    setText($('release-status'), out ? 'ПЕСНЯ ВЫШЛА!' : 'СКОРО ПРЕМЬЕРА');
     setText($('fan-clips').querySelector('h2'), out ? 'Снимайте ролики под «Окаянную»!' : 'Станьте частью премьеры!');
     setText($('release-date'), out && Number.isFinite(actualTarget) ? `Дата релиза: ${new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'long', year: 'numeric' }).format(actualTarget)}` : formatDate(actualTarget));
     const listenHero = $('listen-hero');
@@ -188,13 +206,13 @@
         ? 'Песня уже на площадках — слушайте, сохраняйте и делитесь с друзьями! Спасибо, что вы рядом! 🍓'
         : 'Премьера состоялась! Спасибо, что вы рядом и разделяете этот момент со мной. 🍓');
       document.title = `${release.title || 'Окаянная'} — Ника Моисеева | Песня вышла`;
-      const url = listen || presave;
+      const url = (hasPlatformButtons && presave) || listen || presave;
       listenHero.hidden = !url;
       if (url) listenHero.href = url;
       else listenHero.removeAttribute('href');
-      listenHero.textContent = listen ? 'Слушать песню ↗' : 'Страница релиза ↗';
-      note.hidden = !!listen;
-      note.textContent = listen ? '' : 'Ссылки на прослушивание появятся здесь, как только они будут доступны.';
+      listenHero.textContent = hasPlatformButtons && presave ? 'BandLink ↗' : listen ? 'Слушать песню ↗' : 'Слушать на BandLink ↗';
+      note.hidden = hasPlatformButtons || !!listen || !presave;
+      note.textContent = note.hidden ? '' : 'Выберите любимую музыкальную площадку на BandLink.';
     } else {
       $('release-description').textContent = originalDescription;
       document.title = originalTitle;
@@ -204,19 +222,18 @@
     }
   }
 
-  let timer;
   function sync() {
     const now = Date.now();
     const dated = Number.isFinite(target);
     const out = dated && now >= target;
-    const remaining = dated ? Math.max(0, Math.ceil((target - now) / 1000)) : 0;
+    const seconds = !dated ? 0 : out ? Math.floor((now - target) / 1000) : Math.ceil((target - now) / 1000);
     $('countdown').hidden = !dated;
     $('countdown-label').hidden = !dated;
-    if (dated && !out) {
-      setText($('days'), Math.floor(remaining / 86400));
-      setText($('hours'), Math.floor(remaining / 3600) % 24);
-      setText($('minutes'), Math.floor(remaining / 60) % 60);
-      setText($('seconds'), remaining % 60);
+    if (dated) {
+      setText($('days'), Math.floor(seconds / 86400));
+      setText($('hours'), Math.floor(seconds / 3600) % 24);
+      setText($('minutes'), Math.floor(seconds / 60) % 60);
+      setText($('seconds'), seconds % 60);
     }
     if (out !== state) {
       const justReleased = state === false && out && now - target < 5000 && wasVisible;
@@ -224,11 +241,10 @@
       state = out;
       if (justReleased) burst();
     }
-    if (out && timer) { clearInterval(timer); timer = null; }
     wasVisible = !document.hidden;
   }
   sync();
-  if (Number.isFinite(target) && state === false) timer = setInterval(sync, 1000);
+  if (Number.isFinite(target)) setInterval(sync, 1000);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stopBurst();
     sync();

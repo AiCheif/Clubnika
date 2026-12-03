@@ -75,10 +75,10 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <script src="js/site-anim.js?v=3" defer></script>
 <link rel="stylesheet" href="css/release-achievements.css?v=3">
 <link rel="stylesheet" href="css/release.css?v=27">
-<link rel="stylesheet" href="css/release-live.css?v=1">
+<link rel="stylesheet" href="css/release-live.css?v=3">
 
 
-<script src="site-config.js?v=8"></script>
+<script src="site-config.js?v=9"></script>
 <script src="site-analytics.js?v=5" defer></script>
 <script src="site-settings.js"></script>
 </head>
@@ -97,10 +97,10 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
     <div class="eyebrow" id="release-status">СКОРО ПРЕМЬЕРА</div>
     <p class="release-artist">Ника Моисеева · новый сингл</p>
     <h1 id="release-title">Окаянная</h1>
-    <p id="release-description">Очень жду момента, когда смогу поделиться с вами новой песней. Спасибо, что вы рядом! 🍓</p>
+    <p id="release-description">Очень жду, когда вы услышите «Окаянную»! 🍓</p>
     <p class="date" id="release-date">В ночь с 11 на 12 декабря · 00:00 МСК</p>
-    <p class="countdown-label" id="countdown-label" data-only="upcoming" hidden>До премьеры осталось</p>
-    <div class="countdown" id="countdown" data-only="upcoming" hidden aria-label="До премьеры"><div><strong id="days">0</strong><small>дней</small></div><div><strong id="hours">0</strong><small>часов</small></div><div><strong id="minutes">0</strong><small>минут</small></div><div><strong id="seconds">0</strong><small>секунд</small></div></div>
+    <p class="countdown-label" id="countdown-label" hidden>До премьеры осталось</p>
+    <div class="countdown" id="countdown" hidden aria-labelledby="countdown-label"><div><strong id="days">0</strong><small>дней</small></div><div><strong id="hours">0</strong><small>часов</small></div><div><strong id="minutes">0</strong><small>минут</small></div><div><strong id="seconds">0</strong><small>секунд</small></div></div>
     <aside class="boosty-prerelease" id="boosty-prerelease" data-only="upcoming" aria-label="Пререлиз на Boosty" hidden>
       <div class="boosty-prerelease-copy"><strong>Эксклюзивно на Boosty</strong><span>Послушайте «Окаянную» до официальной премьеры!</span></div>
       <a class="button" id="boosty-prerelease-link" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=boosty.to&amp;sz=64" alt="" width="24" height="24" loading="lazy">Слушать до премьеры на Boosty ↗</a>
@@ -113,6 +113,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       <a class="snippet-link" href="https://accounts.spotify.com/authorize?response_type=code&amp;client_id=b4a316c64a59474d976ffc5dbf6e25e0&amp;scope=user-follow-modify%20user-read-email%20user-library-modify&amp;redirect_uri=https://band.link/spotify&amp;state=undefined%7Chttps%3A%2F%2Fband.link%2FdcUeW%7C4660285199996%7CdcUeW" target="_blank" rel="noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1ed760"/><g fill="none" stroke="#191414" stroke-linecap="round"><path d="M5.5 9c4.6-1.6 9.2-1 13 1.3" stroke-width="2"/><path d="M6.5 12.5c3.9-1.1 7.7-.7 10.9 1.2" stroke-width="1.7"/><path d="M7.5 16c3.1-.8 6.1-.4 8.8 1.1" stroke-width="1.5"/></g></svg>Spotify</a>
       <a class="snippet-link" href="https://band.link/dcUeW" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=music.apple.com&amp;sz=64" alt="" width="24" height="24" loading="lazy">Apple Music</a>
     </div>
+    <div id="platform-section" data-only="out" hidden><p class="release-listen-note">Слушайте на любимой музыкальной площадке</p><div class="presave-platforms" id="platform-links" aria-label="Слушать песню на музыкальных площадках"></div></div>
     <div class="actions"><a class="button" id="presave-hero" data-only="upcoming" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true">BandLink ↗</a><a class="button gold" id="listen-hero" data-only="out" target="_blank" rel="noopener noreferrer" hidden>Слушать песню ↗</a><button type="button" class="button" id="release-share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span aria-live="polite">Поделиться</span></button></div>
     <p class="release-listen-note" id="release-listen-note" data-only="out" role="status" hidden></p>
     <p class="release-demo-note" id="release-demo-note" hidden>Тестовый режим: настоящий релиз не изменён.</p>
@@ -141,7 +142,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
     </article>
   </div>
 </section>
-<section class="section" id="story-section" hidden><h2>История песни</h2><p id="story"></p></section><section class="section" id="teaser-section" hidden><h2>Тизер</h2><video id="teaser" controls playsinline preload="none"></video></section><section class="section" id="platform-section" data-only="out" hidden><h2>Слушать песню</h2><div class="actions" id="platform-links"></div></section>
+<section class="section" id="story-section" hidden><h2>История песни</h2><p id="story"></p></section><section class="section" id="teaser-section" hidden><h2>Тизер</h2><video id="teaser" controls playsinline preload="none"></video></section>
 <section class="section" id="fan-clips"><div class="eyebrow">СОЗДАЁМ ВМЕСТЕ С НИКОЙ</div><h2>Станьте частью премьеры!</h2><p class="fan-intro">Дорогие клубнички, снимайте свои ролики под «Окаянную» и делитесь ими со мной — очень жду ваших творческих идей! 🍓</p>
 <div class="fan-steps"><span><b>1</b> Выберите звук</span><span><b>2</b> Снимите ролик</span><span><b>3</b> Опубликуйте с <button type="button" class="hashtag" id="copy-hashtag" aria-label="Скопировать хештег ПоёмСНикой">#ПоёмСНикой <span aria-hidden="true">⧉</span></button><span class="hashtag-status" id="hashtag-status" role="status" hidden></span></span></div>
 <div class="fan-grid">
@@ -157,7 +158,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 </section>
 </main>
 <script src="site-footer.js?v=2" data-hide-platforms></script>
-<script src="js/release-live.js?v=8" defer></script>
+<script src="js/release-live.js?v=11" defer></script>
 <script src="release-achievements.js?v=7"></script>
 <script src="js/release-motion.js?v=2" defer></script>
 </body></html>

@@ -10,16 +10,6 @@
   </div>
   <div class="original-studio-content">
   <div id="original-chips" class="original-chips" aria-label="Авторские песни">
-    <a class="outline" href="originals.html" data-song="Василёк">Василёк</a>
-    <a class="outline" href="originals.html" data-song="Казачка">Казачка</a>
-    <a class="outline" href="originals.html" data-song="Ласточка">Ласточка</a>
-    <a class="outline" href="originals.html" data-song="Люли">Люли</a>
-    <a class="outline" href="originals.html" data-song="Неси меня река">Неси меня река</a>
-    <a class="outline" href="originals.html" data-song="Парень удалой">Парень удалой</a>
-    <a class="outline" href="originals.html#pismetso">Письмецо</a>
-    <a class="outline" href="originals.html" data-song="Чужой">Чужой</a>
-    <a class="outline" href="originals.html" data-song="Вольный ветер">Вольный ветер</a>
-    <a class="outline" href="originals.html" data-song="Вороны">Вороны</a>
   </div>
   <div class="program-divider" aria-hidden="true"><span></span><b>✦</b><span></span></div>
   <div class="original-home-actions">
@@ -28,8 +18,15 @@
   </div>
   </div>
 </section>`);
- document.querySelectorAll('#original-chips [data-song]').forEach(a=>{
-   const url=window.NikaSiteConfig?.originalSongLinks?.[a.dataset.song];
-   if(url){a.href=url;a.target='_blank';a.rel='noopener noreferrer';}
- });
+ const config=window.NikaSiteConfig;
+ const chips=document.getElementById('original-chips');
+ for(const title of config?.originalSongOrder||[]){
+   const url=config.originalSongLinks?.[title];
+   const premiere=title===config.release?.title;
+   if(!url&&!premiere&&title!=='Письмецо')continue;
+   const a=document.createElement('a');a.className='outline';a.textContent=title;
+   a.href=premiere?'release.html':url||'originals.html#pismetso';
+   if(url&&!premiere){a.target='_blank';a.rel='noopener noreferrer';}
+   chips.append(a);
+ }
 })();

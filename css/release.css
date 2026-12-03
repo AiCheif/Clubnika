@@ -5,8 +5,11 @@
 
 /* 1. Главная карточка релиза и обложка */
 .release-page .release {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(20px, 4vw, 48px);
   align-items: center;
   margin: 12px 0 20px;
@@ -18,6 +21,23 @@
     linear-gradient(120deg, var(--hero-start, #3a1b2b), var(--hero-end, #251820));
   box-shadow: 0 12px 32px #0003;
 }
+.release-page .release::before {
+  content: '';
+  position: absolute;
+  inset: -28px;
+  z-index: -2;
+  background: var(--release-cover, url('../img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg')) center / cover no-repeat;
+  filter: blur(26px);
+  opacity: .48;
+}
+.release-page .release::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent, color-mix(in srgb, var(--panel) 90%, transparent) 58%), radial-gradient(ellipse at 5% 90%, #a70f2d55, transparent 55%);
+}
 
 .release-page .cover {
   aspect-ratio: 1;
@@ -27,6 +47,7 @@
   border-radius: 18px;
   background: var(--panel);
   border: 1px solid var(--line);
+  box-shadow: 0 22px 48px #0005;
 }
 
 .release-page .cover img {
@@ -62,7 +83,7 @@
 }
 
 .release-page h1 {
-  font-size: clamp(38px, 5vw, 64px);
+  font-size: clamp(44px, 7vw, 88px);
   line-height: 1.05;
   letter-spacing: -1.5px;
   margin: 12px 0 16px;
@@ -87,16 +108,17 @@
 .release-page .countdown {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin: 15px 0;
+  gap: 6px;
+  max-width: 380px;
+  margin: 12px 0;
 }
 
 .release-page .countdown div {
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
   border: 1px solid var(--line);
   border-radius: 10px;
   text-align: center;
-  padding: 10px 4px;
+  padding: 8px 4px;
 }
 
 .release-page .countdown strong {
@@ -134,7 +156,16 @@
 .release-page .presave-action .button { width: 100%; }
 .release-page .presave-action .fan-note { color: var(--muted); margin-bottom: 0; }
 .release-page .release-snippet { background: linear-gradient(125deg, color-mix(in srgb, var(--panel) 88%, var(--pink)), var(--panel)); }
-.release-page .snippet-platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.release-page .snippet-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.release-page .snippet-card { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 16px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); min-width: 0; }
+.release-page .snippet-card-new { border-color: var(--gold); background: linear-gradient(145deg, color-mix(in srgb, var(--panel) 85%, var(--pink)), var(--bg)); }
+.release-page .snippet-preview { position: relative; display: grid; place-items: center; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 11px; background: var(--panel); }
+.release-page .snippet-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.release-page .snippet-preview:hover { outline: 1px solid var(--gold); outline-offset: -1px; }
+.release-page .snippet-copy { min-width: 0; }
+.release-page .snippet-copy h3 { margin: 6px 0 12px; font-size: clamp(19px, 2.4vw, 26px); line-height: 1.2; }
+.release-page .snippet-label { font-size: 10px; font-weight: 800; letter-spacing: .08em; color: var(--gold); }
+.release-page .snippet-platforms { display: grid; gap: 7px; }
 .release-page .snippet-link { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font-size: 13px; font-weight: 650; }
 .release-page .snippet-link:hover { border-color: var(--gold); }
 .release-page .snippet-icon { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 9px; color: white; font-weight: 800; font-size: 17px; }
@@ -203,6 +234,14 @@
 .release-page .fan-intro {
   margin-bottom: 12px;
 }
+.release-page .fan-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 18px 0; }
+.release-page .fan-steps > span { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14px; }
+.release-page .fan-steps b { display: grid; flex: 0 0 28px; height: 28px; place-items: center; border-radius: 50%; color: var(--accent-ink); background: var(--gold); }
+.release-page .fan-details { margin-top: 14px; border-top: 1px solid var(--line); }
+.release-page .fan-details summary { padding: 12px 0 4px; font-weight: 650; color: var(--text); cursor: pointer; }
+.release-page .fan-details summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.release-page .fan-details ol { margin-top: 12px; }
+.release-page .fan-ideas { margin: 16px 0; padding: 0 14px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
 
 .release-page .fan-grid {
   display: grid;
@@ -267,8 +306,10 @@
 
 /* 5. Адаптация */
 @media (max-width: 740px) {
-  .release-page .snippet-platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .release-page .snippet-link:last-child { grid-column: 1 / -1; }
+  .release-page .snippet-cards { grid-template-columns: 1fr; gap: 12px; }
+  .release-page .snippet-card { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 12px; padding: 10px; }
+  .release-page .snippet-card .snippet-preview { max-width: 160px; width: 100%; justify-self: center; }
+  .release-page .fan-steps { grid-template-columns: 1fr; gap: 6px; }
   .release-page .snippet-link { padding: 8px; gap: 6px; font-size: 12px; }
   .release-page .snippet-icon { flex-basis: 26px; height: 26px; }
   .release-page .release,
@@ -278,7 +319,7 @@
   }
 
   .release-page .cover {
-    max-width: 240px;
+    max-width: 280px;
     width: 100%;
     margin: auto;
   }
@@ -287,6 +328,8 @@
     flex: 1;
   }
   .release-page .release-copy { text-align: center; }
+  .release-page .countdown { margin-inline: auto; }
+  .release-page .release::after { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--panel) 94%, transparent) 50%); }
   .release-page .release { gap: 16px; }
   .release-page .presave { gap: 16px; }
 }

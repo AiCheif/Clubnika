@@ -3,16 +3,20 @@ window.NikaSiteConfig = {
   "release": {
     "title": "Окаянная",
     "description": "Очень жду момента, когда смогу поделиться с вами новой песней. Спасибо, что вы рядом! 🍓",
-    "date": "",
+    "date": "2026-12-12T00:00:00+03:00",
     "cover": "img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg",
     "presave": "https://band.link/dcUeW",
     "snippets": {
+      "youtubeNew": "https://www.youtube.com/shorts/CehR7wqdMgI",
+      "vkNew": "https://vk.ru/clip-211665841_456240307?c=1",
+      "tiktokNew": "https://vt.tiktok.com/ZSsXh7M8N/",
       "vk": "https://vk.ru/clip-211665841_456240296?c=1",
       "youtube": "https://youtube.com/shorts/4_LbOZCFSVM",
       "tiktok": "https://vt.tiktok.com/ZSsDpAdUt/"
     },
     "story": "", "teaser": "", "tiktokSound": "", "youtubeSound": "", "platforms": []
   },
+  "originalSongOrder": ["Окаянная", "Парень удалой", "Казачка", "Ласточка", "Люли", "Василёк", "Вольный ветер", "Чужой", "Неси меня река", "С Новым годом", "Вороны", "Письмецо"],
   "originalSongLinks": {
     "Парень удалой": "https://band.link/paren_ydaloi",
     "Казачка": "https://band.link/nikamsvakazachka",

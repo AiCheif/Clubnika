@@ -13,7 +13,7 @@
   const heroViews = document.getElementById('hero-views');
   if (heroViews) heroViews.textContent = formatViews(items.reduce((sum, item) => sum + (Number.isFinite(item.views) ? item.views : 0), 0));
   if (!grid) return;
-  const category = item => item.type === 'original' ? 'Авторская песня' : item.type === 'cover' ? 'Кавер' : 'Перевод песни';
+  const category = item => item.type === 'personal' ? 'Личное' : item.type === 'original' ? 'Авторская песня' : item.type === 'cover' ? 'Кавер' : 'Перевод песни';
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -56,7 +56,7 @@
   const count = document.getElementById('shorts-count');
   const songFilter = document.getElementById('shorts-song');
   const requested = new URLSearchParams(location.search).get('type');
-  let filter = filters && ['original', 'cover', 'translation'].includes(requested) ? requested : 'all';
+  let filter = filters && ['original', 'cover', 'translation', 'personal'].includes(requested) ? requested : 'all';
 
   const batchSize = 20;
   let currentResult = [];
@@ -64,7 +64,7 @@
 
   const byViews = (a, b) => (b.views ?? -1) - (a.views ?? -1);
   const popular = items.filter(item => Number.isFinite(item.views)).sort(byViews);
-  const featured = popular.filter(item => item.type !== 'original').slice(0, 4);
+  const featured = popular.filter(item => ['translation', 'cover'].includes(item.type)).slice(0, 4);
   const displayed = filters ? items : featured;
 
   const total = document.getElementById('shorts-total-number');
@@ -142,7 +142,12 @@
   }
 
   if (songFilter) {
-    for (const song of [...new Set(items.map(i => i.song).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru'))) {
+    const availableSongs = new Set(items.filter(i => i.type === 'original').map(i => i.song).filter(Boolean));
+    const releaseTitle = window.NikaSiteConfig?.release?.title;
+    if (releaseTitle) availableSongs.add(releaseTitle);
+    const releaseOrder = window.NikaSiteConfig?.originalSongOrder || [];
+    const orderedSongs = [...releaseOrder.filter(song => availableSongs.delete(song)), ...availableSongs];
+    for (const song of orderedSongs) {
       const option = make('option', '', song);
       option.value = song;
       songFilter.append(option);

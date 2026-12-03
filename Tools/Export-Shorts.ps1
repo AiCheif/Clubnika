@@ -25,9 +25,15 @@ if (-not $items.Count -or $source -match 'shortsCatalog\.items\.unshift\(') {
 }
 $chronologyMatch = [regex]::Match($source, '(?s)shortsCatalog\.chronology\s*=\s*(\[.*?\])\s*;')
 if (-not $chronologyMatch.Success) { throw 'Catalog chronology is missing.' }
-$oldOrder = @($chronologyMatch.Groups[1].Value | ConvertFrom-Json)
+$oldOrder = @(foreach ($id in (ConvertFrom-Json -InputObject $chronologyMatch.Groups[1].Value)) {
+    if ($id -is [string] -and $id -cmatch '^[A-Za-z0-9_-]{11}$') { $id }
+})
 $pendingMatch = [regex]::Match($source, '(?s)shortsCatalog\.pending\s*=\s*(\[.*?\])\s*;')
-$oldPending = if ($pendingMatch.Success) { @($pendingMatch.Groups[1].Value | ConvertFrom-Json) } else { @() }
+$oldPending = @(if ($pendingMatch.Success) {
+    foreach ($id in (ConvertFrom-Json -InputObject $pendingMatch.Groups[1].Value)) {
+        if ($id -is [string] -and $id -cmatch '^[A-Za-z0-9_-]{11}$') { $id }
+    }
+})
 $known = [System.Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
 foreach ($item in $items) {
     if ($known.ContainsKey($item.id)) { throw "Duplicate catalog ID: $($item.id)" }
@@ -36,8 +42,8 @@ foreach ($item in $items) {
 $decisions = [System.Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
 foreach ($decision in $Classify) {
     $parts = $decision -split ':', 3
-    if ($parts.Count -lt 2 -or $parts[0] -cnotmatch '^[A-Za-z0-9_-]{11}$' -or $parts[1] -notin @('translation','cover','original','exclude') -or ($parts[1] -eq 'original' -and ($parts.Count -ne 3 -or -not $parts[2].Trim()))) {
-        throw "Invalid classification: $decision. Use ID:translation, ID:cover, ID:original:Song, or ID:exclude."
+    if ($parts.Count -lt 2 -or $parts[0] -cnotmatch '^[A-Za-z0-9_-]{11}$' -or $parts[1] -notin @('translation','cover','original','personal','exclude') -or ($parts[1] -eq 'original' -and ($parts.Count -ne 3 -or -not $parts[2].Trim()))) {
+        throw "Invalid classification: $decision. Use ID:translation, ID:cover, ID:original:Song, ID:personal, or ID:exclude."
     }
     if ($known.ContainsKey($parts[0])) { throw "Already classified in the catalog: $($parts[0])" }
     $decisions[$parts[0]] = $parts
@@ -100,7 +106,9 @@ foreach ($id in $decisions.Keys) { if (-not $feedById.ContainsKey($id)) { throw 
 $configText = Get-Content -LiteralPath (Join-Path $repo 'site-config.js') -Raw -Encoding UTF8
 $configMatch = [regex]::Match($configText, '(?s)window\.NikaSiteConfig\s*=\s*(\{.*?\})\s*;')
 $release = if ($configMatch.Success) { ($configMatch.Groups[1].Value | ConvertFrom-Json).release }
-$releaseId = if ($release.snippets.youtube -match '/shorts/([A-Za-z0-9_-]{11})') { $Matches[1] }
+$releaseIds = @(foreach ($snippet in $release.snippets.PSObject.Properties) {
+    if ($snippet.Value -match '^https://(?:www\.)?youtube\.com/shorts/([A-Za-z0-9_-]{11})(?:[/?#]|$)') { $Matches[1] }
+})
 $updated = 0
 $added = 0
 $pending = @()
@@ -123,8 +131,8 @@ foreach ($entry in $feed) {
     if ($decisions.ContainsKey($id)) {
         $type = $decisions[$id][1]
         if ($decisions[$id].Count -eq 3) { $song = $decisions[$id][2] }
-    } elseif ($id -cin $oldOrder -and $id -cnotin $oldPending) { continue }
-    elseif ($releaseId -and $id -ceq $releaseId) { $type = 'original'; $song = $release.title }
+    } elseif ($id -cin $releaseIds) { $type = 'original'; $song = $release.title }
+    elseif ($id -cin $oldOrder -and $id -cnotin $oldPending) { continue }
     elseif ($entry.title -match '(?i)#(?:translation|\u043f\u0435\u0440\u0435\u0432\u043e\u0434\u043f\u0435\u0441\u043d\u0438)\b') { $type = 'translation' }
     elseif ($entry.title -match '(?i)#(?:cover|\u043a\u0430\u0432\u0435\u0440)\b') { $type = 'cover' }
     if ($type -eq 'exclude') { continue }
@@ -144,7 +152,7 @@ foreach ($entry in $feed) {
     $added++
 }
 
-$order = @(@($feed | ForEach-Object { $_.id }) + $oldOrder + @($items | ForEach-Object { $_.id }) | Select-Object -Unique)
+$order = @(@($feed | ForEach-Object { [string]$_.id }) + @($oldOrder) + @($items | ForEach-Object { [string]$_.id }) | Select-Object -Unique)
 $pending = @($pending + @($oldPending | Where-Object { -not $feedById.ContainsKey($_) }) | Select-Object -Unique)
 $previousIds = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach ($item in $items) { [void]$previousIds.Add($item.id) }

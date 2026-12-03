@@ -23,23 +23,19 @@
 .premiere-banner.home-premiere::before {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: linear-gradient(var(--gold), var(--pink));
-  z-index: -1;
+  inset: -18px;
+  background: var(--premiere-cover, linear-gradient(115deg, var(--hero-start, var(--panel)), var(--hero-end, var(--panel)))) center 46% / cover no-repeat;
+  filter: blur(20px);
+  opacity: .58;
+  z-index: -2;
 }
 .premiere-banner.home-premiere::after {
-  content: "♫";
+  content: "";
   position: absolute;
+  inset: 0;
   z-index: -1;
-  font-family: var(--font-serif);
-  font-size: 148px;
-  line-height: 1;
-  right: 19%;
-  top: -20px;
-  color: var(--gold);
-  opacity: .11;
-  transform: rotate(-12deg);
+  pointer-events: none;
+  background: linear-gradient(105deg, color-mix(in srgb, var(--panel) 36%, transparent), color-mix(in srgb, var(--panel) 92%, transparent) 48%);
 }
 .premiere-cover {
   display: block;
@@ -50,6 +46,9 @@
   border-radius: 10px;
 }
 .premiere-copy { min-width: 0; color: var(--text); }
+.premiere-status { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; }
+.premiere-date { color: var(--gold); font-size: 12px; font-weight: 700; padding-left: 10px; border-left: 1px solid var(--line); }
+.premiere-date[hidden] { display: none; }
 .premiere-arrow { color: var(--gold); font-size: 28px; line-height: 1; }
 .premiere-desktop-cta { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); padding: 9px 14px; border: 1px solid var(--gold); border-radius: 10px; font-size: 14px; font-weight: 650; }
 .premiere-mobile-cta { display: none; }
@@ -100,7 +99,9 @@ html.anim-ready:not([data-anim="off"]):not(:has(.site-live-panel.is-live)) .prem
     padding: 10px;
     gap: 10px;
   }
-  .premiere-banner.home-premiere::after { content: none; }
+  .premiere-banner.home-premiere::after { background: linear-gradient(105deg, color-mix(in srgb, var(--panel) 38%, transparent), color-mix(in srgb, var(--panel) 94%, transparent) 43%); }
+  .premiere-status { gap: 3px 6px; }
+  .premiere-date { font-size: 11px; padding-left: 6px; }
   .premiere-banner.home-premiere h2 { font-size: 27px; margin: 2px 0; }
   .premiere-flag { font-size: 10px; letter-spacing: 1px; gap: 6px; }
   .premiere-subtitle { font-size: 16px; margin-top: 2px; }

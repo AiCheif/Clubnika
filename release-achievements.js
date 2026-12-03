@@ -14,9 +14,9 @@
   const fmt = n => new Intl.NumberFormat('ru-RU').format(n);
   const board = $('release-achievements');
   if (!board) return;
+  document.querySelector('.release-snippet')?.after(board);
 
-  const demo = new URLSearchParams(location.search).get('demo') === '1';
-  if (board.hidden && !demo) return;
+  const demo = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && new URLSearchParams(location.search).get('demo') === '1';
   if (demo) board.hidden = false;
   const count = n => typeof n === 'number' && Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
 
@@ -336,32 +336,41 @@
   }
 
   async function load() {
-    const [yt, social] = await Promise.all([fetchYouTube(), fetchSocial()]);
-    const sources = [yt, social].filter(Boolean);
-
-    if (!sources.length) {
-      $('achievement-source').textContent = 'Не удалось загрузить статистику. Попробуйте обновить страницу.';
-      return;
+    const yt = await fetchYouTube();
+    if (!yt || !yt.videos) return;
+    // The verified ranking covers tracked YouTube remixes only, not the whole campaign.
+    board.classList.add('is-partial');
+    for (const selector of ['.achievement-kpis', '.achievement-goal', '.achievement-progress', '.achievement-caption', '.achievement-milestones', '.achievement-message']) {
+      board.querySelector(selector).hidden = true;
     }
-
-    const totalViews = sources.reduce((sum, s) => sum + s.views, 0);
-    const totalVideos = sources.reduce((sum, s) => sum + s.videos, 0);
-    const names = sources.flatMap(s => s.names);
-    const breakdown = sources.flatMap(s => s.breakdown);
-
-    const latestEntry = breakdown
-      .map(b => ({ raw: b.updatedAt, ts: Date.parse(b.updatedAt) }))
-      .filter(x => Number.isFinite(x.ts))
-      .sort((a, b) => b.ts - a.ts)[0];
-
-    render(totalViews, totalVideos);
-    renderPlatforms(breakdown);
-
-    const label = formatPlatformList(names);
-    const latestText = formatUpdated(latestEntry?.raw);
-    $('achievement-source').textContent = latestText
-      ? `Статистика ${label} · последнее обновление: ${latestText}`
-      : `Данные ${label} появятся после публикации первых роликов.`;
+    renderPlatforms(yt.breakdown);
+    const videos = yt.breakdown[0]?.videoList || [];
+    const gallery = document.createElement('div');
+    gallery.className = 'fan-examples';
+    gallery.setAttribute('aria-label', 'Примеры роликов клубничек');
+    const authors = new Set();
+    for (const video of [...videos].sort((a, b) => count(b.views) - count(a.views))) {
+      if (!/^[\w-]{11}$/.test(video.id || '') || !video.channelTitle || authors.has(video.channelId || video.channelTitle)) continue;
+      authors.add(video.channelId || video.channelTitle);
+      const link = document.createElement('a');
+      link.className = 'fan-example';
+      link.href = `https://www.youtube.com/shorts/${video.id}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', `Смотреть ролик ${video.channelTitle} на YouTube`);
+      const img = document.createElement('img');
+      img.src = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+      img.alt = '';
+      img.loading = 'lazy';
+      const name = document.createElement('span');
+      name.textContent = `${video.channelTitle} ↗`;
+      link.append(img, name);
+      gallery.append(link);
+      if (gallery.children.length === 3) break;
+    }
+    if (gallery.children.length) $('achievement-platforms').before(gallery);
+    $('achievement-source').textContent = 'Учтённые ремиксы на YouTube Shorts. Статистика других площадок пока не включена.';
+    board.hidden = false;
   }
 
   load();

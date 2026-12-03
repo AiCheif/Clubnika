@@ -38,6 +38,26 @@
     });
   }
 
+  const copyHashtag = $('copy-hashtag');
+  if (copyHashtag) {
+    let resetHashtag;
+    copyHashtag.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('#ПоёмСНикой');
+        const status = $('hashtag-status');
+        status.hidden = false;
+        setText(status, 'Скопировано!');
+        clearTimeout(resetHashtag);
+        resetHashtag = setTimeout(() => { status.hidden = true; }, 2200);
+      } catch { window.prompt('Скопируйте хештег:', '#ПоёмСНикой'); }
+    });
+  }
+  for (const details of document.querySelectorAll('[data-challenge-platform]')) {
+    details.addEventListener('toggle', () => {
+      if (details.open) window.NikaAnalytics?.track('challenge_step_view', { platform: details.dataset.challengePlatform, song_title: release.title, placement: 'fan_clips' });
+    });
+  }
+
   function httpsUrl(value) {
     if (!value) return null;
     try { const url = new URL(value); return url.protocol === 'https:' ? url.href : null; }
@@ -93,10 +113,13 @@
     $('presave-link').removeAttribute('href');
   }
   if (!enableLink('tiktok-sound', 'tiktok-note', release.tiktokSound, 'Создать клип в TikTok', 'Откройте официальный звук и выберите создание видео.')) {
-    $('tiktok-sound').textContent = 'Профиль Ники в TikTok';
+    $('tiktok-sound').href = httpsUrl(release.snippets?.tiktokNew) || $('tiktok-sound').href;
   }
   if (!enableLink('youtube-sound', 'youtube-note', release.youtubeSound, 'Создать YouTube Shorts', 'Откройте официальный звук и выберите создание Shorts.')) {
-    $('youtube-sound').textContent = 'Shorts на канале Ники';
+    $('youtube-sound').href = httpsUrl(release.snippets?.youtubeNew) || $('youtube-sound').href;
+  }
+  if (!enableLink('vk-sound', 'vk-note', release.vkSound, 'Создать VK Клип', 'Откройте официальный звук и выберите создание клипа.')) {
+    $('vk-sound').href = httpsUrl(release.snippets?.vkNew) || $('vk-sound').href;
   }
 
   for (const a of document.querySelectorAll('[data-snippet]')) {
@@ -182,6 +205,7 @@
     const out = dated && now >= target;
     const remaining = dated ? Math.max(0, Math.ceil((target - now) / 1000)) : 0;
     $('countdown').hidden = !dated || out;
+    $('countdown-label').hidden = !dated || out;
     if (dated && !out) {
       setText($('days'), Math.floor(remaining / 86400));
       setText($('hours'), Math.floor(remaining / 3600) % 24);

@@ -74,12 +74,12 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-anim.css?v=1">
 <script src="js/site-anim.js?v=3" defer></script>
 <link rel="stylesheet" href="css/release-achievements.css?v=3">
-<link rel="stylesheet" href="css/release.css?v=23">
+<link rel="stylesheet" href="css/release.css?v=24">
 <link rel="stylesheet" href="css/release-live.css?v=1">
 
 
-<script src="site-config.js?v=5"></script>
-<script src="site-analytics.js?v=4" defer></script>
+<script src="site-config.js?v=6"></script>
+<script src="site-analytics.js?v=5" defer></script>
 <script src="site-settings.js"></script>
 </head>
 <body>
@@ -99,6 +99,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
     <h1 id="release-title">Окаянная</h1>
     <p id="release-description">Очень жду момента, когда смогу поделиться с вами новой песней. Спасибо, что вы рядом! 🍓</p>
     <p class="date" id="release-date">В ночь с 11 на 12 декабря · 00:00 МСК</p>
+    <p class="countdown-label" id="countdown-label" hidden>До премьеры осталось</p>
     <div class="countdown" id="countdown" hidden aria-label="До премьеры"><div><strong id="days">0</strong><small>дней</small></div><div><strong id="hours">0</strong><small>часов</small></div><div><strong id="minutes">0</strong><small>минут</small></div><div><strong id="seconds">0</strong><small>секунд</small></div></div>
     <p class="release-listen-note" id="presave-hero-note">Сохраните песню заранее, чтобы не пропустить премьеру и помочь её продвижению.</p>
     <div class="presave-platforms" id="presave-platforms" aria-label="Пресейв на музыкальных площадках">
@@ -119,7 +120,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   <p>Вышел новый фрагмент «Окаянной»! А первый сниппет по-прежнему доступен на любимых площадках.</p>
   <div class="snippet-cards" data-stagger>
     <article class="snippet-card snippet-card-new">
-      <a class="snippet-preview" data-snippet="youtubeNew" href="https://www.youtube.com/shorts/CehR7wqdMgI" target="_blank" rel="noopener" aria-label="Смотреть новый сниппет на YouTube"><img src="img/release-snippet-new.jpg" alt="" loading="lazy"></a>
+      <a class="snippet-preview" data-snippet="vkNew" href="https://vk.ru/clip-211665841_456240307?c=1" target="_blank" rel="noopener" aria-label="Смотреть новый фрагмент Окаянной в VK Клипах"><img src="img/release-snippet-new.jpg" alt="Новый фрагмент песни Окаянная" loading="lazy"></a>
       <div class="snippet-copy"><span class="snippet-label">НОВИНКА</span><h3>Новый сниппет</h3><div class="snippet-platforms">
         <a class="snippet-link" data-snippet="youtubeNew" href="https://www.youtube.com/shorts/CehR7wqdMgI" target="_blank" rel="noopener"><span class="snippet-icon snippet-youtube" aria-hidden="true">▶</span><span>YouTube Shorts</span><span class="snippet-arrow" aria-hidden="true">↗</span></a>
         <a class="snippet-link" data-snippet="vkNew" href="https://vk.ru/clip-211665841_456240307?c=1" target="_blank" rel="noopener"><span class="snippet-icon snippet-vk" aria-hidden="true">ВК</span><span>VK Клипы</span><span class="snippet-arrow" aria-hidden="true">↗</span></a>
@@ -127,7 +128,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       </div></div>
     </article>
     <article class="snippet-card">
-      <a class="snippet-preview" data-snippet="youtube" href="https://youtube.com/shorts/4_LbOZCFSVM" target="_blank" rel="noopener" aria-label="Смотреть первый сниппет на YouTube"><img src="img/release-snippet-first.jpg" alt="" loading="lazy"></a>
+      <a class="snippet-preview" data-snippet="vk" href="https://vk.ru/clip-211665841_456240296?c=1" target="_blank" rel="noopener" aria-label="Смотреть первый фрагмент Окаянной в VK Клипах"><img src="img/release-snippet-first.jpg" alt="Первый фрагмент песни Окаянная" loading="lazy"></a>
       <div class="snippet-copy"><span class="snippet-label">ПЕРВОЕ ЗНАКОМСТВО</span><h3>Первый сниппет</h3><div class="snippet-platforms">
         <a class="snippet-link" data-snippet="youtube" href="https://youtube.com/shorts/4_LbOZCFSVM" target="_blank" rel="noopener"><span class="snippet-icon snippet-youtube" aria-hidden="true">▶</span><span>YouTube Shorts</span><span class="snippet-arrow" aria-hidden="true">↗</span></a>
         <a class="snippet-link" data-snippet="vk" href="https://vk.ru/clip-211665841_456240296?c=1" target="_blank" rel="noopener"><span class="snippet-icon snippet-vk" aria-hidden="true">ВК</span><span>VK Клипы</span><span class="snippet-arrow" aria-hidden="true">↗</span></a>
@@ -137,11 +138,14 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   </div>
 </section>
 <section class="section" id="story-section" hidden><h2>История песни</h2><p id="story"></p></section><section class="section" id="teaser-section" hidden><h2>Тизер</h2><video id="teaser" controls playsinline preload="none"></video></section><section class="section" id="platform-section" hidden><h2>Слушать песню</h2><div class="actions" id="platform-links"></div></section>
-<section class="section" id="fan-clips"><div class="eyebrow">СОЗДАЁМ ВМЕСТЕ С НИКОЙ</div><h2>Станьте частью премьеры!</h2><p class="fan-intro">Дорогие клубнички, давайте вместе подарим песне жизнь! Снимите свой клип под «Окаянную» — даже несколько секунд видео станут маленьким творческим подарком.</p>
-<div class="fan-steps"><span><b>1</b> Выберите звук</span><span><b>2</b> Снимите ролик</span><span><b>3</b> Опубликуйте с <strong class="hashtag">#ПоёмСНикой</strong></span></div>
-<p>Ничего скачивать не нужно. Выберите официальный звук прямо в приложении.</p>
-<div class="fan-grid"><article class="fan-card"><h3>♫ TikTok</h3><a class="button" id="tiktok-sound" href="https://www.tiktok.com/@nika.moiseeva" target="_blank" rel="noopener noreferrer">TikTok Ники</a><p class="fan-note" id="tiktok-note">Прямая ссылка на звук появится позже.</p><details class="fan-details"><summary>Как снять ролик</summary><ol><li>Откройте приложение и нажмите «+».</li><li>Выберите «Добавить звук».</li><li>Найдите Нику Моисееву и название новой песни, выберите официальный звук.</li><li>Выберите фрагмент, снимите или добавьте своё видео.</li><li>Добавьте хештег и опубликуйте ролик.</li></ol></details></article>
-<article class="fan-card"><h3>▶ YouTube Shorts</h3><a class="button" id="youtube-sound" href="https://www.youtube.com/@nikamoiseeva/shorts" target="_blank" rel="noopener noreferrer">Shorts Ники</a><p class="fan-note" id="youtube-note">Прямая ссылка появится позже. Доступность звука зависит от региона и прав на музыку.</p><details class="fan-details"><summary>Как снять ролик</summary><ol><li>Откройте YouTube на телефоне и найдите официальный Shorts Ники с песней.</li><li>Нажмите значок звука внизу ролика или «Ремикс» на странице видео.</li><li>Выберите «Использовать этот звук», если функция доступна.</li><li>Снимите или добавьте своё видео.</li><li>Добавьте хештег и опубликуйте Shorts.</li></ol></details></article></div>
+<section class="section" id="fan-clips"><div class="eyebrow">СОЗДАЁМ ВМЕСТЕ С НИКОЙ</div><h2>Станьте частью премьеры!</h2><p class="fan-intro">Дорогие клубнички, снимайте свои ролики под «Окаянную» и делитесь ими со мной — очень жду ваших творческих идей! 🍓</p>
+<div class="fan-steps"><span><b>1</b> Выберите звук</span><span><b>2</b> Снимите ролик</span><span><b>3</b> Опубликуйте с <button type="button" class="hashtag" id="copy-hashtag" aria-label="Скопировать хештег ПоёмСНикой">#ПоёмСНикой <span aria-hidden="true">⧉</span></button><span class="hashtag-status" id="hashtag-status" role="status" hidden></span></span></div>
+<div class="fan-grid">
+  <article class="fan-card"><h3><span class="snippet-icon snippet-vk" aria-hidden="true">ВК</span> VK Клипы</h3><a class="button" id="vk-sound" href="https://vk.ru/clip-211665841_456240307?c=1" target="_blank" rel="noopener noreferrer">Открыть сниппет ↗</a><p class="fan-note" id="vk-note">Попробуйте использовать звук клипа.</p><details class="fan-details" data-challenge-platform="vk"><summary>Как снять ролик</summary><ol><li>Откройте клип в приложении ВКонтакте.</li><li>Нажмите на звук и выберите создание клипа, если доступно.</li><li>Добавьте своё видео и хештег.</li></ol></details></article>
+  <article class="fan-card"><h3><span class="snippet-icon snippet-youtube" aria-hidden="true">▶</span> YouTube Shorts</h3><a class="button" id="youtube-sound" href="https://www.youtube.com/shorts/CehR7wqdMgI" target="_blank" rel="noopener noreferrer">Открыть сниппет ↗</a><p class="fan-note" id="youtube-note">Попробуйте функцию «Ремикс».</p><details class="fan-details" data-challenge-platform="youtube"><summary>Как снять ролик</summary><ol><li>Откройте Shorts в приложении YouTube.</li><li>Выберите «Ремикс» или значок звука, если доступно.</li><li>Добавьте своё видео и хештег.</li></ol></details></article>
+  <article class="fan-card"><h3><span class="snippet-icon snippet-tiktok" aria-hidden="true">♫</span> TikTok</h3><a class="button" id="tiktok-sound" href="https://vt.tiktok.com/ZSsXh7M8N/" target="_blank" rel="noopener noreferrer">Открыть сниппет ↗</a><p class="fan-note" id="tiktok-note">Попробуйте использовать звук ролика.</p><details class="fan-details" data-challenge-platform="tiktok"><summary>Как снять ролик</summary><ol><li>Откройте ролик в TikTok.</li><li>Нажмите на значок звука и выберите «Использовать звук», если доступно.</li><li>Добавьте своё видео и хештег.</li></ol></details></article>
+</div>
+<details class="fan-details fan-ideas"><summary>Обложка для вашего ролика</summary><p>Готовая вертикальная картинка для начала или финала клипа (9:16).</p><div class="actions"><a class="button" href="img/okayannaya-fan-cover-9x16.jpg" download>Скачать обложку 1080 × 1920</a><a class="button" href="img/okayannaya-fan-cover-9x16.jpg" target="_blank" rel="noopener">Посмотреть обложку ↗</a></div></details>
 <details class="fan-details fan-ideas"><summary>Что можно снять?</summary><div class="ideas"><span>🌿 Красивые виды природы</span><span>🐾 Домашние любимцы</span><span>❤️ Семейные моменты</span><span>💃 Танец</span><span>🏙 Любимый город</span><span>📷 История в фотографиях</span><span>✨ Ваши эмоции</span></div><p>Не нужен профессиональный монтаж. Главное — ваше настроение и фантазия!</p></details><p>Поделитесь ссылкой на ролик с нами — будем рады увидеть ваши работы.</p><div class="actions"><a class="button" href="https://t.me/nikamoiseeva" target="_blank" rel="noopener noreferrer">Сообщество в Telegram</a><a class="button" href="https://vk.ru/nikamoiseevaa" target="_blank" rel="noopener noreferrer">Сообщество ВКонтакте</a></div></section>
 <section class="section presave" id="presave-section">
   <div class="presave-copy"><div class="eyebrow">ПОДДЕРЖКА ДО ПРЕМЬЕРЫ</div><h2>Ещё не сделали пресейв?</h2><p>Сохраните «Окаянную» заранее на любимой музыкальной площадке. Так вы поможете песне найти больше слушателей. ❤️</p></div>
@@ -149,7 +153,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 </section>
 </main>
 <script src="site-footer.js?v=2" data-hide-platforms></script>
-<script src="js/release-live.js?v=5" defer></script>
-<script src="release-achievements.js?v=6"></script>
+<script src="js/release-live.js?v=6" defer></script>
+<script src="release-achievements.js?v=7"></script>
 <script src="js/release-motion.js?v=2" defer></script>
 </body></html>

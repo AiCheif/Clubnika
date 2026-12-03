@@ -3,7 +3,7 @@
   if(window.NikaAnalytics)return;
   const page=location.pathname.split('/').pop()||'index.html';
   const enabled=location.protocol==='https:'&&new URLSearchParams(location.search).get('demo')!=='1';
-  const names=new Set(['song_order','song_catalog_open','song_payment_click','watch_stream','leave_comment','comment_page_open','music_listen','presave','presave_interest','create_short','create_short_interest','release_banner_open','release_snippet_click','release_share']);
+  const names=new Set(['song_order','song_catalog_open','song_payment_click','watch_stream','leave_comment','comment_page_open','music_listen','presave','presave_interest','create_short','create_short_interest','release_banner_open','release_snippet_click','release_share','challenge_step_view']);
   function track(event,params={}){
     if(!enabled||!names.has(event))return;
     const data={source_page:page};
@@ -33,7 +33,7 @@
     }
     if(a.matches('.premiere-details-link')&&url.origin===location.origin&&url.pathname.endsWith('/release.html')){track('release_banner_open',{placement:'banner',song_title:releaseTitle});return;}
     if(page==='release.html'&&a.matches('[data-snippet]')){track('release_snippet_click',{...params,song_title:releaseTitle,snippet:a.dataset.snippet.endsWith('New')?'new':'first',placement:a.matches('.snippet-preview')?'preview':'platform_button'});return;}
-    if(a.matches('#youtube-sound,#tiktok-sound')){track(a.dataset.analyticsReady==='true'?'create_short':'create_short_interest',{platform:a.id==='youtube-sound'?'youtube':'tiktok'});return;}
+    if(a.matches('#youtube-sound,#tiktok-sound,#vk-sound')){track(a.dataset.analyticsReady==='true'?'create_short':'create_short_interest',{platform:a.id.replace('-sound',''),song_title:releaseTitle,placement:'fan_clips'});return;}
     if(a.matches('#listen-hero,.premiere-cta')||a.closest('#listen,#platform-links')||p==='bandlink'){track('music_listen',params);return;}
     if(url.origin===location.origin){const destination=url.pathname.split('/').pop();if(destination==='support.html'&&page!=='support.html'){track('comment_page_open');return;}if(destination==='songs.html'&&page!=='songs.html'){track('song_catalog_open');return;}}
   }

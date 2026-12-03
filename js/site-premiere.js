@@ -26,9 +26,10 @@
   card.querySelector('h2').textContent=release.title;
   const date=card.querySelector('.premiere-date');
   const releaseDate=Date.parse(release.date);
+  const dateLabel=Number.isFinite(releaseDate)?new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',timeZone:'Europe/Moscow'}).format(releaseDate):'';
   if(Number.isFinite(releaseDate)){
     date.dateTime=release.date;
-    date.textContent=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',timeZone:'Europe/Moscow'}).format(releaseDate);
+    date.textContent=dateLabel;
   }
   function httpsUrl(value){
     if(!value)return null;
@@ -42,6 +43,13 @@
     const label=out?(listen?'Слушать песню':'Страница релиза'):'❤️ Поддержать премьеру';
     card.dataset.releaseState=out?'out':'upcoming';
     date.hidden=out||!Number.isFinite(releaseDate);
+    if(!date.hidden){
+      const remaining=Math.max(0,releaseDate-Date.now());
+      const days=Math.ceil(remaining/86400000), hours=Math.ceil(remaining/3600000), minutes=Math.ceil(remaining/60000);
+      const format=(n,unit)=>new Intl.NumberFormat('ru-RU',{style:'unit',unit,unitDisplay:'long'}).format(n);
+      const duration=remaining>86400000?format(days,'day'):remaining>3600000?format(hours,'hour'):format(minutes,'minute');
+      date.textContent=`${dateLabel} · осталось ${duration}`;
+    }
     card.querySelector('.premiere-flag').textContent=out?'ПРЕМЬЕРА СОСТОЯЛАСЬ':'СКОРО ПРЕМЬЕРА';
     card.querySelector('.premiere-subtitle').textContent=out?'моя новая песня':'моей новой песни';
     cta.hidden=!href;

@@ -14,7 +14,7 @@ window.NikaSiteConfig = {
       "youtube": "https://youtube.com/shorts/4_LbOZCFSVM",
       "tiktok": "https://vt.tiktok.com/ZSsDpAdUt/"
     },
-    "story": "", "teaser": "", "tiktokSound": "", "youtubeSound": "", "platforms": []
+    "story": "", "teaser": "", "tiktokSound": "", "youtubeSound": "", "vkSound": "", "platforms": []
   },
   "originalSongOrder": ["Окаянная", "Парень удалой", "Казачка", "Ласточка", "Люли", "Василёк", "Вольный ветер", "Чужой", "Неси меня река", "С Новым годом", "Вороны", "Письмецо"],
   "originalSongLinks": {

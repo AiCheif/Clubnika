@@ -113,6 +113,6 @@ html.anim-ready:not([data-anim="off"]):not(:has(.site-live-panel.is-live)) .prem
   .premiere-flag { font-size: 10px; letter-spacing: 1px; gap: 6px; }
   .premiere-subtitle { font-size: 16px; margin-top: 2px; }
   .premiere-arrow { font-size: 20px; }
-  .premiere-cta { font-size: 11px; min-height: 36px; padding: 5px 8px; gap: 4px; }
+  .premiere-cta { font-size: 11px; min-height: 44px; padding: 5px 8px; gap: 4px; }
   .premiere-cta .premiere-arrow { font-size: 15px; }
 }

@@ -475,8 +475,10 @@
   .release-page .countdown small { font-size: 11px; }
   .release-page .presave-platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 3px; }
   .release-page .presave-platforms .snippet-link { min-height: 44px; padding: 7px; }
-  .release-page .boosty-prerelease { margin-top: 4px; padding: 9px; gap: 7px; }
-  .release-page #boosty-prerelease-link { flex: 1; }
+  .release-page .boosty-prerelease { margin-top: 4px; padding: 0; border: 0; background: none; }
+  .release-page .boosty-prerelease-copy { display: none; }
+  .release-page #boosty-prerelease-link { flex: 1 1 100%; min-width: 0; padding: 6px 8px; line-height: 1.2; background: color-mix(in srgb, var(--panel) 90%, #f57c35); }
+  .release-page #boosty-prerelease-link img { width: 20px; height: 20px; flex-basis: 20px; }
   .release-page .release-copy > .release-listen-note { margin: 5px 0 0; font-size: 12px; line-height: 1.35; }
   .release-page .release-art::before { inset: -8%; }
   .release-page .release-ribbon-top { width: 75%; right: -24px; top: -34px; opacity: .82; }

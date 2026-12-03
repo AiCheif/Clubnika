@@ -430,10 +430,10 @@
   box-shadow: 0 5px 18px #8e153444;
 }
 .release-page .release-copy .actions { margin-top: 8px; }
-.release-page #presave-hero { display: flex; flex-direction: row; width: 100%; gap: 8px; background: #572533; color: #fff0e2; font-size: 14px; font-weight: 650; border-color: #c5a16b; box-shadow: none; margin-top: 8px; padding: 8px 12px; }
-.release-page #presave-hero .presave-bookmark { color: #ffe4a3; flex: 0 0 19px; }
+.release-page #presave-hero { display: flex; flex-direction: row; width: 100%; gap: 8px; background: linear-gradient(135deg, #ffe9ae, #e5b54f); color: #30150c; font-size: 14px; font-weight: 750; border-color: #ffe4a3; box-shadow: 0 3px 14px #e5b54330; margin-top: 8px; padding: 8px 12px; }
+.release-page #presave-hero .presave-bookmark { color: currentColor; flex: 0 0 19px; }
 .release-page #presave-hero .presave-brand { color: var(--text); font-weight: 650; }
-.release-page #presave-hero:hover { color: var(--text); border-color: var(--gold); }
+.release-page #presave-hero:hover { color: #30150c; border-color: #fff0c8; }
 .release-page #release-share { gap: 7px; color: var(--text); font-size: 13px; font-weight: 650; padding-inline: 12px; }
 .release-page #release-share svg { flex: 0 0 18px; }
 .release-page .boosty-prerelease { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px; margin-top: 12px; border: 1px solid #f58a4b86; border-radius: 12px; background: color-mix(in srgb, var(--panel) 90%, #f57c35); }
@@ -443,7 +443,7 @@
 .release-page #boosty-prerelease-link { gap: 8px; color: #30150c; border-color: #ffe4a3; font-size: 14px; font-weight: 750; padding-inline: 10px; background: linear-gradient(135deg, #ffe9ae, #e5b54f); box-shadow: 0 3px 14px #e5b54330; }
 .release-page #boosty-prerelease-link img { flex: 0 0 24px; border-radius: 5px; }
 .release-page #presave-hero-note { color: inherit; font-size: inherit; font-weight: inherit; line-height: 1.35; text-align: center; text-wrap: balance; margin: 0; }
-.release-page #presave-thanks { border-top: 1px solid var(--line); padding: 7px 0 0; margin: 7px 0 0; color: var(--muted); font-size: 12px; font-weight: 400; line-height: 1.4; text-align: center; text-wrap: wrap; }
+.release-page #presave-thanks { padding: 0; margin: 7px 0 0; color: var(--muted); font-size: 12px; font-weight: 400; line-height: 1.4; text-align: center; text-wrap: wrap; }
 .release-page[data-state="upcoming"] #release-share { width: 100%; }
 .release-page .release { row-gap: 12px; }
 .release-page .release #release-status { grid-column: 1 / -1; grid-row: 1; position: relative; z-index: 1; text-align: left; justify-self: start; font-size: 12px; font-weight: 750; letter-spacing: 2.6px; color: #ffe4a3; }

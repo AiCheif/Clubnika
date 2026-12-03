@@ -468,6 +468,7 @@
     margin: 8px 0 16px;
   }
   .release-page .release-art { width: 100%; max-width: 112px; grid-column: 1; grid-row: 1 / span 4; margin: auto; align-self: center; }
+  .release-page[data-state="upcoming"] .release-art { grid-row: 1 / span 3; }
   .release-page .release-copy { display: contents; }
   .release-page .release-copy > * { grid-column: 1 / -1; margin: 0; min-width: 0; }
   .release-page #release-status,

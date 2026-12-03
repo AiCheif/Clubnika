@@ -128,6 +128,7 @@
     hero.classList.toggle('is-out', out);
     setText($('release-status'), demo ? (out ? 'ПРЕМЬЕРА СОСТОЯЛАСЬ · ТЕСТ' : 'СКОРО ПРЕМЬЕРА · ТЕСТ') : out ? 'ПРЕМЬЕРА СОСТОЯЛАСЬ' : 'СКОРО ПРЕМЬЕРА');
     presaveHero.hidden = $('presave-section').hidden = $('presave-hero-note').hidden = out || !presave;
+    $('presave-platforms').hidden = out || !presave;
     $('platform-section').hidden = !out || !platforms.length;
     const listenHero = $('listen-hero');
     const note = $('release-listen-note');

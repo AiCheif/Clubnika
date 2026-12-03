@@ -22,7 +22,10 @@
     let resetShareLabel;
     shareButton.addEventListener('click', async () => {
       const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
-      const data = { title: `Ника Моисеева — ${release.title}`, url };
+      const released = Number.isFinite(actualTarget) && Date.now() >= actualTarget;
+      const date = Number.isFinite(actualTarget) ? new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'long' }).format(actualTarget) : '';
+      const data = { title: `Ника Моисеева — ${release.title}`, text: released ? `Новая песня Ники Моисеевой «${release.title}» уже вышла! 🍓` : `${date ? `${date} — премьера` : 'Скоро премьера'} новой песни Ники Моисеевой «${release.title}»! 🍓`, url };
+      window.NikaAnalytics?.track('release_share', { song_title: release.title, placement: 'hero' });
       if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
         try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; }
       }

@@ -3,7 +3,7 @@
   if(window.NikaAnalytics)return;
   const page=location.pathname.split('/').pop()||'index.html';
   const enabled=location.protocol==='https:'&&new URLSearchParams(location.search).get('demo')!=='1';
-  const names=new Set(['song_order','song_catalog_open','song_payment_click','watch_stream','leave_comment','comment_page_open','music_listen','presave','presave_interest','create_short','create_short_interest','release_banner_open','release_snippet_click']);
+  const names=new Set(['song_order','song_catalog_open','song_payment_click','watch_stream','leave_comment','comment_page_open','music_listen','presave','presave_interest','create_short','create_short_interest','release_banner_open','release_snippet_click','release_share']);
   function track(event,params={}){
     if(!enabled||!names.has(event))return;
     const data={source_page:page};
@@ -22,6 +22,11 @@
     if(a.matches('[data-live-platform],#watch-youtube,#watch-twitch,#watch-vkLive')){const key=a.dataset.livePlatform||a.id.replace(/^watch-/,'');track('watch_stream',{platform:key==='vkLive'?'vk_video':key||p});return;}
     if(a.matches('#youtube-link,#vk-link')&&page==='support.html'){track('leave_comment',{platform:a.id==='youtube-link'?'youtube':'vk_video'});return;}
     const releaseTitle=window.NikaSiteConfig?.release?.title;
+    if(page==='release.html'&&a.closest('#presave-platforms')){
+      const type=url.searchParams.get('type');
+      const service=({yandex:'yandex_music',mts:'kion_music',vkmusic:'vk_music'})[type]||(p==='spotify'?'spotify':a.textContent.trim()==='Apple Music'?'apple_music':p);
+      track('presave',{platform:service,placement:'hero',song_title:releaseTitle});return;
+    }
     if(['presave-link','presave-hero'].includes(a.id)||a.dataset.analyticsPresave==='true'){
       const placement=a.closest('.premiere-banner')?'banner':a.dataset.analyticsPresave==='true'?'originals':a.id==='presave-link'?'bottom':'hero';
       track(a.dataset.analyticsReady==='true'||a.dataset.analyticsPresave==='true'?'presave':'presave_interest',{...params,placement,song_title:releaseTitle});return;

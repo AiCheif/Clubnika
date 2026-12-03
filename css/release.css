@@ -438,9 +438,9 @@
 .release-page .boosty-prerelease-copy { flex: 1 1 180px; display: grid; gap: 3px; }
 .release-page .boosty-prerelease-copy strong { color: #ffba94; font-size: 15px; }
 .release-page .boosty-prerelease-copy span { color: var(--text); font-size: 13px; }
-.release-page #boosty-prerelease-link { gap: 7px; color: #ffcfb4; border-color: #f58a4b86; font-size: 13px; padding-inline: 10px; }
+.release-page #boosty-prerelease-link { gap: 8px; color: #30150c; border-color: #ffd0a6; font-size: 14px; font-weight: 750; padding-inline: 10px; background: linear-gradient(135deg, #ffc083, #f58a4b); box-shadow: 0 3px 14px #f58a4b30; }
 .release-page #boosty-prerelease-link img { flex: 0 0 24px; border-radius: 5px; }
-.release-page #presave-hero-note { color: var(--text); font-weight: 650; }
+.release-page #presave-hero-note { color: var(--text); font-weight: 650; border-top: 1px solid var(--line); padding-top: 9px; }
 .release-page .release-snippet,
 .release-page .presave { border-color: color-mix(in srgb, var(--release-ruby-border) 72%, var(--line)); }
 .release-page .snippet-card-new { border-color: var(--release-ruby-border); background: linear-gradient(145deg, color-mix(in srgb, var(--panel) 90%, var(--release-ruby)), var(--bg)); }
@@ -487,7 +487,7 @@
   .release-page .presave-platforms .snippet-link { min-height: 44px; padding: 7px; }
   .release-page .boosty-prerelease { margin-top: 4px; padding: 0; border: 0; background: none; }
   .release-page .boosty-prerelease-copy { display: none; }
-  .release-page #boosty-prerelease-link { flex: 1 1 100%; min-width: 0; padding: 6px 8px; line-height: 1.2; background: color-mix(in srgb, var(--panel) 90%, #f57c35); }
+  .release-page #boosty-prerelease-link { flex: 1 1 100%; min-width: 0; padding: 6px 8px; line-height: 1.2; }
   .release-page #boosty-prerelease-link img { width: 20px; height: 20px; flex-basis: 20px; }
   .release-page .release-copy > .release-listen-note { margin: 5px 0 0; font-size: 12px; line-height: 1.35; }
   .release-page .release-art::before { inset: -8%; }

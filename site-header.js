@@ -1,5 +1,13 @@
 /* Shared site header & mascot loader. */
 (()=>{
+  window.addEventListener('beforeinstallprompt',event=>{
+    event.preventDefault();
+    window.ClubnikaInstallPrompt=event;
+  });
+  const installScript=document.createElement('script');
+  installScript.src='./js/site-install.js?v=1';
+  installScript.defer=true;
+  document.head.append(installScript);
   if(!document.querySelector('link[href="site-fonts.css"]')){
     document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="css/site-fonts.css">');
   }

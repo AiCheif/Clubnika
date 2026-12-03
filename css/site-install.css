@@ -1,0 +1,7 @@
+.site-install-banner[hidden],.site-install-link[hidden]{display:none!important}
+.site-install-banner{position:fixed;z-index:75;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 32px));display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px;border:1px solid var(--gold);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 12px 36px #0007;font:14px/1.35 system-ui,sans-serif}
+.site-install-banner img{width:44px;height:44px;border-radius:12px;object-fit:contain}
+.site-install-copy strong{color:var(--gold);font-size:14px}.site-install-copy p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.site-install-actions{display:flex;align-items:center;gap:5px}.site-install-action,.site-install-close{font:inherit;cursor:pointer;min-height:44px;border-radius:9px}.site-install-action{padding:7px 10px;border:1px solid var(--gold);background:var(--gold);color:var(--accent-ink);font-weight:750}.site-install-close{width:44px;border:0;background:transparent;color:var(--text);font-size:23px}
+.site-install-link{display:inline-flex;align-items:center;gap:6px}.site-install-link svg{flex:none}.site-install-banner button:focus-visible,.site-install-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:440px){.site-install-banner{grid-template-columns:40px minmax(0,1fr);gap:8px;padding:10px}.site-install-banner img{width:40px;height:40px}.site-install-actions{grid-column:2;justify-content:flex-end}}

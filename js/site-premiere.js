@@ -5,20 +5,18 @@
   const release=config?.release;
   if(!release)return;
   script.insertAdjacentHTML('beforebegin', `<section id="news" class="home-premiere-section" aria-label="Анонс новой песни">
-  <div class="premiere-banner home-premiere">
-    <a class="premiere-details-link" href="release.html" aria-label="О премьере песни"></a>
+  <a class="premiere-banner home-premiere" href="release.html">
     <img class="premiere-cover" alt="" width="1120" height="1120">
     <div class="premiere-copy">
       <div class="premiere-status"><div class="premiere-flag">СКОРО ПРЕМЬЕРА</div><time class="premiere-date" hidden></time></div>
       <div class="premiere-subtitle">моей новой песни</div>
       <h2></h2>
+      <span class="premiere-mobile-cta"></span>
     </div>
-    <a class="premiere-cta" hidden><span></span><span class="premiere-arrow" aria-hidden="true">↗</span></a>
-  </div>
+    <span class="premiere-desktop-cta"><span></span><span class="premiere-arrow" aria-hidden="true">→</span></span>
+  </a>
 </section>`);
-  const card=script.previousElementSibling.querySelector('.premiere-banner');
-  const cta=card.querySelector('.premiere-cta');
-  card.querySelector('.premiere-details-link').setAttribute('aria-label','О премьере песни «'+release.title+'»');
+  const card=script.previousElementSibling.querySelector('a');
   const image=card.querySelector('img');
   image.src=release.cover;
   if(release.cover)card.style.setProperty('--premiere-cover',`url(${JSON.stringify(new URL(release.cover,location.href).href)})`);
@@ -30,25 +28,15 @@
     date.dateTime=release.date;
     date.textContent=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',timeZone:'Europe/Moscow'}).format(releaseDate);
   }
-  function httpsUrl(value){
-    if(!value)return null;
-    try{const u=new URL(value);return u.protocol==='https:'?u.href:null}catch{return null}
-  }
   function update(){
     const out=config.isReleaseOut();
-    const presave=httpsUrl(release.presave);
-    const listen=httpsUrl(release.listenUrl)||(release.platforms||[]).map(p=>httpsUrl(p?.url)).find(Boolean);
-    const href=out?(listen||presave):presave;
-    const label=out?(listen?'Слушать песню':'Страница релиза'):'❤️ Поддержать премьеру';
+    const label=out?'Слушать песню':release.presave?'Сохранить заранее':'Подробнее';
     card.dataset.releaseState=out?'out':'upcoming';
     date.hidden=out||!Number.isFinite(releaseDate);
     card.querySelector('.premiere-flag').textContent=out?'ПРЕМЬЕРА СОСТОЯЛАСЬ':'СКОРО ПРЕМЬЕРА';
     card.querySelector('.premiere-subtitle').textContent=out?'моя новая песня':'моей новой песни';
-    cta.hidden=!href;
-    if(href){cta.href=href;cta.target='_blank';cta.rel='noopener noreferrer';cta.querySelector('span').textContent=label;}
-    else cta.removeAttribute('href');
-    if(!out&&presave){cta.id='presave-hero';cta.dataset.analyticsReady='true';}
-    else{cta.removeAttribute('id');delete cta.dataset.analyticsReady;}
+    card.querySelector('.premiere-mobile-cta').textContent=label+' →';
+    card.querySelector('.premiere-desktop-cta > span').textContent=label;
   }
   update();setInterval(update,30000);
 })();

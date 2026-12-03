@@ -11,7 +11,7 @@
   let installed = standalone() || Date.now() - Number(read('installed') || 0) < month;
   let visits = Number(read('visits') || 0);
   try {
-    if (!sessionStorage.getItem(key + 'visit')) {
+    if (!demo && !sessionStorage.getItem(key + 'visit')) {
       sessionStorage.setItem(key + 'visit', '1');
       visits++;
       write('visits', visits);
@@ -25,6 +25,7 @@
     installed = true; promptEvent = null; window.ClubnikaInstallPrompt = null;
     write('installed', Date.now()); hide();
     for (const link of links) link.hidden = true;
+    window.dispatchEvent(new Event('clubnika:install-link-change'));
   }
   function show(explicit = false) {
     if (!banner || installed || standalone()) return;
@@ -64,6 +65,7 @@
       button.addEventListener('click', () => { const menu = button.closest('details'); if (menu) menu.open = false; show(true); });
       parent.append(button); links.push(button);
     }
+    window.dispatchEvent(new Event('clubnika:install-link-change'));
     document.body.insertAdjacentHTML('beforeend', `<aside id="site-install-banner" class="site-install-banner" aria-label="Установка приложения" hidden><img src="icon-192.png" width="44" height="44" alt=""><div class="site-install-copy"><strong>Клубничка всегда рядом!</strong><p id="site-install-message" aria-live="polite"></p></div><div class="site-install-actions"><button type="button" class="site-install-action">Установить</button><button type="button" class="site-install-close" aria-label="Закрыть подсказку">×</button></div></aside>`);
     banner = document.getElementById('site-install-banner'); action = banner.querySelector('.site-install-action'); message = banner.querySelector('#site-install-message');
     banner.querySelector('.site-install-close').addEventListener('click', () => { write('dismissed', Date.now()); hide(); });
@@ -72,14 +74,16 @@
       const event = promptEvent || window.ClubnikaInstallPrompt;
       if (event) {
         promptEvent = null; window.ClubnikaInstallPrompt = null;
-        try { const result = await event.prompt(); if (result?.outcome === 'accepted') { markInstalled(); return; } } catch {}
+        try { const result = await event.prompt() || await event.userChoice; if (result?.outcome === 'accepted') { markInstalled(); return; } } catch {}
         write('dismissed', Date.now()); hide(); return;
       }
       message.textContent = apple ? 'Откройте меню «Поделиться», затем выберите «На экран Домой» и нажмите «Добавить».' : 'Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран», если этот пункт доступен.';
       action.textContent = 'Понятно';
       instructions = true;
     });
-    fetch('./live.json', { cache: 'no-store' }).then(response => { if (!response.ok) throw Error(); return response.json(); }).then(refreshLive).catch(() => {});
+    const checkLive = () => fetch('./live.json', { cache: 'no-store' }).then(response => { if (!response.ok) throw Error(); return response.json(); }).then(refreshLive).catch(() => {});
+    checkLive();
+    setInterval(checkLive, 60000);
     setTimeout(() => { ready = true; if (demo) live = false; maybeOffer(); }, demo ? 300 : 8000);
     document.addEventListener('visibilitychange', maybeOffer);
   }

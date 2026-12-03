@@ -50,6 +50,7 @@
   settings.querySelector('.site-settings-close').addEventListener('click',()=>{setSettingsOpen(false);settingsFocus().focus();});
   const layout=()=>{
     const wasOpen=menu.open;
+    const installLink=nav.querySelector('.site-install-link');
     const gearInMenu=phone.matches;
     // Измеряем реальные размеры пунктов при текущем шрифте и доступной ширине.
     primary.hidden=false;
@@ -66,7 +67,7 @@
     const sizes=new Map(links.map(link=>[link,link.getBoundingClientRect().width]));
     const fullWidth=links.reduce((total,link)=>total+sizes.get(link),0)+gap*Math.max(0,links.length-1)+gearWidth+groupGap+liveWidth;
     const visible=new Set();
-    if(!gearInMenu&&fullWidth<=width-1){links.forEach(link=>visible.add(link));}
+    if(!gearInMenu&&(!installLink||installLink.hidden)&&fullWidth<=width-1){links.forEach(link=>visible.add(link));}
     else{
       let remaining=width-menuWidth-groupGap-(gearInMenu?0:gearWidth+groupGap)-liveWidth-1;
       for(const href of priority){
@@ -81,11 +82,13 @@
     primary.hidden=!visible.size;
     nav.replaceChildren(...links.filter(link=>!visible.has(link)));
     if(gearInMenu)nav.append(gear);
-    menu.hidden=!nav.children.length;
+    if(installLink)nav.append(installLink);
+    menu.hidden=![...nav.children].some(child=>!child.hidden);
     menu.open=!menu.hidden&&wasOpen;
   };
   let layoutFrame=0;
   const scheduleLayout=()=>{cancelAnimationFrame(layoutFrame);layoutFrame=requestAnimationFrame(layout);};
+  addEventListener('clubnika:install-link-change',scheduleLayout);
   layout();
   const updatePremiereMenu=()=>{
     if(!premiere)return;

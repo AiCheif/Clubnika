@@ -425,6 +425,12 @@
 .release-page #presave-hero:hover { color: var(--text); border-color: var(--gold); }
 .release-page #release-share { gap: 7px; color: var(--text); font-size: 13px; font-weight: 650; padding-inline: 12px; }
 .release-page #release-share svg { flex: 0 0 18px; }
+.release-page .boosty-prerelease { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px; margin-top: 12px; border: 1px solid #f58a4b86; border-radius: 12px; background: color-mix(in srgb, var(--panel) 90%, #f57c35); }
+.release-page .boosty-prerelease-copy { flex: 1 1 180px; display: grid; gap: 3px; }
+.release-page .boosty-prerelease-copy strong { color: #ffba94; font-size: 15px; }
+.release-page .boosty-prerelease-copy span { color: var(--text); font-size: 13px; }
+.release-page #boosty-prerelease-link { gap: 7px; color: #ffcfb4; border-color: #f58a4b86; font-size: 13px; padding-inline: 10px; }
+.release-page #boosty-prerelease-link img { flex: 0 0 24px; border-radius: 5px; }
 .release-page #presave-hero-note { color: var(--text); font-weight: 650; }
 .release-page .release-snippet,
 .release-page .presave { border-color: color-mix(in srgb, var(--release-ruby-border) 72%, var(--line)); }
@@ -469,6 +475,8 @@
   .release-page .countdown small { font-size: 11px; }
   .release-page .presave-platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 3px; }
   .release-page .presave-platforms .snippet-link { min-height: 44px; padding: 7px; }
+  .release-page .boosty-prerelease { margin-top: 4px; padding: 9px; gap: 7px; }
+  .release-page #boosty-prerelease-link { flex: 1; }
   .release-page .release-copy > .release-listen-note { margin: 5px 0 0; font-size: 12px; line-height: 1.35; }
   .release-page .release-art::before { inset: -8%; }
   .release-page .release-ribbon-top { width: 75%; right: -24px; top: -34px; opacity: .82; }

@@ -103,6 +103,8 @@
   }
 
   const presave = httpsUrl(release.presave);
+  const boostyPrerelease = httpsUrl(release.boostyPrerelease);
+  if (boostyPrerelease) $('boosty-prerelease-link').href = boostyPrerelease;
   const listen = httpsUrl(release.listenUrl) || platforms[0] || null;
   const presaveHero = $('presave-hero');
   if (presave) {
@@ -174,6 +176,7 @@
     setText($('release-status'), demo ? (out ? 'ПРЕМЬЕРА СОСТОЯЛАСЬ · ТЕСТ' : 'СКОРО ПРЕМЬЕРА · ТЕСТ') : out ? 'ПРЕМЬЕРА СОСТОЯЛАСЬ' : 'СКОРО ПРЕМЬЕРА');
     presaveHero.hidden = $('presave-section').hidden = $('presave-hero-note').hidden = out || !presave;
     $('presave-platforms').hidden = out || !presave;
+    $('boosty-prerelease').hidden = out || !boostyPrerelease;
     $('platform-section').hidden = !out || !platforms.length;
     const listenHero = $('listen-hero');
     const note = $('release-listen-note');

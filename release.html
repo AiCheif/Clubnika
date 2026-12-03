@@ -74,11 +74,11 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-anim.css?v=1">
 <script src="js/site-anim.js?v=3" defer></script>
 <link rel="stylesheet" href="css/release-achievements.css?v=3">
-<link rel="stylesheet" href="css/release.css?v=24">
+<link rel="stylesheet" href="css/release.css?v=25">
 <link rel="stylesheet" href="css/release-live.css?v=1">
 
 
-<script src="site-config.js?v=6"></script>
+<script src="site-config.js?v=8"></script>
 <script src="site-analytics.js?v=5" defer></script>
 <script src="site-settings.js"></script>
 </head>
@@ -110,6 +110,10 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       <a class="snippet-link" href="https://band.link/dcUeW" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=music.apple.com&amp;sz=64" alt="" width="24" height="24" loading="lazy">Apple Music</a>
     </div>
     <div class="actions"><a class="button" id="presave-hero" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true">Открыть на BandLink ↗</a><a class="button gold" id="listen-hero" target="_blank" rel="noopener noreferrer" hidden>Слушать песню ↗</a><button type="button" class="button" id="release-share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span aria-live="polite">Поделиться</span></button></div>
+    <aside class="boosty-prerelease" id="boosty-prerelease" aria-label="Пререлиз на Boosty" hidden>
+      <div class="boosty-prerelease-copy"><strong>Эксклюзивно на Boosty</strong><span>Послушайте «Окаянную» до официальной премьеры!</span></div>
+      <a class="button" id="boosty-prerelease-link" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=boosty.to&amp;sz=64" alt="" width="24" height="24" loading="lazy">Послушать на Boosty ↗</a>
+    </aside>
     <p class="release-listen-note" id="release-listen-note" role="status" hidden></p>
     <p class="release-demo-note" id="release-demo-note" hidden>Тестовый режим: настоящий релиз не изменён.</p>
   </div>
@@ -153,7 +157,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 </section>
 </main>
 <script src="site-footer.js?v=2" data-hide-platforms></script>
-<script src="js/release-live.js?v=6" defer></script>
+<script src="js/release-live.js?v=7" defer></script>
 <script src="release-achievements.js?v=7"></script>
 <script src="js/release-motion.js?v=2" defer></script>
 </body></html>

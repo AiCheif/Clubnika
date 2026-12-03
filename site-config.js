@@ -6,6 +6,7 @@ window.NikaSiteConfig = {
     "date": "2026-12-12T00:00:00+03:00",
     "cover": "img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg",
     "presave": "https://band.link/dcUeW",
+    "boostyPrerelease": "https://boosty.to/clubnika",
     "snippets": {
       "youtubeNew": "https://www.youtube.com/shorts/CehR7wqdMgI",
       "vkNew": "https://vk.ru/clip-211665841_456240307?c=1",

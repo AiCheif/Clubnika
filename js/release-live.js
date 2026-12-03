@@ -35,7 +35,7 @@
         await navigator.clipboard.writeText(url);
         setText(label, 'Ссылка скопирована ✓');
         clearTimeout(resetShareLabel);
-        resetShareLabel = setTimeout(() => setText(label, 'Поделиться'), 2200);
+        resetShareLabel = setTimeout(() => setText(label, 'Поделиться с друзьями'), 2200);
       } catch { window.prompt('Скопируйте ссылку на премьеру:', url); }
     });
   }
@@ -125,7 +125,7 @@
   if (boostyPrerelease) $('boosty-prerelease-link').href = boostyPrerelease;
   const listen = httpsUrl(release.listenUrl) || platforms[0] || null;
   const presaveHero = $('presave-hero');
-  for (const id of ['presave-hero', 'presave-section', 'presave-hero-note', 'presave-platforms']) $(id).hidden = !presave;
+  for (const id of ['presave-hero', 'presave-section', 'presave-hero-note', 'presave-platforms', 'presave-thanks']) $(id).hidden = !presave;
   $('boosty-prerelease').hidden = !boostyPrerelease;
   $('platform-section').hidden = !hasPlatformButtons;
   if (presave) {
@@ -197,7 +197,6 @@
     setText($('countdown-label'), out ? 'С момента премьеры прошло' : 'До выхода');
     hero.classList.toggle('is-out', out);
     setText($('release-status'), out ? 'ПЕСНЯ ВЫШЛА!' : 'СКОРО ПРЕМЬЕРА ПЕСНИ');
-    $(out ? 'platform-section' : 'boosty-prerelease').after($('release-share').closest('.actions'));
     setText($('fan-clips').querySelector('h2'), out ? 'Снимайте ролики под «Окаянную»!' : 'Станьте частью премьеры!');
     setText($('release-date'), out && Number.isFinite(actualTarget) ? `Дата релиза: ${new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'long', year: 'numeric' }).format(actualTarget)}` : formatDate(actualTarget));
     const listenHero = $('listen-hero');

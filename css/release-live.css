@@ -1,51 +1,34 @@
 /* The released state keeps the existing ruby premiere palette. */
 .release-page[data-state="out"] .release {
   align-items: center;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
   background: radial-gradient(ellipse at 18% 40%, #951b3d 0%, transparent 65%), linear-gradient(125deg,#581026,#200913 78%);
 }
 .release-page[data-state="out"] .release-art { align-self: center; width: 100%; max-width: 360px; justify-self: center; }
-.release-page[data-state="out"] #release-status {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  padding: 6px 12px;
-  border: 1px solid #ec8ba5;
-  border-radius: 999px;
-  background: #95133460;
-  color: #ffe4ed;
-  letter-spacing: 1.2px;
-}
 .release-page[data-state="out"] #release-description { font-size: 16px; line-height: 1.5; }
 .release-page[data-state="out"] #release-date { font-size: 13px; font-weight: 500; color: var(--muted); }
 .release-page[data-state="out"] .release-copy .actions { margin-top: 16px; }
 .release-page[data-state="out"] #listen-hero { font-size: 16px; min-height: 48px; padding-inline: 22px; }
 .release-page[data-state="out"] #release-share { background: transparent; }
 .release-page #platform-section .release-listen-note { margin: 0 0 5px; font-weight: 650; color: var(--text); }
-.release-page #platform-links .snippet-link { border-color: #9c3450; background: #210a13d6; }
-.release-page #platform-links .snippet-link:hover { border-color: #ec8ba5; }
+.release-page #platform-links .snippet-link { border-color: var(--line); background: var(--bg); }
+.release-page #platform-links .snippet-link:hover { border-color: var(--gold); }
 .release-page[data-state="out"] #platform-section:not([hidden]) ~ .actions #listen-hero { background: transparent; box-shadow: none; border-color: var(--line); font-size: 13px; font-weight: 500; min-height: 44px; padding: 8px 12px; color: var(--muted); }
 @media (max-width: 740px) {
   .release-page[data-state="out"] .release { grid-template-columns: minmax(0, 112px) minmax(0, 1fr); }
-  .release-page[data-state="out"] #release-status { padding: 5px 8px; letter-spacing: .6px; }
   .release-page[data-state="out"] #release-description { font-size: 13px; line-height: 1.4; }
   .release-page[data-state="out"] .release-copy .actions { margin-top: 5px; gap: 6px; }
   .release-page[data-state="out"] #listen-hero { flex: 1 1 100%; font-size: 15px; min-height: 44px; padding: 8px 12px; }
   .release-page[data-state="out"] #platform-section:not([hidden]) ~ .actions #listen-hero { flex: 1; }
 }
-.release-page #listen-hero {
-  color: #fff;
-  background: linear-gradient(135deg, #c1284b, #951334);
-  border-color: #ed7290;
-  box-shadow: 0 5px 18px #8e153444;
-}
+.release-page #listen-hero { color: var(--accent-ink); background: var(--pink); border-color: var(--pink); }
 .release-page .release-listen-note,
 .release-page .release-demo-note {
   margin: 12px 0 0;
   font-size: 13px;
-  color: #edc7d0;
+  color: var(--muted);
 }
-.release-page .release-demo-note { font-weight: 650; color: #ffd1db; }
+.release-page .release-demo-note { font-weight: 650; color: var(--gold); }
 .release-confetti { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
 .release-confetti span {
   position: absolute;

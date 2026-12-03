@@ -441,7 +441,7 @@
 .release-page #boosty-prerelease-link { gap: 8px; color: #30150c; border-color: #ffe4a3; font-size: 14px; font-weight: 750; padding-inline: 10px; background: linear-gradient(135deg, #ffe9ae, #e5b54f); box-shadow: 0 3px 14px #e5b54330; }
 .release-page #boosty-prerelease-link img { flex: 0 0 24px; border-radius: 5px; }
 .release-page #presave-hero-note { color: var(--text); font-weight: 650; }
-.release-page #presave-platforms { border-top: 1px solid var(--line); padding-top: 9px; }
+.release-page #release-date { border-top: 1px solid var(--line); padding-top: 9px; }
 .release-page .release-snippet,
 .release-page .presave { border-color: color-mix(in srgb, var(--release-ruby-border) 72%, var(--line)); }
 .release-page .snippet-card-new { border-color: var(--release-ruby-border); background: linear-gradient(145deg, color-mix(in srgb, var(--panel) 90%, var(--release-ruby)), var(--bg)); }

@@ -16,6 +16,25 @@
   const root = document.documentElement;
   const setText = (el, value) => { if (el.textContent !== String(value)) el.textContent = value; };
 
+  const shareButton = $('release-share');
+  if (shareButton) {
+    const label = shareButton.querySelector('span');
+    let resetShareLabel;
+    shareButton.addEventListener('click', async () => {
+      const url = document.querySelector('link[rel="canonical"]')?.href || location.href;
+      const data = { title: `Ника Моисеева — ${release.title}`, url };
+      if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+        try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        setText(label, 'Ссылка скопирована ✓');
+        clearTimeout(resetShareLabel);
+        resetShareLabel = setTimeout(() => setText(label, 'Поделиться'), 2200);
+      } catch { window.prompt('Скопируйте ссылку на премьеру:', url); }
+    });
+  }
+
   function httpsUrl(value) {
     if (!value) return null;
     try { const url = new URL(value); return url.protocol === 'https:' ? url.href : null; }

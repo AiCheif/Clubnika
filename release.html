@@ -62,7 +62,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-anim.css?v=1">
 <script src="js/site-anim.js?v=3" defer></script>
 <link rel="stylesheet" href="css/release-achievements.css?v=3">
-<link rel="stylesheet" href="css/release.css?v=22">
+<link rel="stylesheet" href="css/release.css?v=23">
 <link rel="stylesheet" href="css/release-live.css?v=1">
 
 
@@ -88,7 +88,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
     <p id="release-description">Очень жду момента, когда смогу поделиться с вами новой песней. Спасибо, что вы рядом! 🍓</p>
     <p class="date" id="release-date">В ночь с 11 на 12 декабря · 00:00 МСК</p>
     <div class="countdown" id="countdown" hidden aria-label="До премьеры"><div><strong id="days">0</strong><small>дней</small></div><div><strong id="hours">0</strong><small>часов</small></div><div><strong id="minutes">0</strong><small>минут</small></div><div><strong id="seconds">0</strong><small>секунд</small></div></div>
-    <p class="release-listen-note" id="presave-hero-note">Сохраните песню заранее на любимой площадке</p>
+    <p class="release-listen-note" id="presave-hero-note">Сохраните песню заранее, чтобы не пропустить премьеру и помочь её продвижению. Это бесплатно!</p>
     <div class="presave-platforms" id="presave-platforms" aria-label="Пресейв на музыкальных площадках">
       <a class="snippet-link" href="https://band.link/save-presave?type=yandex&amp;bandlink_id=undefined&amp;bandlink_hash=dcUeW&amp;upc=4660285199996&amp;redirectUrl=https://band.link/dcUeW" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=music.yandex.ru&amp;sz=64" alt="" width="24" height="24" loading="lazy">Яндекс Музыка</a>
       <a class="snippet-link" href="https://band.link/save-presave?type=mts&amp;bandlink_id=undefined&amp;bandlink_hash=dcUeW&amp;upc=4660285199996&amp;redirectUrl=https%3A%2F%2Fband.link%2FdcUeW" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=music.mts.ru&amp;sz=64" alt="" width="24" height="24" loading="lazy">КИОН Музыка</a>
@@ -96,7 +96,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       <a class="snippet-link" href="https://accounts.spotify.com/authorize?response_type=code&amp;client_id=b4a316c64a59474d976ffc5dbf6e25e0&amp;scope=user-follow-modify%20user-read-email%20user-library-modify&amp;redirect_uri=https://band.link/spotify&amp;state=undefined%7Chttps%3A%2F%2Fband.link%2FdcUeW%7C4660285199996%7CdcUeW" target="_blank" rel="noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1ed760"/><g fill="none" stroke="#191414" stroke-linecap="round"><path d="M5.5 9c4.6-1.6 9.2-1 13 1.3" stroke-width="2"/><path d="M6.5 12.5c3.9-1.1 7.7-.7 10.9 1.2" stroke-width="1.7"/><path d="M7.5 16c3.1-.8 6.1-.4 8.8 1.1" stroke-width="1.5"/></g></svg>Spotify</a>
       <a class="snippet-link" href="https://band.link/dcUeW" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=music.apple.com&amp;sz=64" alt="" width="24" height="24" loading="lazy">Apple Music</a>
     </div>
-    <div class="actions"><a class="button" id="presave-hero" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true">Открыть на BandLink ↗</a><a class="button gold" id="listen-hero" target="_blank" rel="noopener noreferrer" hidden>Слушать песню ↗</a></div>
+    <div class="actions"><a class="button" id="presave-hero" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true">Открыть на BandLink ↗</a><a class="button gold" id="listen-hero" target="_blank" rel="noopener noreferrer" hidden>Слушать песню ↗</a><button type="button" class="button" id="release-share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span aria-live="polite">Поделиться</span></button></div>
     <p class="release-listen-note" id="release-listen-note" role="status" hidden></p>
     <p class="release-demo-note" id="release-demo-note" hidden>Тестовый режим: настоящий релиз не изменён.</p>
   </div>
@@ -137,7 +137,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 </section>
 </main>
 <script src="site-footer.js?v=2" data-hide-platforms></script>
-<script src="js/release-live.js?v=3" defer></script>
+<script src="js/release-live.js?v=4" defer></script>
 <script src="release-achievements.js?v=6"></script>
 <script src="js/release-motion.js?v=2" defer></script>
 </body></html>

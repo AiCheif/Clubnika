@@ -5,6 +5,7 @@
   const $ = id => document.getElementById(id);
   const hero = document.querySelector('.release-page .release');
   if (!release || !hero) return;
+  const page = hero.closest('.release-page');
 
   const actualTarget = Date.parse(release.date);
   const demo = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
@@ -107,6 +108,9 @@
   if (boostyPrerelease) $('boosty-prerelease-link').href = boostyPrerelease;
   const listen = httpsUrl(release.listenUrl) || platforms[0] || null;
   const presaveHero = $('presave-hero');
+  for (const id of ['presave-hero', 'presave-section', 'presave-hero-note', 'presave-platforms']) $(id).hidden = !presave;
+  $('boosty-prerelease').hidden = !boostyPrerelease;
+  $('platform-section').hidden = !platforms.length;
   if (presave) {
     presaveHero.href = presave;
     enableLink('presave-link', 'presave-note', presave, '❤️ Поддержать премьеру ↗', 'Выберите музыкальную площадку и нажмите «Пресейв».');
@@ -172,12 +176,11 @@
   let state = null;
   let wasVisible = !document.hidden;
   function apply(out) {
+    page.dataset.state = out ? 'out' : 'upcoming';
     hero.classList.toggle('is-out', out);
     setText($('release-status'), demo ? (out ? 'ПРЕМЬЕРА СОСТОЯЛАСЬ · ТЕСТ' : 'СКОРО ПРЕМЬЕРА · ТЕСТ') : out ? 'ПРЕМЬЕРА СОСТОЯЛАСЬ' : 'СКОРО ПРЕМЬЕРА');
-    presaveHero.hidden = $('presave-section').hidden = $('presave-hero-note').hidden = out || !presave;
-    $('presave-platforms').hidden = out || !presave;
-    $('boosty-prerelease').hidden = out || !boostyPrerelease;
-    $('platform-section').hidden = !out || !platforms.length;
+    setText($('fan-clips').querySelector('h2'), out ? 'Снимайте ролики под «Окаянную»!' : 'Станьте частью премьеры!');
+    setText($('release-date'), out && Number.isFinite(actualTarget) ? `Дата релиза: ${new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'long', year: 'numeric' }).format(actualTarget)}` : formatDate(actualTarget));
     const listenHero = $('listen-hero');
     const note = $('release-listen-note');
     if (out) {
@@ -207,8 +210,8 @@
     const dated = Number.isFinite(target);
     const out = dated && now >= target;
     const remaining = dated ? Math.max(0, Math.ceil((target - now) / 1000)) : 0;
-    $('countdown').hidden = !dated || out;
-    $('countdown-label').hidden = !dated || out;
+    $('countdown').hidden = !dated;
+    $('countdown-label').hidden = !dated;
     if (dated && !out) {
       setText($('days'), Math.floor(remaining / 86400));
       setText($('hours'), Math.floor(remaining / 3600) % 24);

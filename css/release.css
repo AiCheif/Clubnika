@@ -233,6 +233,10 @@
 .release-page [hidden] {
   display: none !important;
 }
+.release-page[data-state="upcoming"] [data-only="out"],
+.release-page[data-state="out"] [data-only="upcoming"] {
+  display: none !important;
+}
 
 /* 4. Карточки поддержки и идеи для зрителей */
 .release-page .fan-intro {
@@ -297,8 +301,12 @@
 
 .release-page .fan-note {
   font-size: 14px;
+  color: var(--text);
   margin-top: 10px;
 }
+.release-page .presave-action .fan-note,
+.release-page .achievement-board .achievement-source,
+.release-page .achievement-platform-updated { font-size: 13px; color: var(--text); opacity: 1; }
 
 .release-page .ideas {
   display: flex;
@@ -329,7 +337,7 @@
   .release-page .fan-steps > span { padding: 7px 10px; }
   .release-page .fan-card { padding: 12px; }
   .release-page .fan-card h3 { margin-bottom: 8px; font-size: 17px; }
-  .release-page .fan-card .fan-note { margin: 5px 0; font-size: 12px; }
+  .release-page .fan-card .fan-note { margin: 5px 0; font-size: 13px; }
   .release-page .fan-card .fan-details { margin-top: 6px; }
   .release-page .fan-card .fan-details summary { padding: 8px 0 2px; font-size: 13px; }
   .release-page .fan-example { padding: 5px; font-size: 11px; }
@@ -385,6 +393,7 @@
   isolation: isolate;
   min-width: 0;
   z-index: 1;
+  align-self: start;
 }
 .release-page .release-art::before {
   content: '';
@@ -455,10 +464,10 @@
   .release-page .release {
     grid-template-columns: minmax(0, 112px) minmax(0, 1fr);
     gap: 5px 12px;
-    padding: 14px;
+    padding: 10px 14px;
     margin: 8px 0 16px;
   }
-  .release-page .release-art { width: 100%; max-width: 112px; grid-column: 1; grid-row: 1 / span 3; margin: auto; }
+  .release-page .release-art { width: 100%; max-width: 112px; grid-column: 1; grid-row: 1 / span 3; margin: auto; align-self: center; }
   .release-page .release-copy { display: contents; }
   .release-page .release-copy > * { grid-column: 1 / -1; margin: 0; min-width: 0; }
   .release-page #release-status,

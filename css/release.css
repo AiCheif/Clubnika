@@ -439,8 +439,30 @@
   html.anim-ready:not([data-anim="off"]) .release-motion-active #presave-hero::after { animation-play-state: running; }
 }
 @media (max-width: 740px) {
-  .release-page .release { padding-top: 36px; }
-  .release-page .release-art { width: 100%; max-width: 280px; margin-inline: auto; }
+  .release-page .release {
+    grid-template-columns: minmax(0, 112px) minmax(0, 1fr);
+    gap: 5px 12px;
+    padding: 14px;
+    margin: 8px 0 16px;
+  }
+  .release-page .release-art { width: 100%; max-width: 112px; grid-column: 1; grid-row: 1 / span 3; margin: auto; }
+  .release-page .release-copy { display: contents; }
+  .release-page .release-copy > * { grid-column: 1 / -1; margin: 0; min-width: 0; }
+  .release-page #release-status,
+  .release-page .release-artist,
+  .release-page #release-title { grid-column: 2; text-align: left; }
+  .release-page #release-status { grid-row: 1; align-self: end; font-size: 10px; letter-spacing: 1.2px; }
+  .release-page .release-artist { grid-row: 2; font-size: 12px; line-height: 1.3; }
+  .release-page #release-title { grid-row: 3; align-self: start; font-size: clamp(29px, 7vw, 46px); letter-spacing: -0.5px; }
+  .release-page #release-description { font-size: 13px; line-height: 1.4; margin-top: 6px; }
+  .release-page .date { font-size: 13px; margin: 5px 0 0; }
+  .release-page .countdown { width: 100%; max-width: none; margin: 2px 0 5px; gap: 5px; }
+  .release-page .countdown div { padding: 5px 2px; }
+  .release-page .countdown strong { font-size: 21px; }
+  .release-page .countdown small { font-size: 11px; }
+  .release-page .presave-platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 3px; }
+  .release-page .presave-platforms .snippet-link { min-height: 44px; padding: 7px; }
+  .release-page .release-copy > .release-listen-note { margin: 5px 0 0; font-size: 12px; line-height: 1.35; }
   .release-page .release-art::before { inset: -8%; }
   .release-page .release-ribbon-top { width: 75%; right: -24px; top: -34px; opacity: .82; }
   .release-page .release-ribbon-bottom { display: none; }

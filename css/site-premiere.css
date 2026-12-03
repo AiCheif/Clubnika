@@ -99,7 +99,7 @@ html.anim-ready:not([data-anim="off"]):not(:has(.site-live-panel.is-live)) .prem
   border-color: #c38e42;
 }
 :root[data-theme="winter"] .premiere-banner.home-premiere {
-  border-color: var(--line);
+  border-color: color-mix(in srgb, var(--gold) 56%, var(--line));
   background: linear-gradient(115deg, var(--hero-start), var(--hero-end) 75%);
 }
 :root[data-theme="winter"] .premiere-banner.home-premiere::before { opacity: .14; }

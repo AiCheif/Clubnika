@@ -458,8 +458,6 @@
 .release-page .release-clock .countdown div { display: flex; align-items: baseline; gap: 3px; padding: 3px 6px; border: 0; background: transparent; }
 .release-page .release-clock .countdown strong { display: inline; font-size: 23px; line-height: 1; color: #ffe4a3; }
 .release-page .release-clock .countdown small { font-size: 11px; }
-.release-page .release-snippet,
-.release-page .presave { border-color: color-mix(in srgb, var(--release-ruby-border) 72%, var(--line)); }
 .release-page .snippet-card-new { border-color: var(--release-ruby-border); background: linear-gradient(145deg, color-mix(in srgb, var(--panel) 90%, var(--release-ruby)), var(--bg)); }
 .release-page .snippet-card-new .snippet-label { color: color-mix(in srgb, var(--release-rose) 55%, var(--text)); }
 
@@ -526,7 +524,7 @@
   --hero-start: inherit;
   --hero-end: inherit;
   --hero-glow: inherit;
-  border-color: var(--line);
+  border-color: color-mix(in srgb, var(--gold) 56%, var(--line));
   background: linear-gradient(120deg, var(--hero-start), var(--hero-end));
 }
 :root[data-theme="winter"] .release-page .release::before { opacity: .14; }

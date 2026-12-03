@@ -74,7 +74,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-anim.css?v=1">
 <script src="js/site-anim.js?v=3" defer></script>
 <link rel="stylesheet" href="css/release-achievements.css?v=3">
-<link rel="stylesheet" href="css/release.css?v=35">
+<link rel="stylesheet" href="css/release.css?v=36">
 <link rel="stylesheet" href="css/release-live.css?v=4">
 
 
@@ -92,6 +92,11 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   <img class="release-ribbon release-ribbon-bottom" src="img/release-ribbon.png" data-animated="img/release-ribbon.webp" data-poster="img/release-ribbon.png" width="640" height="360" alt="" aria-hidden="true">
   -->
   
+  <div class="release-clock">
+    <p class="date" id="release-date">Дата выхода: в ночь на 12 декабря · 00:00 МСК</p>
+    <p class="countdown-label" id="countdown-label" data-only="out" hidden>До премьеры осталось</p>
+    <div class="countdown" id="countdown" hidden aria-labelledby="countdown-label"><div><strong id="days">0</strong><small>дн.</small></div><div><strong id="hours">0</strong><small>ч.</small></div><div><strong id="minutes">0</strong><small>мин.</small></div><div><strong id="seconds">0</strong><small>сек.</small></div></div>
+  </div>
   <div class="release-art"><div class="cover"><div class="release-disc" id="cover-placeholder" aria-hidden="true" hidden><span>♫</span></div><img id="cover" src="img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg" alt="Обложка сингла Окаянная" width="1120" height="1120"></div></div>
   <div class="release-copy">
     <div class="eyebrow" id="release-status">СКОРО ПРЕМЬЕРА</div>
@@ -113,9 +118,6 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
     <div id="platform-section" data-only="out" hidden><p class="release-listen-note">Слушайте на любимой музыкальной площадке</p><div class="presave-platforms" id="platform-links" aria-label="Слушать песню на музыкальных площадках"></div></div>
     <div class="actions"><a class="button" id="presave-hero" data-only="upcoming" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true">BandLink ↗</a><a class="button gold" id="listen-hero" data-only="out" target="_blank" rel="noopener noreferrer" hidden>Слушать песню ↗</a><button type="button" class="button" id="release-share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span aria-live="polite">Поделиться</span></button></div>
     <p class="release-listen-note" id="release-listen-note" data-only="out" role="status" hidden></p>
-    <p class="date" id="release-date">Дата выхода: в ночь на 12 декабря · 00:00 МСК</p>
-    <p class="countdown-label" id="countdown-label" data-only="out" hidden>До премьеры осталось</p>
-    <div class="countdown" id="countdown" hidden aria-labelledby="countdown-label"><div><strong id="days">0</strong><small>дней</small></div><div><strong id="hours">0</strong><small>часов</small></div><div><strong id="minutes">0</strong><small>минут</small></div><div><strong id="seconds">0</strong><small>секунд</small></div></div>
     <p class="release-demo-note" id="release-demo-note" hidden>Тестовый режим: настоящий релиз не изменён.</p>
   </div>
 </section>

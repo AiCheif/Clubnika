@@ -28,7 +28,7 @@
 @media (max-width: 740px) {
   .release-page[data-state="out"] .release { grid-template-columns: minmax(0, 112px) minmax(0, 1fr); }
   .release-page[data-state="out"] #release-status { padding: 5px 8px; letter-spacing: .6px; }
-  .release-page[data-state="out"] #release-description { font-size: 14px; }
+  .release-page[data-state="out"] #release-description { font-size: 13px; line-height: 1.4; }
   .release-page[data-state="out"] .release-copy .actions { margin-top: 5px; gap: 6px; }
   .release-page[data-state="out"] #listen-hero { flex: 1 1 100%; font-size: 15px; min-height: 44px; padding: 8px 12px; }
   .release-page[data-state="out"] #platform-section:not([hidden]) ~ .actions #listen-hero { flex: 1; }

@@ -467,7 +467,7 @@
     padding: 10px 14px;
     margin: 8px 0 16px;
   }
-  .release-page .release-art { width: 100%; max-width: 112px; grid-column: 1; grid-row: 1 / span 3; margin: auto; align-self: center; }
+  .release-page .release-art { width: 100%; max-width: 112px; grid-column: 1; grid-row: 1 / span 4; margin: auto; align-self: center; }
   .release-page .release-copy { display: contents; }
   .release-page .release-copy > * { grid-column: 1 / -1; margin: 0; min-width: 0; }
   .release-page #release-status,
@@ -476,7 +476,7 @@
   .release-page #release-status { grid-row: 1; align-self: end; font-size: 10px; letter-spacing: 1.2px; }
   .release-page .release-artist { grid-row: 2; font-size: 12px; line-height: 1.3; }
   .release-page #release-title { grid-row: 3; align-self: start; font-size: clamp(29px, 7vw, 46px); letter-spacing: -0.5px; }
-  .release-page #release-description { font-size: 13px; line-height: 1.4; margin-top: 6px; }
+  .release-page #release-description { grid-column: 2; grid-row: 4; text-align: left; font-size: 13px; line-height: 1.4; margin-top: 0; }
   .release-page .date { font-size: 13px; margin: 5px 0 0; }
   .release-page .countdown { width: 100%; max-width: none; margin: 2px 0 5px; gap: 5px; }
   .release-page .countdown div { padding: 5px 2px; }

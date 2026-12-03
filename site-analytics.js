@@ -3,11 +3,11 @@
   if(window.NikaAnalytics)return;
   const page=location.pathname.split('/').pop()||'index.html';
   const enabled=location.protocol==='https:'&&new URLSearchParams(location.search).get('demo')!=='1';
-  const names=new Set(['song_order','song_catalog_open','song_payment_click','watch_stream','leave_comment','comment_page_open','music_listen','presave','presave_interest','create_short','create_short_interest']);
+  const names=new Set(['song_order','song_catalog_open','song_payment_click','watch_stream','leave_comment','comment_page_open','music_listen','presave','presave_interest','create_short','create_short_interest','release_banner_open','release_snippet_click']);
   function track(event,params={}){
     if(!enabled||!names.has(event))return;
     const data={source_page:page};
-    for(const key of ['platform','song_title','song_artist'])if(typeof params[key]==='string'&&params[key].trim())data[key]=params[key].trim().slice(0,100);
+    for(const key of ['platform','song_title','song_artist','placement','snippet'])if(typeof params[key]==='string'&&params[key].trim())data[key]=params[key].trim().slice(0,100);
     window.dataLayer=window.dataLayer||[];
     window.dataLayer.push({...data,event});
   }
@@ -21,9 +21,15 @@
     if(a.matches('#order .pay')){track('song_payment_click',{...params,song_title:document.getElementById('orderTitle')?.textContent,song_artist:document.getElementById('orderArtist')?.textContent});return;}
     if(a.matches('[data-live-platform],#watch-youtube,#watch-twitch,#watch-vkLive')){const key=a.dataset.livePlatform||a.id.replace(/^watch-/,'');track('watch_stream',{platform:key==='vkLive'?'vk_video':key||p});return;}
     if(a.matches('#youtube-link,#vk-link')&&page==='support.html'){track('leave_comment',{platform:a.id==='youtube-link'?'youtube':'vk_video'});return;}
-    if(['presave-link','presave-hero'].includes(a.id)){track(a.dataset.analyticsReady==='true'?'presave':'presave_interest',params);return;}
+    const releaseTitle=window.NikaSiteConfig?.release?.title;
+    if(['presave-link','presave-hero'].includes(a.id)||a.dataset.analyticsPresave==='true'){
+      const placement=a.closest('.premiere-banner')?'banner':a.dataset.analyticsPresave==='true'?'originals':a.id==='presave-link'?'bottom':'hero';
+      track(a.dataset.analyticsReady==='true'||a.dataset.analyticsPresave==='true'?'presave':'presave_interest',{...params,placement,song_title:releaseTitle});return;
+    }
+    if(a.matches('.premiere-details-link')&&url.origin===location.origin&&url.pathname.endsWith('/release.html')){track('release_banner_open',{placement:'banner',song_title:releaseTitle});return;}
+    if(page==='release.html'&&a.matches('[data-snippet]')){track('release_snippet_click',{...params,song_title:releaseTitle,snippet:a.dataset.snippet.endsWith('New')?'new':'first',placement:a.matches('.snippet-preview')?'preview':'platform_button'});return;}
     if(a.matches('#youtube-sound,#tiktok-sound')){track(a.dataset.analyticsReady==='true'?'create_short':'create_short_interest',{platform:a.id==='youtube-sound'?'youtube':'tiktok'});return;}
-    if(a.closest('#listen,#platform-links')||p==='bandlink'){track('music_listen',params);return;}
+    if(a.matches('#listen-hero,.premiere-cta')||a.closest('#listen,#platform-links')||p==='bandlink'){track('music_listen',params);return;}
     if(url.origin===location.origin){const destination=url.pathname.split('/').pop();if(destination==='support.html'&&page!=='support.html'){track('comment_page_open');return;}if(destination==='songs.html'&&page!=='songs.html'){track('song_catalog_open');return;}}
   }
   document.addEventListener('click',click,true);

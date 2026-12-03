@@ -1,15 +1,16 @@
 try{importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js')}catch(error){console.warn('OneSignal SDK unavailable:',error)}
-const CACHE='nika-catalog-pwa-v124';
+const CACHE='nika-catalog-pwa-v132';
 const BASE=new URL('./',self.location.href);
 const CORE=['./','./index.html','./songs.html','./originals.html','./originals.css','./originals.js','./about.html','./support.html','./release.html','./release-achievements.css','./release-achievements.js?v=2','./signs.html','./Nika-Catalog.html','./videos.html','./shorts.html','./data/shorts-data.js?v=7','./shorts.js?v=12','./remixes.html','./remixes.js?v=8','./remix-metrics.js?v=1','./remixes/projects.json','./news.html','./css/news.css?v=1','./js/news.js?v=1','./news-posts.json','./remixes/authors.json','./floating-menu.json','./site-nav.css','./site-common.css','./site-themes.css','./site-fonts.css','./css/site-anim.css?v=1','./fonts/cormorant-italic-cyrillic-ext.woff2','./fonts/cormorant-italic-cyrillic.woff2','./fonts/cormorant-italic-vietnamese.woff2','./fonts/cormorant-italic-latin-ext.woff2','./fonts/cormorant-italic-latin.woff2','./fonts/cormorant-normal-cyrillic-ext.woff2','./fonts/cormorant-normal-cyrillic.woff2','./fonts/cormorant-normal-vietnamese.woff2','./fonts/cormorant-normal-latin-ext.woff2','./fonts/cormorant-normal-latin.woff2','./fonts/manrope-normal-cyrillic-ext.woff2','./fonts/manrope-normal-cyrillic.woff2','./fonts/manrope-normal-greek.woff2','./fonts/manrope-normal-vietnamese.woff2','./fonts/manrope-normal-latin-ext.woff2','./fonts/manrope-normal-latin.woff2','./site-config.js','./site-original-songs.js','./site-tv-card.js','./tv-preview.png','./site-live-panel.js','./site-analytics.js','./site-header.js','./mascot.js','./site-footer.js','./site-settings.js','./viewer-comments.js','./site-viewer-quotes.js','./js/site-anim.js?v=1','./manifest.webmanifest','./logo-ruby.png','./icon-180.png','./icon-192.png','./icon-512.png','./icon-maskable.png'];
 const APP_PAGES=new Set(['./','./index.html','./songs.html','./originals.html','./about.html','./support.html','./release.html','./signs.html','./Nika-Catalog.html','./videos.html','./shorts.html','./remixes.html','./news.html'].map(p=>new URL(p,BASE).pathname));
-CORE.push('./data/shorts-data.js?v=9','./shorts.js?v=16','./site-config.js?v=4','./site-config.js?v=5','./originals.js?v=4','./site-original-songs.js?v=3','./img/pismetso.png');
+CORE.push('./data/shorts-data.js?v=9','./shorts.js?v=16','./site-config.js?v=4','./site-config.js?v=5','./originals.js?v=5','./site-original-songs.js?v=3','./img/pismetso.png');
 CORE.push('./css/site-common.css','./img/original-songs-studio.webp','./mascots/cossack/idle.png');
-CORE.push('./css/index.css?v=7','./site-tv-card.js?v=2','./site-home-signs.js?v=2','./css/site-premiere.css?v=6','./js/site-premiere.js?v=5','./img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg');
+CORE.push('./css/index.css?v=7','./site-tv-card.js?v=2','./site-home-signs.js?v=2','./css/site-premiere.css?v=7','./js/site-premiere.js?v=7','./img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg');
 CORE.push('./js/site-live-panel.js?v=13','./css/site-live-panel.css?v=8','./site-config.js?v=3');
-CORE.push('./css/release.css?v=15','./css/release-achievements.css?v=3','./release-achievements.js?v=6');
+CORE.push('./css/release.css?v=19','./css/release-live.css?v=1','./js/release-live.js?v=2','./js/release-motion.js?v=2','./img/release-ribbon.png','./img/release-ribbon.webp','./css/release-achievements.css?v=3','./release-achievements.js?v=6');
 CORE.push('./css/site-nav.css?v=9','./css/site-common.css?v=2','./site-header.js?v=6','./site-footer.js?v=2','./mascot.js?v=2','./js/site-anim.js?v=3');
-CORE.push('./site-analytics.js?v=2');
+CORE.push('./site-analytics.js?v=3');
+CORE.push('./originals.js?v=6');
 CORE.push('./css/shorts.css','./shorts.js?v=12','./css/performances.css?v=3','./js/performances.js?v=4','./data/performances-test.json','./js/video-analytics.js?v=1','./originals.js?v=2','./site-original-songs.js?v=2');
 CORE.push('./css/stream-highlights.css?v=1','./js/stream-highlights.js?v=1','./data/stream-highlights.json');
 const relativeURL=p=>new URL(p,BASE).href;

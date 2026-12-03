@@ -161,8 +161,8 @@
     if (!Number.isFinite(ts)) return 'Дата выхода уточняется';
     const fmt = opts => new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', ...opts });
     const time = fmt({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(ts);
-    if (time === '00:00') return `Дата выхода: в ночь на ${fmt({ day: 'numeric', month: 'long' }).format(ts)} · 00:00 МСК`;
-    return `Дата выхода: ${fmt({ dateStyle: 'long' }).format(ts)} в ${time} (МСК)`;
+    if (time === '00:00') return `${fmt({ day: 'numeric', month: 'long' }).format(ts)} · 00:00 МСК`;
+    return `${fmt({ dateStyle: 'long' }).format(ts)} · ${time} МСК`;
   }
   $('release-date').textContent = formatDate(actualTarget);
   $('release-demo-note').hidden = !demo;
@@ -194,7 +194,7 @@
   let wasVisible = !document.hidden;
   function apply(out) {
     page.dataset.state = out ? 'out' : 'upcoming';
-    setText($('countdown-label'), out ? 'С момента премьеры прошло' : 'До премьеры осталось');
+    setText($('countdown-label'), out ? 'С момента премьеры прошло' : 'До выхода');
     hero.classList.toggle('is-out', out);
     setText($('release-status'), out ? 'ПЕСНЯ ВЫШЛА!' : 'СКОРО ПРЕМЬЕРА');
     setText($('fan-clips').querySelector('h2'), out ? 'Снимайте ролики под «Окаянную»!' : 'Станьте частью премьеры!');

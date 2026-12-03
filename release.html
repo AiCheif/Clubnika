@@ -74,7 +74,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-anim.css?v=1">
 <script src="js/site-anim.js?v=3" defer></script>
 <link rel="stylesheet" href="css/release-achievements.css?v=3">
-<link rel="stylesheet" href="css/release.css?v=36">
+<link rel="stylesheet" href="css/release.css?v=38">
 <link rel="stylesheet" href="css/release-live.css?v=4">
 
 
@@ -92,16 +92,15 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   <img class="release-ribbon release-ribbon-bottom" src="img/release-ribbon.png" data-animated="img/release-ribbon.webp" data-poster="img/release-ribbon.png" width="640" height="360" alt="" aria-hidden="true">
   -->
   
+  <div class="eyebrow" id="release-status">СКОРО ПРЕМЬЕРА</div>
+  <div class="release-art"><div class="cover"><div class="release-disc" id="cover-placeholder" aria-hidden="true" hidden><span>♫</span></div><img id="cover" src="img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg" alt="Обложка сингла Окаянная" width="1120" height="1120"></div></div>
+  <div class="release-copy">
+    <h1 id="release-title">Окаянная</h1>
   <div class="release-clock">
     <p class="date" id="release-date">Дата выхода: в ночь на 12 декабря · 00:00 МСК</p>
     <p class="countdown-label" id="countdown-label" data-only="out" hidden>До премьеры осталось</p>
     <div class="countdown" id="countdown" hidden aria-labelledby="countdown-label"><div><strong id="days">0</strong><small>дн.</small></div><div><strong id="hours">0</strong><small>ч.</small></div><div><strong id="minutes">0</strong><small>мин.</small></div><div><strong id="seconds">0</strong><small>сек.</small></div></div>
   </div>
-  <div class="release-art"><div class="cover"><div class="release-disc" id="cover-placeholder" aria-hidden="true" hidden><span>♫</span></div><img id="cover" src="img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg" alt="Обложка сингла Окаянная" width="1120" height="1120"></div></div>
-  <div class="release-copy">
-    <div class="eyebrow" id="release-status">СКОРО ПРЕМЬЕРА</div>
-    <p class="release-artist">Ника Моисеева</p>
-    <h1 id="release-title">Окаянная</h1>
     <p id="release-description" data-only="out">Очень жду, когда вы услышите «Окаянную»! 🍓</p>
     <aside class="boosty-prerelease" id="boosty-prerelease" data-only="upcoming" aria-label="Пререлиз на Boosty" hidden>
       <div class="boosty-prerelease-copy"><strong>Эксклюзивно на Boosty</strong><span>Послушайте «Окаянную» до официальной премьеры!</span></div>

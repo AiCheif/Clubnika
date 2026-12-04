@@ -25,6 +25,7 @@
    const premiere=title===config.release?.title;
    if(!url&&!premiere&&title!=='Письмецо')continue;
    const a=document.createElement('a');a.className='outline';a.textContent=title;
+   if(premiere){a.classList.add('original-premiere-chip');a.textContent='✦ '+title;}
    a.href=premiere?'release.html':url||'originals.html#pismetso';
    if(url&&!premiere){a.target='_blank';a.rel='noopener noreferrer';}
    chips.append(a);

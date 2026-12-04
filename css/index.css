@@ -651,7 +651,7 @@ html.anim-ready:not([data-anim="off"]) .home-sign-card:active {
 /* Подпись и статистика текущего ролика слева */
 .home-feature-pair #translations .shorts-caption {
   grid-area: caption;
-  align-self: center;
+  align-self: start;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -680,6 +680,8 @@ html.anim-ready:not([data-anim="off"]) .home-sign-card:active {
 .home-feature-pair #translations .shorts-active-title {
   font-size: clamp(0.95rem, 1.4vw, 1.1rem);
   line-height: 1.3;
+  min-height: 3.9em;
+  overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -1014,6 +1016,11 @@ html.anim-ready:not([data-anim="off"]) .home-sign-card:active {
 .home-feature-pair #my-music .original-studio-header {
   align-items: flex-start;
   padding: var(--home-card-padding) 12px 30px var(--home-card-padding);
+}
+@media (max-width: 480px) {
+  .home-feature-pair #my-music .original-studio-header { padding: var(--home-card-padding) var(--home-card-padding) 8px; }
+  .home-feature-pair #my-music .original-studio-copy h2 { margin: 0; }
+  .home-feature-pair #my-music .original-studio-copy p { font-size: 13px; }
 }
 
 .home-feature-pair #my-music .original-studio-content {

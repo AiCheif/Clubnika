@@ -658,6 +658,12 @@ main #my-music {
   border-radius: 9px;
 }
 #my-music .original-chips .outline:hover { color: var(--gold); border-color: var(--gold); }
+#my-music .original-chips .original-premiere-chip {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 20%, var(--panel));
+  color: var(--gold);
+  font-weight: 800;
+}
 
 main #my-music.original-studio-card { padding: 0; display: flex; flex-direction: column; justify-content: flex-start; }
 #my-music .original-studio-header {
@@ -696,10 +702,29 @@ main #my-music.original-studio-card { padding: 0; display: flex; flex-direction:
 
 
 @media (max-width: 480px) {
-  #my-music .original-studio-header { min-height: 238px; padding: 16px 10px 30px 16px; }
-  #my-music .original-studio-copy { width: 50%; }
-  #my-music .original-studio-copy h2 { font-size: 28px; }
-  #my-music .original-studio-copy p { font-size: 13px; line-height: 1.45; }
+  #my-music .original-studio-header {
+    display: grid;
+    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+    grid-template-areas: "eyebrow eyebrow" "title portrait" "description portrait";
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: 6px 4px;
+    min-height: 0;
+    padding: 16px 16px 8px;
+    background: radial-gradient(ellipse at 75% 22%, color-mix(in srgb, var(--panel) 72%, var(--gold)), var(--panel) 66%);
+  }
+  #my-music .original-studio-header::before {
+    content: "";
+    grid-area: portrait;
+    aspect-ratio: 615 / 644;
+    align-self: start;
+    width: 100%;
+    background: url('../img/original-songs-transparent.webp?v=2') right bottom / 208% auto no-repeat;
+  }
+  #my-music .original-studio-copy { display: contents; }
+  #my-music .original-studio-copy .eyebrow { grid-area: eyebrow; align-self: end; white-space: nowrap; }
+  #my-music .original-studio-copy h2 { grid-area: title; font-size: 28px; align-self: start; margin: 0; }
+  #my-music .original-studio-copy p { grid-area: description; font-size: 13px; line-height: 1.45; }
 }
 
 .program-divider { display: flex; align-items: center; gap: 12px; margin: 4px 0 16px; color: var(--gold); opacity: .75; }
@@ -1351,8 +1376,8 @@ footer.wrap:has(.footer-info) { padding: 0; }
   justify-content: center;
   gap: 7px;
   min-height: 34px;
-  background: color-mix(in srgb, var(--gold) 6%, var(--panel));
-  border: 1px solid var(--line);
+  background: transparent;
+  border: 0;
   border-radius: 999px;
   padding: 4px 10px;
   font: inherit;
@@ -1361,7 +1386,7 @@ footer.wrap:has(.footer-info) { padding: 0; }
   cursor: pointer;
 }
 .footer-share-btn svg { flex: none; color: var(--gold); }
-.footer-share-btn:hover { border-color: var(--gold); color: var(--gold); }
+.footer-share-btn:hover { color: var(--gold); }
 .footer-share-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .footer-share-btn[hidden] { display: none; }
 @media (max-width: 480px) {

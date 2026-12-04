@@ -17,11 +17,11 @@
   <link rel="stylesheet" href="css/site-nav.css?v=16">
   <link rel="stylesheet" href="css/site-themes.css">
   <link rel="stylesheet" href="css/site-common.css?v=12">
-  <link rel="stylesheet" href="css/audio-player.css?v=7">
+  <link rel="stylesheet" href="css/audio-player.css?v=8">
   <link rel="stylesheet" href="css/site-video-player.css?v=1">
   <script src="site-config.js?v=11"></script>
   <script src="js/site-video-player.js?v=1" defer></script>
-  <script src="js/audio-player.js?v=7" defer></script>
+  <script src="js/audio-player.js?v=8" defer></script>
 </head>
 <body>
 <script src="site-header.js?v=13" data-page="audio.html"></script>
@@ -45,8 +45,10 @@
   <button class="outline audio-more" id="audio-more" hidden>Показать ещё</button>
 </main>
 <script src="site-footer.js?v=6"></script>
-<section class="audio-dock" aria-label="Аудиоплеер" hidden>
-  <div class="audio-now"><img id="audio-cover" src="icon-192.png" alt="" width="64" height="64"><div class="audio-now-info"><strong id="audio-title"></strong><span id="audio-meta"></span><a id="audio-video" hidden>▶ Смотреть эфир</a></div></div>
+<dialog id="audio-versions-panel" class="audio-versions-panel" aria-labelledby="audio-versions-title"><header class="audio-versions-head"><div><small>ВСЕ ИСПОЛНЕНИЯ</small><h2 id="audio-versions-title"></h2><p id="audio-versions-meta"></p></div><button id="audio-versions-close" aria-label="Закрыть исполнения">×</button></header><div id="audio-versions-items" class="audio-versions-items"></div></dialog>
+<section class="audio-dock" id="audio-dock" aria-label="Аудиоплеер" hidden>
+  <button id="audio-collapse" class="audio-collapse" aria-label="Свернуть плеер" hidden>⌄</button>
+  <div class="audio-now"><button id="audio-expand-player" class="audio-cover-button" aria-label="Развернуть плеер" aria-expanded="false"><img id="audio-cover" src="icon-192.png" alt="" width="64" height="64"></button><div class="audio-now-info"><strong id="audio-title"></strong><span id="audio-meta"></span><a id="audio-video" hidden>▶ Смотреть эфир</a></div></div>
   <div class="audio-transport">
     <button id="audio-shuffle" aria-label="Случайный порядок" aria-pressed="false">⤨</button>
     <button id="audio-prev" aria-label="Предыдущая песня">⏮</button>

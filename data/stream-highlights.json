@@ -1,5 +1,383 @@
 [
   {
+    "id": "Z-Y57AZh2cQ-782",
+    "date": "2026-12-03",
+    "title": "Новая песня уже в планах",
+    "category": "Памятное событие",
+    "description": "Ника объявляет, что в ближайшее время начнёт работу над следующей авторской песней, и благодарит зрителей за поддержку.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 782,
+    "end": 804,
+    "startTime": "13:02",
+    "endTime": "13:24",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=782s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 87
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-1070",
+    "date": "2026-12-03",
+    "title": "Казачка дошла до фланкировщиц",
+    "category": "Трогательный момент",
+    "description": "Ника с восторгом рассказывает, как увидела девушек, выступающих с шашками под её «Казачку», в том числе на празднике станицы.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 1070,
+    "end": 1129,
+    "startTime": "17:50",
+    "endTime": "18:49",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=1070s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 123
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-1169",
+    "date": "2026-12-03",
+    "title": "Живые видео — до слёз",
+    "category": "Трогательный момент",
+    "description": "Ника говорит, что особенно радуется, когда люди сами танцуют, поют и снимают ролики под её песни: живые эмоции трогают её до слёз.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 1169,
+    "end": 1217,
+    "startTime": "19:29",
+    "endTime": "20:17",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=1169s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 135
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-1512",
+    "date": "2026-12-03",
+    "title": "Песня, от которой мурашки",
+    "category": "Трогательный момент",
+    "description": "После «Оренбургского пухового платка» Ника признаётся, что раньше плакала во время исполнения этой песни.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 1512,
+    "end": 1543,
+    "startTime": "25:12",
+    "endTime": "25:43",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=1512s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 165
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-1566",
+    "date": "2026-12-03",
+    "title": "Магистр Йода управляет мыслями",
+    "category": "Юмор с чатом",
+    "description": "Зритель в образе магистра Йоды обещает силой мысли заставить принцессу спеть про Скайвокера. Ника с улыбкой соглашается.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 1566,
+    "end": 1593,
+    "startTime": "26:06",
+    "endTime": "26:33",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=1566s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 171
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-3327",
+    "date": "2026-12-03",
+    "title": "Десять шарфиков и пятнадцать носков",
+    "category": "Юмор с чатом",
+    "description": "Услышав о морозах у зрителей, Ника шутит, что уже при минус пяти укутывается в десять шарфов, пятнадцать носков и тринадцать колготок.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 3327,
+    "end": 3359,
+    "startTime": "55:27",
+    "endTime": "55:59",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=3327s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 379
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-3439",
+    "date": "2026-12-03",
+    "title": "Почему замерла шкала",
+    "category": "Технический курьёз",
+    "description": "Ника пытается разобраться с зависшей шкалой сбора и внезапно замечает причину в настройках.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 3439,
+    "end": 3501,
+    "startTime": "57:19",
+    "endTime": "58:21",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=3439s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 393
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-3749",
+    "date": "2026-12-03",
+    "title": "Как же вы уйдёте без люлей?",
+    "category": "Юмор с чатом",
+    "description": "На вопрос, не забыла ли Ника что-нибудь раздать, она вспоминает про «Люли» и разыгрывает сценку про зрителей, уходящих спать без люлей.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 3749,
+    "end": 3792,
+    "startTime": "1:02:29",
+    "endTime": "1:03:12",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=3749s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 426
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-4085",
+    "date": "2026-12-03",
+    "title": "Рентген вокальных связок",
+    "category": "Юмор с чатом",
+    "description": "Ника отвечает зрителю, который постоянно даёт советы о связках, и в шутку спрашивает, не собирается ли он сделать им рентген.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 4085,
+    "end": 4194,
+    "startTime": "1:08:05",
+    "endTime": "1:09:54",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=4085s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 468
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-4386",
+    "date": "2026-12-03",
+    "title": "Не держи мои связки!",
+    "category": "Юмор во время песни",
+    "description": "Прямо во время «Принцессы» Ника просит зрителя не сбивать её с ритма своими замечаниями о связках.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 4386,
+    "end": 4399,
+    "startTime": "1:13:06",
+    "endTime": "1:13:19",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=4386s",
+    "duringPerformance": true,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 508
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-4500",
+    "date": "2026-12-03",
+    "title": "Женя, не пугай меня так!",
+    "category": "Юмор с чатом",
+    "description": "Зритель спрашивает, что такое «Окаянная», а Ника театрально переживает, что он ещё не слышал о грядущей премьере.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 4500,
+    "end": 4540,
+    "startTime": "1:15:00",
+    "endTime": "1:15:40",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=4500s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 523
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-5272",
+    "date": "2026-12-03",
+    "title": "Семья важнее донатов",
+    "category": "Трогательный момент",
+    "description": "Ника убеждает зрителей не отдавать последние деньги на поддержку стрима: сначала нужно позаботиться о близких. Лайк или комментарий тоже помогают.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 5272,
+    "end": 5337,
+    "startTime": "1:27:52",
+    "endTime": "1:28:57",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=5272s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 620
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-5693",
+    "date": "2026-12-03",
+    "title": "Глюк Скайвокер",
+    "category": "Юмор во время песни",
+    "description": "Ника смеётся над неожиданным прозвищем «Глюк Скайвокер», которое появилось в чате во время песни про Люка.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 5693,
+    "end": 5709,
+    "startTime": "1:34:53",
+    "endTime": "1:35:09",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=5693s",
+    "duringPerformance": true,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 670
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-5819",
+    "date": "2026-12-03",
+    "title": "Песцы или письмецо?",
+    "category": "Оговорка",
+    "description": "Из-за опечатки в названии «Письмецо» Ника пытается вспомнить песню про песцов, а чат продолжает шутку.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 5819,
+    "end": 5877,
+    "startTime": "1:36:59",
+    "endTime": "1:37:57",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=5819s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 688
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-7249",
+    "date": "2026-12-03",
+    "title": "Ворона принесла подарок",
+    "category": "Памятное событие",
+    "description": "Сразу после колыбельной Ника замечает неожиданный донат. Она едва сдерживает слёзы и понимает, что сможет записать новую песню.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 7249,
+    "end": 7339,
+    "startTime": "2:00:49",
+    "endTime": "2:02:19",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=7249s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 860
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-7402",
+    "date": "2026-12-03",
+    "title": "Сбор на новую песню закрыт!",
+    "category": "Памятное событие",
+    "description": "Ника радуется, что зритель полностью закрыл цель сбора на новую композицию, и решает продолжить эфир.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 7402,
+    "end": 7450,
+    "startTime": "2:03:22",
+    "endTime": "2:04:10",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=7402s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 880
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-7670",
+    "date": "2026-12-03",
+    "title": "Как переделать «Ворону»",
+    "category": "Юмор с чатом",
+    "description": "Ника ищет минусовку и вместе с чатом пытается придумать приличные слова для необычной песни.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 7670,
+    "end": 7814,
+    "startTime": "2:07:50",
+    "endTime": "2:10:14",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=7670s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 913
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-7814",
+    "date": "2026-12-03",
+    "title": "Водяной играет в салки",
+    "category": "Импровизация",
+    "description": "Ника импровизирует цензурную версию «Вороны», а зрители помогают придумать рифмы и забавные замены.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 7814,
+    "end": 7953,
+    "startTime": "2:10:14",
+    "endTime": "2:12:33",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=7814s",
+    "duringPerformance": true,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 931
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-8308",
+    "date": "2026-12-03",
+    "title": "Витя ворвался с ноги",
+    "category": "Трогательный момент",
+    "description": "После «Туч» Ника от души благодарит вернувшегося зрителя за неожиданно щедрую поддержку и признаётся, что у неё нет слов.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 8308,
+    "end": 8368,
+    "startTime": "2:18:28",
+    "endTime": "2:19:28",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=8308s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 981
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-8601",
+    "date": "2026-12-03",
+    "title": "Ворона принесла новое кресло",
+    "category": "Юмор с чатом",
+    "description": "Ника шутит, что загадочная ворона принесла ей новое кресло, и рассказывает, что часть поддержки направит на творчество и продвижение «Окаянной».",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 8601,
+    "end": 8656,
+    "startTime": "2:23:21",
+    "endTime": "2:24:16",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=8601s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 1014
+    }
+  },
+  {
+    "id": "Z-Y57AZh2cQ-9292",
+    "date": "2026-12-03",
+    "title": "Эмоции, которые не купишь",
+    "category": "Трогательный момент",
+    "description": "В финале Ника благодарит клубничек за подаренные эмоции и говорит, что надеется в ответ дарить тепло и позитив.",
+    "videoId": "Z-Y57AZh2cQ",
+    "start": 9292,
+    "end": 9352,
+    "startTime": "2:34:52",
+    "endTime": "2:35:52",
+    "url": "https://www.youtube.com/watch?v=Z-Y57AZh2cQ&t=9292s",
+    "duringPerformance": false,
+    "source": {
+      "file": "3-12-2026.docx",
+      "line": 1096
+    }
+  },
+  {
     "id": "zzGHFCVG1jU-2253",
     "date": "2026-11-19",
     "title": "Alt+F4 и форматирование диска C",

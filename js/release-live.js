@@ -196,7 +196,8 @@
     page.dataset.state = out ? 'out' : 'upcoming';
     setText($('countdown-label'), out ? 'С момента премьеры прошло' : 'До выхода');
     hero.classList.toggle('is-out', out);
-    setText($('release-status'), out ? 'ПЕСНЯ ВЫШЛА!' : 'СКОРО ПРЕМЬЕРА ПЕСНИ');
+    setText($('release-hero-status'), out ? 'ПЕСНЯ ВЫШЛА!' : 'СКОРО ПРЕМЬЕРА ПЕСНИ');
+    setText($('release-status'), out ? 'СЛУШАЙТЕ НА ПЛОЩАДКАХ' : 'ПРЕСЕЙВЫ');
     setText($('fan-clips').querySelector('h2'), out ? 'Снимайте ролики под «Окаянную»!' : 'Станьте частью премьеры!');
     setText($('release-date'), out && Number.isFinite(actualTarget) ? `Дата релиза: ${new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'long', year: 'numeric' }).format(actualTarget)}` : formatDate(actualTarget));
     const listenHero = $('listen-hero');

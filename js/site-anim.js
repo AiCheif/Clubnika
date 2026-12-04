@@ -343,7 +343,8 @@
     const match = raw.match(/^([^\d-]*?)([\d\s.,]+)(.*)$/);
     if (!match) return null;
 
-    const [, prefix, numPart, suffix] = match;
+    const [, prefix, numPart, suffixText] = match;
+    const suffix = (suffixText ? numPart.match(/\s+$/)?.[0] || '' : '') + suffixText;
     const cleanNum = numPart.replace(/\s+/g, '');
     const hasComma = cleanNum.includes(',');
     const normalized = cleanNum.replace(',', '.');

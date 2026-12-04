@@ -121,6 +121,21 @@
   const hasPlatformButtons = $('platform-links').children.length > 0;
 
   const presave = httpsUrl(release.presave);
+  const snippetButton = $('release-listen-snippet');
+  const snippetUrl = httpsUrl(release.snippets?.youtubeNew);
+  if (snippetButton) {
+    let snippetId = '';
+    if (snippetUrl) {
+      const url = new URL(snippetUrl);
+      if (['www.youtube.com', 'youtube.com', 'm.youtube.com'].includes(url.hostname)) snippetId = url.pathname.match(/^\/shorts\/([\w-]{11})\/?$/)?.[1] || '';
+    }
+    snippetButton.hidden = !snippetId;
+    if (snippetId) {
+      snippetButton.href = snippetUrl;
+      snippetButton.dataset.videoId = snippetId;
+      snippetButton.dataset.videoTitle = `${release.title} — новый сниппет`;
+    }
+  }
   const boostyPrerelease = httpsUrl(release.boostyPrerelease);
   if (boostyPrerelease) $('boosty-prerelease-link').href = boostyPrerelease;
   const listen = httpsUrl(release.listenUrl) || platforms[0] || null;

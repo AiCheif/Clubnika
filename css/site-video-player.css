@@ -1,0 +1,202 @@
+.video-modal .outline {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  font-weight: 650;
+  background: transparent;
+  color: var(--text);
+  min-height: 38px;
+}
+.video-modal .outline:hover {
+  background: color-mix(in srgb, var(--panel) 75%, var(--pink));
+  border-color: var(--pink);
+}
+
+/* Встроенный YouTube-плеер */
+html:has(.video-modal[open]) body {
+  background-attachment: scroll;
+}
+html:has(.video-modal[open]) *:not(.video-modal):not(.video-modal *),
+html:has(.video-modal[open]) *::before,
+html:has(.video-modal[open]) *::after {
+  animation-play-state: paused !important;
+}
+.video-modal {
+  position: fixed;
+  width: min(920px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 20px 80px #000a;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.video-modal::backdrop {
+  background: rgba(8, 5, 10, 0.92);
+  overscroll-behavior: contain;
+}
+.video-modal .close {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+.video-modal .close:hover {
+  color: var(--gold);
+}
+.video-modal-head {
+  padding-right: 36px;
+  margin-bottom: 14px;
+}
+.video-modal-meta {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.video-modal-meta[hidden] {
+  display: none;
+}
+.video-modal-head h2 {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(18px, 2.6vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+  margin: 0;
+}
+.video-modal-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--line);
+}
+.video-modal-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.video-modal-foot .outline {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Полноэкранный по вертикали плеер (Shorts и Моменты эфиров) */
+.video-modal.is-short {
+  width: min(100vw, calc(100vh * 9 / 16));
+  width: min(100vw, calc(100dvh * 9 / 16));
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  box-shadow: none;
+  overflow: hidden;
+}
+.video-modal.is-short::backdrop {
+  background: #000;
+}
+.video-modal.is-short .video-modal-head,
+.video-modal.is-short .video-modal-foot span {
+  display: none;
+}
+.video-modal.is-short .video-modal-frame {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+.video-modal.is-short .close {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(20, 14, 20, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-size: 26px;
+}
+.video-modal.is-short .close:hover {
+  background: rgba(45, 32, 45, 0.95);
+  border-color: var(--gold);
+}
+.video-modal.is-short .video-modal-foot {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 10;
+  margin: 0;
+}
+.video-modal.is-short .video-modal-foot .outline {
+  width: auto;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  border-radius: 999px;
+  background: rgba(20, 14, 20, 0.88);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+.video-modal.is-short .video-modal-foot .outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+@media (max-width: 640px) {
+  .video-modal.is-short {
+    width: 100vw;
+  }
+  .video-modal.is-short .video-modal-foot {
+    top: max(14px, env(safe-area-inset-top));
+    bottom: auto;
+    right: calc(max(14px, env(safe-area-inset-right)) + 52px);
+  }
+  .video-modal.is-short .video-modal-foot .outline {
+    height: 44px;
+  }
+}
+@media (max-width: 540px) {
+  .video-modal:not(.is-short) {
+    padding: 16px;
+  }
+  .video-modal:not(.is-short) .video-modal-foot .outline {
+    width: 100%;
+  }
+}

@@ -80,7 +80,8 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-anim.css?v=2">
 <script src="js/site-anim.js?v=5" defer></script>
 <link rel="stylesheet" href="css/release-achievements.css?v=3">
-<link rel="stylesheet" href="css/release.css?v=59">
+<link rel="stylesheet" href="css/release.css?v=60">
+<link rel="stylesheet" href="css/site-video-player.css?v=1">
 <link rel="stylesheet" href="css/release-live.css?v=5">
 
 
@@ -111,7 +112,10 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   <aside class="boosty-prerelease" id="boosty-prerelease" data-only="upcoming" aria-label="Пререлиз на Boosty">
     <a class="button" id="boosty-prerelease-link" href="https://boosty.to/clubnika" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=boosty.to&amp;sz=64" alt="" width="24" height="24" loading="lazy">Слушать до премьеры на Boosty ↗</a>
   </aside>
-  <button type="button" class="button" id="release-share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span aria-live="polite">Поделиться страницей с друзьями</span></button>
+  <div class="release-hero-actions">
+    <button type="button" class="button" id="release-share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span aria-live="polite">Поделиться страницей с друзьями</span></button>
+    <a class="button" id="release-listen-snippet" href="https://www.youtube.com/shorts/CehR7wqdMgI" target="_blank" rel="noopener noreferrer" data-only="upcoming" data-video-player="always" data-video-id="CehR7wqdMgI" data-video-type="short" data-video-title="Окаянная — новый сниппет" aria-label="Слушать новый сниппет на YouTube"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg><span>Слушать</span></a>
+  </div>
 </section>
 <section class="section release-actions" aria-labelledby="release-status">
   <div class="eyebrow" id="release-status">ПРЕСЕЙВЫ</div>
@@ -172,7 +176,8 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 </section>
 </main>
 <script src="site-footer.js?v=3" data-hide-platforms></script>
-<script src="js/release-live.js?v=22" defer></script>
+<script src="js/site-video-player.js?v=1" defer></script>
+<script src="js/release-live.js?v=23" defer></script>
 <script src="release-achievements.js?v=8"></script>
 <script src="js/release-motion.js?v=2" defer></script>
 </body></html>

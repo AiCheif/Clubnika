@@ -439,7 +439,11 @@
 .release-page #presave-hero .presave-bookmark { color: currentColor; flex: 0 0 19px; }
 .release-page #presave-hero .presave-brand { color: var(--text); font-weight: 650; }
 .release-page #presave-hero:hover { color: var(--accent-ink); border-color: var(--gold); }
-.release-page #release-share { grid-column: 1 / -1; width: 100%; gap: 7px; color: var(--text); font-size: 13px; font-weight: 650; padding-inline: 12px; position: relative; z-index: 1; }
+.release-page .release-hero-actions { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 8px; position: relative; z-index: 1; }
+.release-page[data-state="out"] .release-hero-actions, .release-page .release-hero-actions:has(#release-listen-snippet[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.release-page .release-hero-actions .button { min-width: 0; width: 100%; gap: 7px; color: var(--text); font-size: 13px; font-weight: 650; padding-inline: 8px; border-color: var(--premiere-frame); text-align: center; }
+.release-page .release-hero-actions svg { flex: none; }
+.release-page .release-hero-actions .button:hover { background: color-mix(in srgb, var(--gold) 12%, var(--panel)); }
 .release-page #release-share svg { flex: 0 0 18px; }
 .release-page .boosty-prerelease { grid-column: 1 / -1; display: flex; position: relative; z-index: 1; min-width: 0; margin-top: 4px; }
 .release-page #boosty-prerelease-link { width: 100%; gap: 8px; color: var(--accent-ink); border-color: var(--pink); font-size: 14px; font-weight: 750; padding-inline: 10px; background: var(--pink); box-shadow: 0 3px 14px color-mix(in srgb, var(--pink) 20%, transparent); }

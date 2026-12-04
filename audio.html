@@ -17,11 +17,11 @@
   <link rel="stylesheet" href="css/site-nav.css?v=16">
   <link rel="stylesheet" href="css/site-themes.css">
   <link rel="stylesheet" href="css/site-common.css?v=12">
-  <link rel="stylesheet" href="css/audio-player.css?v=6">
+  <link rel="stylesheet" href="css/audio-player.css?v=7">
   <link rel="stylesheet" href="css/site-video-player.css?v=1">
   <script src="site-config.js?v=11"></script>
   <script src="js/site-video-player.js?v=1" defer></script>
-  <script src="js/audio-player.js?v=6" defer></script>
+  <script src="js/audio-player.js?v=7" defer></script>
 </head>
 <body>
 <script src="site-header.js?v=13" data-page="audio.html"></script>
@@ -29,6 +29,7 @@
   <div class="eyebrow">МУЗЫКА ИЗ ЭФИРОВ</div>
   <h1>Аудиотека</h1>
   <p>Любимые песни в моём исполнении — слушайте в любое время.</p>
+  <div class="audio-modes" role="group" aria-label="Вид аудиотеки"><button id="audio-mode-songs" aria-pressed="true">Песни</button><button id="audio-mode-streams" aria-pressed="false">Эфиры</button></div>
   <div class="audio-searchbar">
     <input id="audio-search" type="search" placeholder="Песня или исполнитель" aria-label="Поиск песен">
   </div>
@@ -45,7 +46,7 @@
 </main>
 <script src="site-footer.js?v=6"></script>
 <section class="audio-dock" aria-label="Аудиоплеер" hidden>
-  <div class="audio-now"><img id="audio-cover" src="icon-192.png" alt="" width="64" height="64"><div class="audio-now-info"><strong id="audio-title"></strong><span id="audio-meta"></span><a id="audio-video" hidden>▶ В эфире</a></div></div>
+  <div class="audio-now"><img id="audio-cover" src="icon-192.png" alt="" width="64" height="64"><div class="audio-now-info"><strong id="audio-title"></strong><span id="audio-meta"></span><a id="audio-video" hidden>▶ Смотреть эфир</a></div></div>
   <div class="audio-transport">
     <button id="audio-shuffle" aria-label="Случайный порядок" aria-pressed="false">⤨</button>
     <button id="audio-prev" aria-label="Предыдущая песня">⏮</button>
@@ -55,7 +56,7 @@
   </div>
   <div class="audio-progress"><span id="audio-elapsed">0:00</span><input id="audio-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Позиция воспроизведения"><span id="audio-duration">0:00</span></div>
   <div class="audio-extra"><button id="audio-now-heart" aria-label="Добавить в избранное" aria-pressed="false"></button><button id="audio-queue" aria-label="Показать очередь" aria-expanded="false" aria-controls="audio-queue-list"></button><div class="audio-volume-control"><button id="audio-volume-toggle" aria-label="Настройки громкости" aria-expanded="false" aria-controls="audio-volume-panel"></button><div id="audio-volume-panel" class="audio-volume-panel" hidden><button id="audio-mute" aria-label="Отключить звук" aria-pressed="false"></button><input id="audio-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Громкость"></div></div></div>
-  <div id="audio-queue-list" class="audio-queue-list" hidden></div>
+  <section id="audio-queue-list" class="audio-queue-list" aria-label="Очередь воспроизведения" hidden><header class="audio-queue-head"><strong>Очередь</strong><button id="audio-queue-close" aria-label="Закрыть очередь">×</button><p id="audio-queue-summary"></p></header><div id="audio-queue-items" class="audio-queue-items"></div></section>
   <p id="audio-error" role="status"></p>
   <audio id="audio-element" preload="metadata"></audio>
 </section>

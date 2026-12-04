@@ -35,7 +35,7 @@
         await navigator.clipboard.writeText(url);
         setText(label, 'Ссылка скопирована ✓');
         clearTimeout(resetShareLabel);
-        resetShareLabel = setTimeout(() => setText(label, 'Поделиться страницей с друзьями'), 2200);
+        resetShareLabel = setTimeout(() => setText(label, 'Поделиться'), 2200);
       } catch { window.prompt('Скопируйте ссылку на премьеру:', url); }
     });
   }

@@ -158,6 +158,12 @@
   color: var(--text);
   line-height: 1.35;
 }
+.hero .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hero .hero-stats a:last-child { grid-column: auto; }
+.hero-stats > a:has(.hero-platform-value) { justify-content: flex-start; }
+.hero-stats .hero-platform-value { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.hero-stats .hero-platform-logo { display: block; width: 23px; height: 23px; flex: 0 0 23px; object-fit: contain; border-radius: 5px; }
+.hero-stats .hero-platform-value strong { white-space: nowrap; font-size: clamp(19px, 2.5vw, 28px); }
 
 /* 3. Пара блоков «ТВ-эфир + Мои песни» */
 .home-feature-pair {
@@ -415,7 +421,7 @@ html.anim-ready:not([data-anim="off"]) .home-sign-card:active {
   .hero .photo-gallery { margin-top: 0; align-self: start; }
   .hero .hero-intro { grid-area: intro; margin: 0; }
   .hero .hero-about { grid-area: actions; align-self: start; margin: 0; }
-  .hero .hero-stats { grid-area: stats; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+  .hero .hero-stats { grid-area: stats; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
   .hero .hero-stats a:last-child { grid-column: auto; }
   .hero .viewer-quote { grid-column: 1 / -1; margin: 0; }
   .hero .hero-copy > :is(.hero-intro, .hero-about, .hero-stats, .viewer-quote) { position: relative; z-index: 1; }

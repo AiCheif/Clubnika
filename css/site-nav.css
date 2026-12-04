@@ -105,14 +105,6 @@ html.site-header-ready { scroll-padding-top: 80px; }
   background: linear-gradient(90deg, transparent, var(--pink) 24%, var(--gold) 50%, var(--pink) 76%, transparent);
   box-shadow: 0 2px 10px color-mix(in srgb, var(--gold) 25%, transparent);
 }
-.top .site-music-link {
-  display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px;
-  border: 1px solid var(--line); border-radius: 10px; background: var(--panel); text-decoration: none;
-}
-.top .site-music-link:hover { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--panel)); }
-.site-music-link img { display: block; width: 28px; height: 28px; object-fit: contain; border-radius: 6px; }
-.site-music-link [hidden] { display: none; }
-.site-music-link span { font-weight: 800; color: #ffcc00; }
 .top .nav { position: relative; }
 .top .site-settings-trigger {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
@@ -140,7 +132,6 @@ html.site-header-ready { scroll-padding-top: 80px; }
 .site-nav-overflow .site-settings-trigger span { display: inline; }
 .site-nav-overflow .site-settings-trigger svg { width: 18px; height: 18px; color: var(--gold); }
 @media (max-width: 740px) {
-  .top .site-music-link { flex-basis: 44px; width: 44px; height: 44px; }
   .top[data-page="songs.html"] { position: relative; top: auto; }
   html.site-song-page { scroll-padding-top: 20px; }
 }

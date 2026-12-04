@@ -73,3 +73,36 @@ body.audio-playing{padding-bottom:calc(138px + env(safe-area-inset-bottom))}
 @keyframes audio-eq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.audio-equalizer i{animation:none}.audio-equalizer i:nth-child(2){transform:scaleY(.5)}}
 @media(max-width:800px){.audio-dock{grid-template-areas:"progress progress" "now extra" "transport transport" "error error";padding-top:4px;gap:5px}.audio-progress input{max-width:none}.audio-dock #audio-mute{display:none}.audio-dock #audio-queue{min-height:36px}.audio-page{padding-top:20px}.audio-searchbar{margin-top:10px}.audio-filters,.audio-actions{margin:4px 0 8px}}
+
+/* Calm, theme-aware controls; only the current song and main transport are accented. */
+.audio-group{border-color:transparent;border-radius:12px;margin-bottom:5px}
+.audio-track{transition:background-color .2s,color .2s}
+.audio-track .audio-row-play,.audio-versions .audio-row-play{background:color-mix(in srgb,var(--panel),var(--text) 7%);color:var(--text);border-color:transparent}
+.audio-track.is-current .audio-row-play{background:var(--pink);color:var(--accent-ink);border-color:var(--pink)}
+.audio-track .audio-heart,.audio-track .audio-row-video{color:var(--text);border-color:transparent}
+.audio-track .audio-heart[aria-pressed=true]{color:var(--pink)}
+.audio-track .audio-row-video{background:color-mix(in srgb,var(--panel),var(--text) 5%)}
+.audio-dock button:not(.audio-play){border-color:transparent}
+.audio-dock button[aria-pressed=true]{color:var(--pink)}
+.audio-dock #audio-now-heart[aria-pressed=true] svg{fill:currentColor}
+.audio-track button,.audio-dock button,.audio-track a{transition:color .2s,background-color .2s,border-color .2s}
+@media(hover:hover){.audio-dock button:not(.audio-play):hover,.audio-track .audio-row-play:hover{background:color-mix(in srgb,var(--panel),var(--text) 12%)}.audio-track.is-current .audio-row-play:hover{background:var(--pink)}}
+.audio-now{display:flex;align-items:center;gap:10px}
+#audio-cover{width:64px;height:56px;object-fit:cover;border-radius:8px;flex:none;background:var(--bg)}
+.audio-now-info{display:grid;min-width:0;flex:1}
+.audio-now-info>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.audio-dock #audio-now-heart,.audio-dock #audio-volume-toggle{width:40px;height:40px}
+.audio-volume-control{position:relative;flex:none}
+.audio-volume-panel{position:absolute;right:0;bottom:calc(100% + 12px);display:flex;align-items:center;gap:8px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0004}
+.audio-volume-panel #audio-volume{width:120px}
+.audio-actions #audio-mix-all svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.audio-dock input[type=range]{appearance:none;-webkit-appearance:none;background:transparent;height:24px;cursor:pointer;--range-fill:0%}
+.audio-dock input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:6px;background:linear-gradient(to right,var(--pink) 0 var(--range-fill),var(--line) var(--range-fill) 100%)}
+.audio-dock input[type=range]::-moz-range-track{height:5px;border-radius:6px;background:var(--line)}
+.audio-dock input[type=range]::-moz-range-progress{height:5px;border-radius:6px;background:var(--pink)}
+.audio-dock input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:14px;height:14px;margin-top:-4.5px;border-radius:50%;background:var(--pink);border:0}
+.audio-dock input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--pink);border:0}
+.audio-dock input[type=range]:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.audio-dock input[type=range]:disabled{opacity:.5;cursor:default}
+@media(max-width:800px){.audio-volume-control{display:none}#audio-cover{width:48px;height:48px}.audio-now{gap:7px}.audio-extra{gap:2px}.audio-dock #audio-now-heart{width:36px;height:36px}.audio-dock #audio-queue{font-size:12px;padding-inline:4px}.audio-dock{bottom:env(safe-area-inset-bottom);left:0;right:0;border-radius:16px 16px 0 0}}
+@media(prefers-reduced-motion:reduce){.audio-track,.audio-track button,.audio-dock button,.audio-track a{transition:none}}

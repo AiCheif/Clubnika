@@ -266,30 +266,45 @@
   padding: 4px;
 }
 .release-page .fan-curated-clip {
-  position: relative;
-  display: block;
-  aspect-ratio: 9 / 16;
-  overflow: hidden;
-  border: 1px solid var(--line);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line));
   border-radius: 12px;
   background: var(--bg);
+  overflow: hidden;
 }
-.release-page .fan-curated-clip img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.release-page .fan-curated-clip::after {
-  content: "▶";
-  position: absolute;
-  inset: auto auto 10px 50%;
-  transform: translateX(-50%);
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 27px;
-  border-radius: 8px;
-  background: #d90026;
-  color: #fff;
-  font-size: 15px;
+.release-page .fan-curated-clip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
 }
+.release-page .fan-curated-caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 7px 5px;
+  font-size: 11px;
+  line-height: 1.3;
+  min-height: 42px;
+  overflow-wrap: anywhere;
+}
+.release-page .fan-curated-caption .snippet-icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 15px;
+  font-size: 9px;
+  border-radius: 4px;
+}
+.release-page .fan-curated-clip:hover { border-color: var(--gold); }
+.release-page .fan-curated-clip:hover img { filter: brightness(1.09); }
 .release-page .fan-curated-clip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.release-page .fan-curated-cta { margin-top: 12px; }
+.release-page #fan-sound-choice { scroll-margin-top: 90px; }
 @media (max-width: 740px) {
   .release-page .fan-curated-track {
     display: flex;
@@ -299,12 +314,15 @@
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 4px;
+    scrollbar-width: none;
   }
+  .release-page .fan-curated-track::-webkit-scrollbar { display: none; }
   .release-page .fan-curated-clip {
     flex: 0 0 38%;
     min-width: 0;
     scroll-snap-align: start;
   }
+  .release-page .fan-curated-caption { font-size: 12px; }
 }
 
 .release-page .fan-grid {
@@ -353,6 +371,17 @@
 
 .release-page .fan-card .button {
   width: 100%;
+}
+.release-page .fan-sound-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.release-page .fan-sound-links .button {
+  min-width: 0;
+  padding-inline: 6px;
+  text-align: center;
+  font-size: 13px;
 }
 
 .release-page .fan-note {

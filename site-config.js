@@ -122,6 +122,28 @@ window.NikaSiteConfig = {
           "html": "<span class=\"platform-mark platform-placeholder\" aria-hidden=\"true\"></span>Нельзяграм"
         }
       ]
+    },
+    {
+      "id": "donations",
+      "label": "Поддержка",
+      "title": "Поддержать донатом",
+      "links": [
+        {
+          "href": "https://www.donationalerts.com/r/nikaclub",
+          "attrs": "target=\"_blank\" rel=\"noopener noreferrer\"",
+          "html": "<span class=\"platform-mark\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=donationalerts.com&amp;sz=64\" alt=\"\" width=\"32\" height=\"32\" loading=\"lazy\" onerror=\"this.hidden=true;this.nextElementSibling.hidden=false\"><span hidden>DA</span></span>DonationAlerts"
+        },
+        {
+          "href": "https://new.donatepay.ru/@nikamoiseeva",
+          "attrs": "target=\"_blank\" rel=\"noopener noreferrer\"",
+          "html": "<span class=\"platform-mark\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=donatepay.ru&amp;sz=64\" alt=\"\" width=\"32\" height=\"32\" loading=\"lazy\" onerror=\"this.hidden=true;this.nextElementSibling.hidden=false\"><span hidden>DP</span></span>DonatePay"
+        },
+        {
+          "href": "https://destream.net/live/nikaclub/donate",
+          "attrs": "target=\"_blank\" rel=\"noopener noreferrer\"",
+          "html": "<span class=\"platform-mark\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=destream.net&amp;sz=64\" alt=\"\" width=\"32\" height=\"32\" loading=\"lazy\" onerror=\"this.hidden=true;this.nextElementSibling.hidden=false\"><span hidden>DS</span></span>Destream"
+        }
+      ]
     }
   ]
 };

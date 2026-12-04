@@ -3,6 +3,7 @@ param(
     [string]$Source = 'D:\ClubnikaData\Performances\Songs',
     [string]$Channel,
     [string]$Catalog,
+    [string]$VideoId,
     [ValidateRange(1,3600)][int]$DelaySeconds = 4,
     [ValidateRange(0,100000)][int]$Limit = 0,
     [switch]$Preview
@@ -12,6 +13,37 @@ $ErrorActionPreference = 'Stop'
 $Source = (Resolve-Path -LiteralPath $Source).Path
 if (-not $Catalog) { $Catalog = Join-Path $Source 'telegram-audio.json' }
 $Catalog = [IO.Path]::GetFullPath($Catalog)
+$streams = Get-Content "$PSScriptRoot\..\data\performances.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+$slots = @{}
+$dateGroups = @($streams | Group-Object { ([datetime]$_.date).ToString('yyyy-MM-dd') })
+foreach ($group in $dateGroups) {
+    if ($group.Count -ne 1) { continue }
+    $stream = $group.Group[0]
+    $songs = @($stream.performances | Sort-Object seconds)
+    for ($i=0; $i -lt $songs.Count; $i++) {
+        $song = $songs[$i]
+        $name = ('{0:D2} - {1} - {2}' -f ($i+1), $song.artist, $song.song) -replace '[<>:"/\\|?*]', '_'
+        $slots["$($group.Name)/{0:D2}" -f ($i+1)] = @{ videoId=$stream.videoId; startSeconds=[int]$song.seconds; path="$($group.Name)/$name.mp3" }
+    }
+}
+$previous = @{}
+$linkedPath = Join-Path $Source 'telegram-audio-linked.json'
+if (Test-Path -LiteralPath $linkedPath) {
+    foreach ($track in (Get-Content -LiteralPath $linkedPath -Raw -Encoding UTF8 | ConvertFrom-Json).tracks) {
+        if ($track.videoId -and $null -ne $track.startSeconds) { $previous[$track.path.Replace('\','/')] = $track }
+    }
+}
+function Get-Performance($path) {
+    $path = $path.Replace('\','/')
+    if ($previous.ContainsKey($path)) { return $previous[$path] }
+    if ($path -match '^(\d{4}-\d{2}-\d{2}/\d+) - ' -and $slots.ContainsKey($Matches[1])) { return $slots[$Matches[1]] }
+    return $null
+}
+function Get-PerformanceKey($track) {
+    if (!$track.videoId -or $null -eq $track.startSeconds) { return $null }
+    return "$($track.videoId):$($track.startSeconds)"
+}
+if ($VideoId -and !@($streams | Where-Object videoId -eq $VideoId).Count) { throw 'Unknown video ID.' }
 $files = @(Get-ChildItem -LiteralPath $Source -Recurse -File -Filter '*.mp3' |
     Where-Object { $_.Name -notlike '*.partial.mp3' } | Sort-Object FullName)
 if (!$files.Count) { throw 'No MP3 files found.' }
@@ -20,18 +52,48 @@ function Get-Track($file) {
     $parts = $file.BaseName -split ' - ', 3
     $artist = if ($parts.Count -eq 3) { $parts[1] } else { '' }
     $title = if ($parts.Count -eq 3) { $parts[2] } else { $file.BaseName }
-    [ordered]@{
+    $track = [ordered]@{
         path = [IO.Path]::GetRelativePath($Source,$file.FullName).Replace('\','/')
         date = $file.Directory.Name
         title = $title
         artist = $artist
         bytes = $file.Length
     }
+    $performance = Get-Performance $track.path
+    if ($performance) { $track.videoId = $performance.videoId; $track.startSeconds = $performance.startSeconds }
+    return $track
+}
+
+function Select-NewFiles($tracks) {
+    $knownPerformances = @{}
+    $knownPaths = @{}
+    foreach ($track in $tracks) {
+        $knownPaths[$track.path] = $true
+        $performance = if ($track.videoId -and $null -ne $track.startSeconds) { $track } else { Get-Performance $track.path }
+        $key = Get-PerformanceKey $performance
+        if ($key) { $knownPerformances[$key] = $true }
+    }
+    $candidates = @{}
+    foreach ($file in $files) {
+        $track = Get-Track $file
+        $key = Get-PerformanceKey $track
+        if (!$key -or ($VideoId -and $track.videoId -ne $VideoId)) { continue }
+        if ($knownPaths.ContainsKey($track.path) -or $knownPerformances.ContainsKey($key)) { continue }
+        if (!$candidates.ContainsKey($key)) { $candidates[$key] = @() }
+        $candidates[$key] += $file
+    }
+    foreach ($key in $candidates.Keys | Sort-Object) {
+        $group = @($candidates[$key])
+        if ($group.Count -eq 1) { $group[0]; continue }
+        Write-Warning "Multiple local files for $key; skipped. Review before uploading."
+    }
 }
 
 if ($Preview) {
-    $files | ForEach-Object { [pscustomobject](Get-Track $_) }
-    Write-Host "Found $($files.Count) MP3 files."
+    $tracks = if (Test-Path -LiteralPath $Catalog) { (Get-Content -LiteralPath $Catalog -Raw -Encoding UTF8 | ConvertFrom-Json).tracks } else { @() }
+    $newFiles = @(Select-NewFiles $tracks)
+    $newFiles | ForEach-Object { [pscustomobject](Get-Track $_) }
+    Write-Host "New recordings to upload: $($newFiles.Count)."
     return
 }
 
@@ -97,10 +159,12 @@ try {
     }
     $known = @{}
     foreach ($track in $state.tracks) { $known[$track.path] = $track.sha256 }
-    Write-Host "Target: $($chat.title) ($($chat.id)); found $($files.Count) files."
+    $newFiles = @(Select-NewFiles $state.tracks)
+    Write-Host "Target: $($chat.title) ($($chat.id)); new recordings: $($newFiles.Count)."
+    if (!$newFiles.Count) { return }
     if ((Read-Host 'Type YES to upload to this channel') -cne 'YES') { return }
     $sent = 0
-    foreach ($file in $files) {
+    foreach ($file in $newFiles) {
         $track = Get-Track $file
         $track.sha256 = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
         if ($known.ContainsKey($track.path)) {

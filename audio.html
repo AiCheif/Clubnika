@@ -17,9 +17,11 @@
   <link rel="stylesheet" href="css/site-nav.css?v=16">
   <link rel="stylesheet" href="css/site-themes.css">
   <link rel="stylesheet" href="css/site-common.css?v=12">
-  <link rel="stylesheet" href="css/audio-player.css?v=4">
+  <link rel="stylesheet" href="css/audio-player.css?v=5">
+  <link rel="stylesheet" href="css/site-video-player.css?v=1">
   <script src="site-config.js?v=11"></script>
-  <script src="js/audio-player.js?v=4" defer></script>
+  <script src="js/site-video-player.js?v=1" defer></script>
+  <script src="js/audio-player.js?v=5" defer></script>
 </head>
 <body>
 <script src="site-header.js?v=13" data-page="audio.html"></script>
@@ -29,14 +31,13 @@
   <p>Любимые песни в моём исполнении — слушайте в любое время.</p>
   <div class="audio-searchbar">
     <input id="audio-search" type="search" placeholder="Песня или исполнитель" aria-label="Поиск песен">
-    <select id="audio-letter" aria-label="Перейти к песням по первой букве"><option value="">А–Я / A–Z</option></select>
   </div>
   <div class="audio-filters">
     <select id="audio-date" aria-label="Дата эфира"><option value="">Все эфиры</option></select>
     <select id="audio-sort" aria-label="Сортировка"><option value="title">По названию</option><option value="newest">Сначала новые</option></select>
     <button class="outline" id="audio-favorites" aria-pressed="false" title="Избранное сохраняется в этом браузере">♡ Избранное</button>
   </div>
-  <div class="audio-actions"><button class="primary" id="audio-play-all" disabled>▶ Играть всё</button><button class="outline" id="audio-mix-all" disabled>Перемешать</button></div>
+  <div class="audio-actions"><button class="primary" id="audio-play-all" disabled>▶ Слушать всё</button><button class="outline" id="audio-mix-all" aria-label="Перемешать песни" title="Перемешать песни" disabled>⤨</button></div>
   <p id="audio-status" role="status">Загрузка аудиотеки…</p>
   <button class="outline" id="audio-retry" hidden>Повторить загрузку</button>
   <div id="audio-list"></div>
@@ -44,7 +45,7 @@
 </main>
 <script src="site-footer.js?v=6"></script>
 <section class="audio-dock" aria-label="Аудиоплеер" hidden>
-  <div class="audio-now"><strong id="audio-title"></strong><span id="audio-meta"></span></div>
+  <div class="audio-now"><strong id="audio-title"></strong><span id="audio-meta"></span><a id="audio-video" hidden>▶ В эфире</a></div>
   <div class="audio-transport">
     <button id="audio-shuffle" aria-label="Случайный порядок" aria-pressed="false">⤨</button>
     <button id="audio-prev" aria-label="Предыдущая песня">⏮</button>
@@ -53,7 +54,8 @@
     <button id="audio-repeat" aria-label="Повтор песни" aria-pressed="false">↻</button>
   </div>
   <div class="audio-progress"><span id="audio-elapsed">0:00</span><input id="audio-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Позиция воспроизведения"><span id="audio-duration">0:00</span></div>
-  <div class="audio-extra"><span id="audio-queue"></span><input id="audio-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Громкость"><button id="audio-close" aria-label="Закрыть проигрыватель">×</button></div>
+  <div class="audio-extra"><button id="audio-queue" aria-label="Показать очередь" aria-expanded="false" aria-controls="audio-queue-list"></button><button id="audio-mute" aria-label="Отключить звук" aria-pressed="false">🔊</button><input id="audio-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Громкость"></div>
+  <div id="audio-queue-list" class="audio-queue-list" hidden></div>
   <p id="audio-error" role="status"></p>
   <audio id="audio-element" preload="metadata"></audio>
 </section>

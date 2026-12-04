@@ -1,6 +1,7 @@
 .audio-page{padding:36px 0 48px;min-height:60vh}
 .audio-page h1{font-size:clamp(38px,6vw,64px);line-height:1.1;margin:8px 0 12px}
 .audio-page [hidden],.audio-dock[hidden]{display:none!important}
+.audio-dock [hidden]{display:none!important}
 .audio-searchbar{position:sticky;top:var(--audio-header-height,58px);z-index:21;display:flex;gap:8px;align-items:center;margin-top:22px;padding:8px 0;background:var(--bg)}
 .audio-searchbar input{flex:1;min-width:0;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px}
 .audio-searchbar select{max-width:42%;min-width:0;padding:10px}
@@ -50,3 +51,25 @@ body.audio-playing{padding-bottom:calc(138px + env(safe-area-inset-bottom))}
 @media(max-width:800px){.audio-dock{left:8px;right:8px;padding:10px 12px;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"now extra" "progress progress" "transport transport" "error error";gap:8px}.audio-progress{justify-content:center}.audio-progress input{max-width:500px}#audio-volume{display:none}body.audio-playing{padding-bottom:calc(190px + env(safe-area-inset-bottom))}.audio-track{gap:7px;padding:8px}.audio-track a{font-size:12px}}
 @media(max-width:350px){.audio-transport{gap:3px}.audio-track{flex-wrap:wrap}.audio-track-info{flex-basis:40%}}
 @media(max-width:600px){.audio-filters>*{flex:1 1 auto;min-width:0;max-width:100%}.audio-actions>*{flex:1 1 0;white-space:nowrap;padding-inline:8px}.audio-track{gap:6px;padding:7px 8px}.audio-track .audio-row-play,.audio-track .audio-heart{width:40px;height:40px}.audio-versions .audio-track{padding-left:12px}.audio-track a{white-space:nowrap}.audio-track .audio-expand{display:flex;margin-left:0;padding-left:0}}
+.audio-track{cursor:pointer}
+.audio-track:hover{background:color-mix(in srgb,var(--panel),var(--pink) 5%)}
+.audio-track.is-current{background:color-mix(in srgb,var(--panel),var(--pink) 12%)}
+.audio-track .audio-artist,.audio-track .audio-date-link{display:inline-block;width:auto;height:auto;min-height:24px;padding:0;border:0;border-radius:4px;color:var(--muted);font-size:inherit;text-align:left}
+.audio-track .audio-artist{font-size:13px;display:block}
+.audio-track .audio-artist:hover,.audio-track .audio-date-link:hover{color:var(--pink);text-decoration:underline}
+.audio-track .audio-row-video{display:grid;place-items:center;flex:none;width:40px;height:40px;color:var(--muted);text-decoration:none;font-size:15px;border:1px solid var(--line);border-radius:10px}
+.audio-track .audio-row-video:hover{color:var(--pink);border-color:var(--pink)}
+.audio-actions #audio-play-all{flex:1}.audio-actions #audio-mix-all{flex:0 0 48px;font-size:24px;padding:0}
+#audio-status{font-size:12px;margin:4px 0 8px;color:var(--muted)}
+.audio-dock{grid-template-areas:"progress progress progress" "now transport extra" "error error error";gap:6px 20px;padding-top:4px}
+.audio-progress input{max-width:none;height:18px;margin:0;cursor:pointer}
+.audio-now a{font-size:13px;color:var(--pink);width:max-content;text-decoration:none}
+.audio-dock #audio-queue,.audio-dock #audio-mute{border:0;width:auto;min-width:36px;padding:0 7px;border-radius:8px;font-size:13px;white-space:nowrap}
+.audio-dock #audio-mute{font-size:19px}
+.audio-queue-list{position:absolute;bottom:calc(100% + 8px);right:0;width:min(420px,100%);max-height:min(45vh,400px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px #0005}
+.audio-queue-list .audio-queue-item{display:block;width:100%;height:auto;min-height:40px;padding:8px;text-align:left;border:0;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
+.audio-queue-item[aria-current=true]{background:color-mix(in srgb,var(--panel),var(--pink) 15%);color:var(--pink)}
+.audio-equalizer{display:flex;align-items:center;gap:3px;height:20px}.audio-equalizer i{display:block;width:3px;height:100%;background:currentColor;border-radius:2px;animation:audio-eq .7s ease-in-out infinite alternate;transform-origin:center}.audio-equalizer i:nth-child(2){animation-delay:-.4s}.audio-equalizer i:nth-child(3){animation-delay:-.2s}
+@keyframes audio-eq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.audio-equalizer i{animation:none}.audio-equalizer i:nth-child(2){transform:scaleY(.5)}}
+@media(max-width:800px){.audio-dock{grid-template-areas:"progress progress" "now extra" "transport transport" "error error";padding-top:4px;gap:5px}.audio-progress input{max-width:none}.audio-dock #audio-mute{display:none}.audio-dock #audio-queue{min-height:36px}.audio-page{padding-top:20px}.audio-searchbar{margin-top:10px}.audio-filters,.audio-actions{margin:4px 0 8px}}

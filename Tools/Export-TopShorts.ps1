@@ -48,6 +48,7 @@ if ($StatsOnly) {
             if ($null -ne $video.comment_count) { $row.comment_count = $video.comment_count }
             $row | Add-Member -NotePropertyName collected_at -NotePropertyValue (Get-Date).ToString('o') -Force
             $row.PSObject.Properties.Remove('views_catalog_date')
+            $row.PSObject.Properties.Remove('likes_catalog_date')
             $updated++
             Write-Host "    Views: $($row.views); likes: $($row.likes)"
         }
@@ -101,7 +102,7 @@ if ($FromCatalog) {
         $row.views = $item.views
         $row.views_catalog_date = $catalogDate
         $row.thumbnail = $item.thumbnail
-        if ($null -ne $item.likes) { $row.likes = $item.likes }
+        if ($null -ne $item.likes) { $row.likes = $item.likes; $row.likes_catalog_date = $catalogDate }
         [pscustomobject]$row
     })
     if ((Get-FileHash -LiteralPath $summaryPath).Hash -ne $initialHash) { throw 'Summary changed during update. No data written.' }

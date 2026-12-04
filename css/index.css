@@ -165,7 +165,8 @@
 .hero-stats .hero-platform-logo { display: block; width: 23px; height: 23px; flex: 0 0 23px; object-fit: contain; border-radius: 5px; }
 .hero-stats .hero-platform-value strong { white-space: nowrap; font-size: clamp(19px, 2.5vw, 28px); }
 .hero-stats .hero-platform-arrow { color: var(--gold); font-size: 15px; font-weight: 750; white-space: nowrap; }
-.hero-stats .hero-stat-icon { color: var(--gold); }
+.hero-stats .hero-stat-icon { color: #fff; padding: 3px; background: #d83a69; border-radius: 5px; }
+.hero-stats > a:nth-child(2) .hero-stat-icon { background: #167f78; }
 
 /* 3. Пара блоков «ТВ-эфир + Мои песни» */
 .home-feature-pair {
@@ -691,6 +692,9 @@ html.anim-ready:not([data-anim="off"]) .home-sign-card:active {
 .home-feature-pair #translations .shorts-active-meta {
   display: grid;
   gap: 8px;
+}
+@media (min-width: 741px) {
+  .home-feature-pair #translations .shorts-active-meta:has(.shorts-stat-likes) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 #translations .shorts-feature-label {

@@ -472,6 +472,20 @@
 .release-page .release-clock .countdown div { display: flex; align-items: baseline; gap: 3px; padding: 3px 6px; border: 0; background: transparent; }
 .release-page .release-clock .countdown strong { display: inline-block; font-size: 23px; line-height: 1; color: #ffe4a3; font-variant-numeric: tabular-nums; min-width: 2ch; }
 .release-page .release-clock .countdown small { font-size: 11px; }
+@media (min-width: 741px) {
+  .release-page .release-hero-actions { grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); }
+  .release-page .release-hero-actions .boosty-prerelease { grid-column: auto; margin: 0; }
+  .release-page .release-hero-actions:has(.boosty-prerelease[hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .release-page .release-hero-actions:has(#release-listen-snippet[hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .release-page[data-state="out"] .release-hero-actions,
+  .release-page .release-hero-actions:has(.boosty-prerelease[hidden]):has(#release-listen-snippet[hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .release-page #release-hero-status { font-size: clamp(16px, 1.6vw, 21px); }
+  .release-page .release-clock #countdown-label { font-size: 16px; }
+  .release-page .release-clock .countdown { gap: 12px; flex-wrap: wrap; }
+  .release-page .release-clock .countdown strong { font-size: clamp(27px, 3.2vw, 42px); }
+  .release-page .release-clock .countdown small { font-size: 14px; }
+  .release-page #presave-hero { width: min(100%, 340px); }
+}
 .release-page .snippet-card-new { border-color: var(--release-ruby-border); background: linear-gradient(145deg, color-mix(in srgb, var(--panel) 90%, var(--release-ruby)), var(--bg)); }
 .release-page .snippet-card-new .snippet-label { color: color-mix(in srgb, var(--release-rose) 55%, var(--text)); }
 

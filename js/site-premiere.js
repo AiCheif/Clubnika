@@ -14,6 +14,7 @@
       <h2></h2>
       <div class="premiere-remaining" hidden></div>
     </div>
+    <span class="premiere-details-hint" aria-hidden="true">Подробнее о премьере <span class="premiere-arrow">→</span></span>
     <a class="premiere-cta" hidden><span></span><span class="premiere-arrow" aria-hidden="true">↗</span></a>
   </div>
 </section>`);

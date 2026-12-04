@@ -29,6 +29,13 @@
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.setAttribute('aria-label', 'Ролик ' + item.author + ' — ' + item.platform);
+        if (item.platform === 'YouTube Shorts' && /^[\w-]{11}$/.test(item.id)) {
+          link.dataset.videoId = item.id;
+          link.dataset.videoType = 'short';
+          link.dataset.videoPlayer = 'always';
+          link.dataset.videoTitle = 'Ролик — ' + item.author;
+          link.dataset.videoMeta = item.platform;
+        }
         const image = document.createElement('img');
         image.src = thumb;
         image.alt = '';

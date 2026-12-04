@@ -99,14 +99,7 @@
 
 /* Верхняя панель остаётся на экране, кроме каталога песен на телефоне. */
 html.site-header-ready { scroll-padding-top: 80px; }
-.top[data-page] { position: sticky; top: 0; }
-.top[data-page]::before, .top[data-page]::after {
-  content: ""; position: absolute; left: 0; right: 0; height: 2px; pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--pink) 24%, var(--gold) 50%, var(--pink) 76%, transparent);
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--gold) 25%, transparent);
-}
-.top[data-page]::before { top: 0; }
-.top[data-page]::after { bottom: -1px; }
+.top[data-page] { position: sticky; top: 0; border-top: 0; border-bottom: 1px solid var(--gold); }
 .top .nav { position: relative; }
 .top .site-settings-trigger {
   display: inline-flex; align-items: center; justify-content: center; flex: none;

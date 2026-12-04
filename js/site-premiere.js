@@ -39,8 +39,8 @@
     const out=config.isReleaseOut();
     const presave=httpsUrl(release.presave);
     const listen=httpsUrl(release.listenUrl)||(release.platforms||[]).map(p=>httpsUrl(p?.url)).find(Boolean);
-    const href=out?(listen||presave):presave;
-    const label=out?(listen?'Слушать песню':'Страница релиза'):'❤️ Поддержать премьеру';
+    const href=out?(listen||presave):null;
+    const label=listen?'Слушать песню':'Страница релиза';
     card.dataset.releaseState=out?'out':'upcoming';
     date.hidden=out||!Number.isFinite(releaseDate);
     if(!date.hidden){
@@ -52,11 +52,9 @@
     }
     card.querySelector('.premiere-flag').textContent=out?'ПРЕМЬЕРА СОСТОЯЛАСЬ':'СКОРО ПРЕМЬЕРА';
     card.querySelector('.premiere-subtitle').textContent=out?'моя новая песня':'моей новой песни';
-    cta.hidden=!href;
+    cta.hidden=!out||!href;
     if(href){cta.href=href;cta.target='_blank';cta.rel='noopener noreferrer';cta.querySelector('span').textContent=label;}
     else cta.removeAttribute('href');
-    if(!out&&presave){cta.id='presave-hero';cta.dataset.analyticsReady='true';}
-    else{cta.removeAttribute('id');delete cta.dataset.analyticsReady;}
   }
   update();setInterval(update,30000);
 })();

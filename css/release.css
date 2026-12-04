@@ -61,10 +61,10 @@
 .release-page .presave-platforms[hidden] { display: none; }
 .release-page .presave-platforms .snippet-link { min-height: 44px; }
 .release-page .presave-platforms img { flex: 0 0 24px; object-fit: contain; border-radius: 5px; }
-.release-page .presave-platform-selector { margin-top: 8px; text-align: left; }
-.release-page .presave-platform-selector summary { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; font-weight: 650; color: var(--text); cursor: pointer; }
-.release-page .presave-platform-selector summary:hover { border-color: var(--gold); color: var(--gold); }
-.release-page .presave-platform-selector summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.release-page .presave-platforms.presave-icon-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.release-page .presave-platforms.presave-icon-row[hidden] { display: none; }
+.release-page .presave-icon-row .snippet-link { flex: 0 0 44px; width: 44px; height: 44px; justify-content: center; padding: 0; gap: 0; font-size: 0; }
+.release-page .presave-icon-row .snippet-link :is(img,svg) { width: 26px; height: 26px; flex: 0 0 26px; }
 .release-page .release-artist { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
 
 .release-page .release-disc {

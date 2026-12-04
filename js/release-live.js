@@ -125,7 +125,7 @@
   if (boostyPrerelease) $('boosty-prerelease-link').href = boostyPrerelease;
   const listen = httpsUrl(release.listenUrl) || platforms[0] || null;
   const presaveHero = $('presave-hero');
-  for (const id of ['presave-hero', 'presave-section', 'presave-hero-note', 'presave-platforms', 'presave-platform-selector', 'presave-thanks']) $(id).hidden = !presave;
+  for (const id of ['presave-hero', 'presave-section', 'presave-hero-note', 'presave-platforms', 'presave-thanks']) $(id).hidden = !presave;
   $('boosty-prerelease').hidden = !boostyPrerelease;
   $('platform-section').hidden = !hasPlatformButtons;
   if (presave) {

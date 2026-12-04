@@ -164,6 +164,7 @@
 .hero-stats .hero-platform-value { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .hero-stats .hero-platform-logo { display: block; width: 23px; height: 23px; flex: 0 0 23px; object-fit: contain; border-radius: 5px; }
 .hero-stats .hero-platform-value strong { white-space: nowrap; font-size: clamp(19px, 2.5vw, 28px); }
+.hero-stats .hero-platform-arrow { color: var(--gold); font-weight: 750; white-space: nowrap; }
 
 /* 3. Пара блоков «ТВ-эфир + Мои песни» */
 .home-feature-pair {

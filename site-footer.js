@@ -25,7 +25,6 @@
   script.insertAdjacentHTML('beforebegin', `
     <footer class="wrap">
       <div class="footer-info">
-        <span class="footer-brand" aria-hidden="true">🍓</span>
         <span class="footer-desktop-caption"><strong>Ника Моисеева</strong><span>С любовью к музыке</span></span>
         <div class="footer-actions">
           <button type="button" class="footer-share-btn" id="footer-feedback-btn" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/><path d="M9 10h7m-7 4h4"/></svg><span>Обратная связь</span></button>

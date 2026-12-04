@@ -227,6 +227,7 @@
     if (el.classList.contains('is-revealed')) return;
     const extraDelay = el.hasAttribute('data-stagger') ? prepareStagger(el) : 0;
     el.classList.add('is-revealed');
+    el.classList.remove('is-reveal-pending');
     settleElement(el, extraDelay);
   }
 
@@ -242,7 +243,7 @@
       const autoCandidates = document.querySelectorAll(
         'main > section, main > .site-platforms, main > .site-live-panel, main > .site-platform-pair'
       );
-      const foldLimit = window.innerHeight * 0.72;
+      const foldLimit = window.innerHeight;
 
       autoCandidates.forEach(sec => {
         if (
@@ -266,6 +267,7 @@
         return;
       }
 
+      revealObserver?.disconnect();
       revealObserver = new IntersectionObserver(entries => {
         let batchIndex = 0;
         for (const entry of entries) {
@@ -284,7 +286,14 @@
       });
 
       for (const el of targets) {
-        revealObserver.observe(el);
+        if (el.classList.contains('is-revealed')) continue;
+        if (el.getBoundingClientRect().top <= window.innerHeight) {
+          el.classList.add('is-revealed', 'is-settled');
+          el.classList.remove('is-reveal-pending');
+        } else {
+          el.classList.add('is-reveal-pending');
+          revealObserver.observe(el);
+        }
       }
 
       // Страховочный таймер: ни один элемент не останется скрытым

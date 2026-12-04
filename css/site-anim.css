@@ -17,8 +17,9 @@
 /* --------------------------------------------------------------------------
    1. Плавные переходы между страницами (MPA View Transitions)
    -------------------------------------------------------------------------- */
+/* Theme switching keeps its explicit View Transition; page navigation renders directly. */
 @view-transition {
-  navigation: auto;
+  navigation: none;
 }
 
 ::view-transition-old(root),
@@ -51,7 +52,7 @@
    2. Появление блоков при скролле ([data-reveal]) и каскад ([data-stagger])
    По умолчанию элементы видимы; скрытие включается только при html.anim-ready
    -------------------------------------------------------------------------- */
-html.anim-ready:not([data-anim="off"]) [data-reveal]:not(.is-revealed):not(.is-settled) {
+html.anim-ready:not([data-anim="off"]) [data-reveal].is-reveal-pending:not(.is-revealed):not(.is-settled) {
   opacity: 0;
   transform: translateY(14px);
 }
@@ -72,7 +73,7 @@ html.anim-ready:not([data-anim="off"]) [data-reveal].is-revealed:not(.is-settled
 }
 
 /* Каскадное появление дочерних элементов (чипы песен, карточки) */
-html.anim-ready:not([data-anim="off"]) [data-stagger]:not(.is-revealed) > * {
+html.anim-ready:not([data-anim="off"]) [data-stagger].is-reveal-pending:not(.is-revealed) > * {
   opacity: 0;
   transform: translateY(10px);
 }

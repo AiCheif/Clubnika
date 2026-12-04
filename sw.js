@@ -1,5 +1,5 @@
 try{importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js')}catch(error){console.warn('OneSignal SDK unavailable:',error)}
-const CACHE='nika-catalog-pwa-v216';
+const CACHE='nika-catalog-pwa-v217';
 const BASE=new URL('./',self.location.href);
 const CORE=['./','./index.html','./songs.html','./originals.html','./originals.css','./originals.js','./about.html','./support.html','./release.html','./release-achievements.css','./release-achievements.js?v=2','./signs.html','./Nika-Catalog.html','./videos.html','./shorts.html','./data/shorts-data.js?v=7','./shorts.js?v=12','./remixes.html','./remixes.js?v=8','./remix-metrics.js?v=1','./remixes/projects.json','./news.html','./css/news.css?v=1','./js/news.js?v=1','./news-posts.json','./remixes/authors.json','./floating-menu.json','./site-nav.css','./site-common.css','./site-themes.css','./site-fonts.css','./css/site-anim.css?v=1','./fonts/cormorant-italic-cyrillic-ext.woff2','./fonts/cormorant-italic-cyrillic.woff2','./fonts/cormorant-italic-vietnamese.woff2','./fonts/cormorant-italic-latin-ext.woff2','./fonts/cormorant-italic-latin.woff2','./fonts/cormorant-normal-cyrillic-ext.woff2','./fonts/cormorant-normal-cyrillic.woff2','./fonts/cormorant-normal-vietnamese.woff2','./fonts/cormorant-normal-latin-ext.woff2','./fonts/cormorant-normal-latin.woff2','./fonts/manrope-normal-cyrillic-ext.woff2','./fonts/manrope-normal-cyrillic.woff2','./fonts/manrope-normal-greek.woff2','./fonts/manrope-normal-vietnamese.woff2','./fonts/manrope-normal-latin-ext.woff2','./fonts/manrope-normal-latin.woff2','./site-config.js','./site-original-songs.js','./site-tv-card.js','./tv-preview.png','./site-live-panel.js','./site-analytics.js','./site-header.js','./mascot.js','./site-footer.js','./site-settings.js','./viewer-comments.js','./site-viewer-quotes.js','./js/site-anim.js?v=1','./manifest.webmanifest','./logo-ruby.png','./icon-180.png','./icon-192.png','./icon-512.png','./icon-maskable.png'];
 const APP_PAGES=new Set(['./','./index.html','./songs.html','./originals.html','./about.html','./support.html','./release.html','./signs.html','./Nika-Catalog.html','./videos.html','./shorts.html','./remixes.html','./news.html'].map(p=>new URL(p,BASE).pathname));
@@ -68,6 +68,7 @@ CORE.push('./css/release.css?v=64');
 CORE.push('./css/release.css?v=65','./js/release-live.js?v=26','./css/site-common.css?v=12','./site-footer.js?v=4');
 CORE.push('./css/release.css?v=66');
 CORE.push('./css/release.css?v=67');
+CORE.push('./css/release.css?v=68');
 CORE.push('./css/release.css?v=54','./js/release-live.js?v=19');
 CORE.push('./css/release.css?v=55','./css/site-common.css?v=11');
 CORE.push('./css/release.css?v=56','./js/release-live.js?v=20');

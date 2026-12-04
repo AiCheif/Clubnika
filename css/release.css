@@ -291,14 +291,19 @@
 .release-page .fan-curated-clip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 740px) {
   .release-page .fan-curated-track {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 38%);
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4px;
   }
-  .release-page .fan-curated-clip { scroll-snap-align: start; scroll-margin-inline: 4px; }
+  .release-page .fan-curated-clip {
+    flex: 0 0 38%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
 }
 
 .release-page .fan-grid {

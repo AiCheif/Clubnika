@@ -9,6 +9,7 @@
   gap: 16px;
 }
 .top .nav.wrap { width: min(1120px, calc(100% - 40px)); }
+.top[data-page] .nav { min-height: 54px; padding-block: 0; }
 
 .top .site-nav {
   gap: 4px;
@@ -92,9 +93,10 @@
 .top .site-nav-premiere > span { display: inline-flex; align-items: center; gap: 5px; }
 .top .site-nav-overflow .site-nav-premiere .nav-icon { display: none; }
 @media (max-width: 740px) {
+  .top[data-page] .nav { min-height: 48px; }
   .top .nav.wrap { width: calc(100% - 24px); gap: 8px; }
-  .top .site-menu > summary { width: 44px; height: 44px; min-height: 44px; }
-  .top .site-nav-primary a, .top .site-nav-primary a:first-child { padding: 7px 6px; font-size: 12px; min-height: 44px; }
+  .top .site-menu > summary { width: 38px; height: 38px; min-height: 38px; }
+  .top .site-nav-primary a, .top .site-nav-primary a:first-child { padding: 4px 6px; font-size: 12px; min-height: 38px; }
 }
 
 /* Верхняя панель остаётся на экране, кроме каталога песен на телефоне. */

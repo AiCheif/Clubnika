@@ -130,9 +130,11 @@
   $('platform-section').hidden = !hasPlatformButtons;
   if (presave) {
     presaveHero.href = presave;
+    $('presave-inline-link').href = presave;
     enableLink('presave-link', 'presave-note', presave, '❤️ Поддержать премьеру ↗', 'Выберите музыкальную площадку и нажмите «Пресейв».');
   } else {
     presaveHero.removeAttribute('href');
+    $('presave-inline-link').removeAttribute('href');
     $('presave-link').removeAttribute('href');
   }
   if (!enableLink('tiktok-sound', 'tiktok-note', release.tiktokSound, 'Создать клип в TikTok', 'Откройте официальный звук и выберите создание видео.')) {

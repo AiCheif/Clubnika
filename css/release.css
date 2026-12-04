@@ -433,7 +433,13 @@
   background: var(--pink);
   border-color: var(--pink);
   box-shadow: 0 3px 14px color-mix(in srgb, var(--pink) 20%, transparent);
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 750;
+  padding: 8px 12px;
 }
+.release-page #presave-link .presave-bookmark { flex: 0 0 19px; color: currentColor; }
 .release-page .release-copy .actions { margin-top: 8px; }
 .release-page #presave-hero { display: flex; flex-direction: row; width: 100%; gap: 8px; background: var(--pink); color: var(--accent-ink); font-size: 14px; font-weight: 750; border-color: var(--pink); box-shadow: 0 3px 14px color-mix(in srgb, var(--pink) 20%, transparent); margin-top: 8px; padding: 8px 12px; }
 .release-page #presave-hero .presave-bookmark { color: currentColor; flex: 0 0 19px; }
@@ -515,9 +521,9 @@
   .release-page .release-intro .release-clock { gap: 3px 4px; text-align: left; }
   .release-page #release-hero-status { font-size: 10px; letter-spacing: 1px; }
   .release-page .release-clock #release-date { flex-basis: 100%; text-align: left; }
-  .release-page .release-clock .countdown { gap: 2px; flex-wrap: wrap; }
-  .release-page .release-clock .countdown div { padding: 2px 1px; gap: 2px; }
-  .release-page .release-clock .countdown strong { font-size: clamp(16px, 4vw, 21px); }
+  .release-page .release-clock .countdown { gap: 1px; flex-wrap: wrap; }
+  .release-page .release-clock .countdown div { padding: 2px 0; gap: 1px; }
+  .release-page .release-clock .countdown strong { font-size: clamp(17px, 4.9vw, 23px); }
   .release-page .release-art { width: 100%; max-width: 112px; margin: auto; align-self: center; }
   .release-page #release-title { text-align: left; font-size: clamp(30px, 9.5vw, 54px); letter-spacing: -0.5px; margin: 0 0 8px; }
   .release-page #release-description { text-align: left; font-size: 13px; line-height: 1.4; margin-top: 0; }

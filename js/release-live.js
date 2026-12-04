@@ -71,7 +71,7 @@
     if (!url) return false;
     const a = $(id);
     a.href = url;
-    a.textContent = label;
+    (a.querySelector('[data-link-label]') || a).textContent = label;
     a.classList.add('gold');
     a.dataset.analyticsReady = 'true';
     $(note).textContent = message;

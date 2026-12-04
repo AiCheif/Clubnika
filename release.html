@@ -76,11 +76,11 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 
 <link rel="stylesheet" href="css/site-nav.css?v=16">
 <link rel="stylesheet" href="css/site-themes.css">
-<link rel="stylesheet" href="css/site-common.css?v=11">
+<link rel="stylesheet" href="css/site-common.css?v=12">
 <link rel="stylesheet" href="css/site-anim.css?v=3">
 <script src="js/site-anim.js?v=5" defer></script>
 <link rel="stylesheet" href="css/release-achievements.css?v=3">
-<link rel="stylesheet" href="css/release.css?v=64">
+<link rel="stylesheet" href="css/release.css?v=65">
 <link rel="stylesheet" href="css/site-video-player.css?v=1">
 <link rel="stylesheet" href="css/release-live.css?v=5">
 
@@ -120,7 +120,6 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <section class="section release-actions" aria-labelledby="release-status">
   <div class="eyebrow" id="release-status">ПРЕСЕЙВЫ</div>
   <h2 id="presave-heading" data-only="upcoming">Сохраните песню заранее</h2>
-  <p class="release-listen-note" id="presave-thanks" data-only="upcoming">Чтобы не пропустить выход моей новой песни, перейдите на <a id="presave-inline-link" href="https://band.link/dcUeW" target="_blank" rel="noopener noreferrer">band.link <span aria-hidden="true">↗</span></a> и нажмите кнопку «Пресейв» на любимых музыкальных площадках.</p>
     <div class="presave-platforms presave-icon-row" id="presave-platforms" data-only="upcoming" aria-label="Пресейв на музыкальных площадках">
       <a class="snippet-link" title="Яндекс Музыка" href="https://band.link/save-presave?type=yandex&amp;bandlink_id=undefined&amp;bandlink_hash=dcUeW&amp;upc=4660285199996&amp;redirectUrl=https://band.link/dcUeW" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=music.yandex.ru&amp;sz=64" alt="" width="24" height="24" loading="lazy">Яндекс Музыка</a>
       <a class="snippet-link" title="КИОН Музыка" href="https://band.link/save-presave?type=mts&amp;bandlink_id=undefined&amp;bandlink_hash=dcUeW&amp;upc=4660285199996&amp;redirectUrl=https%3A%2F%2Fband.link%2FdcUeW" target="_blank" rel="noopener noreferrer"><img src="https://www.google.com/s2/favicons?domain=music.mts.ru&amp;sz=64" alt="" width="24" height="24" loading="lazy">КИОН Музыка</a>
@@ -130,7 +129,8 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
     </div>
   <div class="release-copy">
     <p id="release-description" data-only="out">Очень жду, когда вы услышите «Окаянную»! 🍓</p>
-    <a class="button" id="presave-hero" data-only="upcoming" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true"><svg class="presave-bookmark" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/><path d="M12 7v6m-3-3h6"/></svg><span id="presave-hero-note">Сохранить на band.link</span><span aria-hidden="true">↗</span></a>
+    <p class="release-listen-note" id="presave-thanks" data-only="upcoming">Чтобы не пропустить выход моей новой песни, перейдите на <a id="presave-inline-link" href="https://band.link/dcUeW" target="_blank" rel="noopener noreferrer">band.link <span aria-hidden="true">↗</span></a> и нажмите кнопку «Пресейв» на любимых музыкальных площадках.</p>
+    <a class="button" id="presave-hero" data-only="upcoming" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true"><svg class="presave-bookmark" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/><path d="M12 7v6m-3-3h6"/></svg><span id="presave-hero-note">Сохранить (band.link)</span><span aria-hidden="true">↗</span></a>
     <div id="platform-section" data-only="out" hidden><p class="release-listen-note">Слушайте на любимой музыкальной площадке</p><div class="presave-platforms" id="platform-links" aria-label="Слушать песню на музыкальных площадках"></div></div>
     <div class="actions" data-only="out"><a class="button gold" id="listen-hero" data-only="out" target="_blank" rel="noopener noreferrer" hidden>Слушать песню ↗</a></div>
     <p class="release-listen-note" id="release-listen-note" data-only="out" role="status" hidden></p>
@@ -176,13 +176,13 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
     <img id="presave-reminder-cover" src="img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg" width="72" height="72" alt="" loading="lazy">
     <div class="presave-copy"><h2>Встретим премьеру вместе!</h2></div>
   </div>
-  <p class="presave-reminder-message">Спасибо, что ждёте мою новую песню! Буду рада, если вы сохраните её и разделите со мной этот особенный день. До встречи на премьере! 🙏</p>
-  <div class="presave-action"><a class="button gold" id="presave-link" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true">Сделать пресейв ↗</a><p class="fan-note" id="presave-note">Выберите любимую музыкальную площадку.</p></div>
+  <p class="presave-reminder-message">Пресейвы помогают моей песне стать заметнее на музыкальных площадках в первые дни после выхода. Спасибо каждому, кто сохраняет «Окаянную» заранее и поддерживает моё творчество! 🙏</p>
+  <div class="presave-action"><a class="button gold" id="presave-link" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true"><svg class="presave-bookmark" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/><path d="M12 7v6m-3-3h6"/></svg><span data-link-label>Сделать пресейв ↗</span></a><p class="fan-note" id="presave-note">Выберите любимую музыкальную площадку.</p></div>
 </section>
 </main>
-<script src="site-footer.js?v=3" data-hide-platforms></script>
+<script src="site-footer.js?v=4" data-hide-platforms></script>
 <script src="js/site-video-player.js?v=1" defer></script>
-<script src="js/release-live.js?v=25" defer></script>
+<script src="js/release-live.js?v=26" defer></script>
 <script src="release-achievements.js?v=8"></script>
 <script src="js/release-motion.js?v=2" defer></script>
 </body></html>

@@ -26,6 +26,7 @@
     <footer class="wrap">
       <div class="footer-info">
         <span class="footer-brand" aria-hidden="true">🍓</span>
+        <span class="footer-desktop-caption"><strong>Ника Моисеева</strong><span>С любовью к музыке</span></span>
         <div class="footer-actions">
           <button type="button" class="footer-share-btn" id="footer-share-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg><span>Поделиться</span></button>
         </div>

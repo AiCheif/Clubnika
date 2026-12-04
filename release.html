@@ -80,7 +80,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-anim.css?v=3">
 <script src="js/site-anim.js?v=5" defer></script>
 <link rel="stylesheet" href="css/release-achievements.css?v=3">
-<link rel="stylesheet" href="css/release.css?v=68">
+<link rel="stylesheet" href="css/release.css?v=69">
 <link rel="stylesheet" href="css/site-video-player.css?v=1">
 <link rel="stylesheet" href="css/release-live.css?v=5">
 
@@ -147,7 +147,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       <div class="snippet-copy"><span class="snippet-label">НОВИНКА</span><h3>Новый сниппет</h3><div class="snippet-platforms">
         <a class="snippet-link" data-snippet="youtubeNew" href="https://www.youtube.com/shorts/CehR7wqdMgI" target="_blank" rel="noopener"><span class="snippet-icon snippet-youtube" aria-hidden="true">▶</span><span>YouTube Shorts</span><span class="snippet-arrow" aria-hidden="true">↗</span></a>
         <a class="snippet-link" data-snippet="vkNew" href="https://vk.ru/clip-211665841_456240307?c=1" target="_blank" rel="noopener"><span class="snippet-icon snippet-vk" aria-hidden="true">ВК</span><span>VK Клипы</span><span class="snippet-arrow" aria-hidden="true">↗</span></a>
-        <a class="snippet-link" data-snippet="tiktokNew" href="https://vt.tiktok.com/ZSsXh7M8N/" target="_blank" rel="noopener"><span class="snippet-icon snippet-tiktok" aria-hidden="true">♫</span><span>TikTok</span><span class="snippet-arrow" aria-hidden="true">↗</span></a>
+        <a hidden class="snippet-link" data-snippet="tiktokNew" href="https://vt.tiktok.com/ZSsXh7M8N/" target="_blank" rel="noopener"><span class="snippet-icon snippet-tiktok" aria-hidden="true">♫</span><span>TikTok</span><span class="snippet-arrow" aria-hidden="true">↗</span></a>
       </div></div>
     </article>
     <article class="snippet-card">
@@ -155,7 +155,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       <div class="snippet-copy"><span class="snippet-label">ПЕРВОЕ ЗНАКОМСТВО</span><h3>Первый сниппет</h3><div class="snippet-platforms">
         <a class="snippet-link" data-snippet="youtube" href="https://youtube.com/shorts/4_LbOZCFSVM" target="_blank" rel="noopener"><span class="snippet-icon snippet-youtube" aria-hidden="true">▶</span><span>YouTube Shorts</span><span class="snippet-arrow" aria-hidden="true">↗</span></a>
         <a class="snippet-link" data-snippet="vk" href="https://vk.ru/clip-211665841_456240296?c=1" target="_blank" rel="noopener"><span class="snippet-icon snippet-vk" aria-hidden="true">ВК</span><span>VK Клипы</span><span class="snippet-arrow" aria-hidden="true">↗</span></a>
-        <a class="snippet-link" data-snippet="tiktok" href="https://vt.tiktok.com/ZSsDpAdUt/" target="_blank" rel="noopener"><span class="snippet-icon snippet-tiktok" aria-hidden="true">♫</span><span>TikTok</span><span class="snippet-arrow" aria-hidden="true">↗</span></a>
+        <a hidden class="snippet-link" data-snippet="tiktok" href="https://vt.tiktok.com/ZSsDpAdUt/" target="_blank" rel="noopener"><span class="snippet-icon snippet-tiktok" aria-hidden="true">♫</span><span>TikTok</span><span class="snippet-arrow" aria-hidden="true">↗</span></a>
       </div></div>
     </article>
   </div>
@@ -166,7 +166,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <div class="fan-grid">
   <article class="fan-card"><h3><span class="snippet-icon snippet-vk" aria-hidden="true">ВК</span> VK Клипы</h3><a class="button" id="vk-sound" href="https://vk.ru/clip-211665841_456240307?c=1" target="_blank" rel="noopener noreferrer">Открыть сниппет ↗</a><p class="fan-note" id="vk-note">Попробуйте использовать звук клипа.</p><details class="fan-details" data-challenge-platform="vk"><summary>Как снять ролик</summary><ol><li>Откройте клип в приложении ВКонтакте.</li><li>Нажмите на звук и выберите создание клипа, если доступно.</li><li>Добавьте своё видео и хештег.</li></ol></details></article>
   <article class="fan-card"><h3><span class="snippet-icon snippet-youtube" aria-hidden="true">▶</span> YouTube Shorts</h3><a class="button" id="youtube-sound" href="https://www.youtube.com/shorts/CehR7wqdMgI" target="_blank" rel="noopener noreferrer">Открыть сниппет ↗</a><p class="fan-note" id="youtube-note">Попробуйте функцию «Ремикс».</p><details class="fan-details" data-challenge-platform="youtube"><summary>Как снять ролик</summary><ol><li>Откройте Shorts в приложении YouTube.</li><li>Выберите «Ремикс» или значок звука, если доступно.</li><li>Добавьте своё видео и хештег.</li></ol></details></article>
-  <article class="fan-card"><h3><span class="snippet-icon snippet-tiktok" aria-hidden="true">♫</span> TikTok</h3><a class="button" id="tiktok-sound" href="https://vt.tiktok.com/ZSsXh7M8N/" target="_blank" rel="noopener noreferrer">Открыть сниппет ↗</a><p class="fan-note" id="tiktok-note">Попробуйте использовать звук ролика.</p><details class="fan-details" data-challenge-platform="tiktok"><summary>Как снять ролик</summary><ol><li>Откройте ролик в TikTok.</li><li>Нажмите на значок звука и выберите «Использовать звук», если доступно.</li><li>Добавьте своё видео и хештег.</li></ol></details></article>
+  <article hidden class="fan-card"><h3><span class="snippet-icon snippet-tiktok" aria-hidden="true">♫</span> TikTok</h3><a class="button" id="tiktok-sound" href="https://vt.tiktok.com/ZSsXh7M8N/" target="_blank" rel="noopener noreferrer">Открыть сниппет ↗</a><p class="fan-note" id="tiktok-note">Попробуйте использовать звук ролика.</p><details class="fan-details" data-challenge-platform="tiktok"><summary>Как снять ролик</summary><ol><li>Откройте ролик в TikTok.</li><li>Нажмите на значок звука и выберите «Использовать звук», если доступно.</li><li>Добавьте своё видео и хештег.</li></ol></details></article>
 </div>
 <div class="fan-curated" aria-labelledby="fan-curated-title">
   <h3 id="fan-curated-title">Вдохновитесь работами наших клубничек 🍓</h3>
@@ -180,7 +180,6 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   </div>
   <p>А каким будет ваш ролик? Не бойтесь экспериментировать!</p>
 </div>
-<details class="fan-details fan-ideas"><summary>Обложка для вашего ролика</summary><p>Готовая вертикальная картинка для начала или финала клипа (9:16).</p><div class="actions"><a class="button" href="img/okayannaya-fan-cover-9x16.jpg" download>Скачать обложку 1080 × 1920</a><a class="button" href="img/okayannaya-fan-cover-9x16.jpg" target="_blank" rel="noopener">Посмотреть обложку ↗</a></div></details>
 <details class="fan-details fan-ideas"><summary>Что можно снять?</summary><div class="ideas"><span>🌿 Красивые виды природы</span><span>🐾 Домашние любимцы</span><span>❤️ Семейные моменты</span><span>💃 Танец</span><span>🏙 Любимый город</span><span>📷 История в фотографиях</span><span>✨ Ваши эмоции</span></div><p>Не нужен профессиональный монтаж. Главное — ваше настроение и фантазия!</p></details><p>Поделитесь ссылкой на ролик с нами — будем рады увидеть ваши работы.</p><div class="actions"><a class="button" href="https://t.me/nikamoiseeva" target="_blank" rel="noopener noreferrer">Сообщество в Telegram</a><a class="button" href="https://vk.ru/nikamoiseevaa" target="_blank" rel="noopener noreferrer">Сообщество ВКонтакте</a></div></section>
 <section class="section presave" id="presave-section" data-only="upcoming">
   <div class="eyebrow presave-reminder-eyebrow">СПАСИБО ЗА ПОДДЕРЖКУ</div>

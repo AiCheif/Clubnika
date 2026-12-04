@@ -94,9 +94,29 @@
     if(title.textContent!==text){title.textContent=text;scheduleLayout();}
   };
   updatePremiereMenu();setInterval(updatePremiereMenu,30000);
-  addEventListener('resize',scheduleLayout);
+  // Mobile browser chrome changes viewport height while scrolling. Only
+  // horizontal changes require moving navigation links between menus.
+  let viewportWidth=document.documentElement.clientWidth;
+  addEventListener('resize',()=>{
+    const width=document.documentElement.clientWidth;
+    if(width===viewportWidth)return;
+    viewportWidth=width;
+    scheduleLayout();
+  });
   phone.addEventListener?.('change',scheduleLayout);
-  if('ResizeObserver' in window){const observer=new ResizeObserver(scheduleLayout);observer.observe(header.querySelector('.nav'));observer.observe(header.querySelector('.brandarea'));}
+  if('ResizeObserver' in window){
+    const widths=new WeakMap();
+    const observer=new ResizeObserver(entries=>{
+      let changed=false;
+      for(const entry of entries){
+        const width=entry.contentRect.width;
+        if(widths.get(entry.target)!==width){widths.set(entry.target,width);changed=true;}
+      }
+      if(changed)scheduleLayout();
+    });
+    observer.observe(header.querySelector('.nav'));
+    observer.observe(header.querySelector('.brandarea'));
+  }
   document.fonts?.ready.then(scheduleLayout);
   document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;if(!settings.hidden&&!settings.contains(e.target)&&!gear.contains(e.target))setSettingsOpen(false);});
   document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!settings.hidden){setSettingsOpen(false);settingsFocus().focus();}else if(menu.open){menu.open=false;summary.focus();}});

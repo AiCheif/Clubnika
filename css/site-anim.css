@@ -132,8 +132,15 @@ html.anim-ready:not([data-anim="off"]) :is(
 
 /* Подсветка карточки, оказавшейся в центре экрана на сенсорных устройствах */
 @media (hover: none) {
+  /* Keep scroll anchors stationary during mobile reveal animations. */
+  html.anim-ready:not([data-anim="off"]) [data-reveal].is-reveal-pending:not(.is-revealed):not(.is-settled),
+  html.anim-ready:not([data-anim="off"]) [data-reveal].is-revealed:not(.is-settled),
+  html.anim-ready:not([data-anim="off"]) [data-stagger].is-reveal-pending:not(.is-revealed) > *,
+  html.anim-ready:not([data-anim="off"]) [data-stagger].is-revealed > * {
+    transform: none;
+  }
   html.anim-ready:not([data-anim="off"]) [data-spotlight].is-spotlight {
-    transform: translateY(-2px);
+    transform: none;
     border-color: color-mix(in srgb, var(--gold) 78%, var(--line));
     box-shadow:
       0 12px 26px rgba(0, 0, 0, 0.34),

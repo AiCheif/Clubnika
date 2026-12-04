@@ -255,6 +255,52 @@
 .release-page .fan-details ol { margin-top: 12px; }
 .release-page .fan-ideas { margin: 16px 0; padding: 0 14px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
 
+.release-page .fan-examples { margin: 24px 0 16px; min-width: 0; }
+.release-page .fan-examples h3 { margin: 0 0 12px; }
+.release-page .fan-examples p { margin: 10px 0 0; color: var(--muted); }
+.release-page .fan-examples-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding: 4px;
+}
+.release-page .fan-example {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.release-page .fan-example img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.release-page .fan-example::after {
+  content: "▶";
+  position: absolute;
+  inset: auto auto 10px 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 27px;
+  border-radius: 8px;
+  background: #d90026;
+  color: #fff;
+  font-size: 15px;
+}
+.release-page .fan-example:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 740px) {
+  .release-page .fan-examples-track {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 38%);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+  .release-page .fan-example { scroll-snap-align: start; scroll-margin-inline: 4px; }
+}
+
 .release-page .fan-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

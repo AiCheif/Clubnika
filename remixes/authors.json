@@ -145,6 +145,20 @@
                         "channelIds":  [
                                            "UCn9a0g28qWeDH0jUTOaYUTA"
                                        ]
+                    },
+                    {
+                        "name":  "Денис Хаязов+в",
+                        "primaryChannelId":  "UChEx_u7IICWOgqjAuR4gFUg",
+                        "channelIds":  [
+                                           "UChEx_u7IICWOgqjAuR4gFUg"
+                                       ]
+                    },
+                    {
+                        "name":  "Максим Авдошин",
+                        "primaryChannelId":  "UC0MstVtiKbM1bt4BnOG5Hnw",
+                        "channelIds":  [
+                                           "UC0MstVtiKbM1bt4BnOG5Hnw"
+                                       ]
                     }
                 ],
     "channels":  [
@@ -152,6 +166,11 @@
                          "channelId":  "UC_7H4jMMoa2tDFNhvg8sBtQ",
                          "name":  "Igasugust kanalil smorodin130 Music",
                          "avatar":  "https://yt3.ggpht.com/a441-s4JvFdI3-AVvh3lHkemRzi2ghcYuSstOfCEv7STvS7mr-sO7OT6G50VwM1JQCjR9A9QgA=s88-c-k-c0x00ffffff-no-rj"
+                     },
+                     {
+                         "channelId":  "UC0MstVtiKbM1bt4BnOG5Hnw",
+                         "name":  "Максим Авдошин",
+                         "avatar":  "https://yt3.ggpht.com/43m7VDRA4VC1qrDuC99KDMiO49ioBWeQHUYm8FFuj4-3QnQem_oICbsNHUvsfyniDPzu1LMt4Q=s88-c-k-c0x00ffffff-no-rj"
                      },
                      {
                          "channelId":  "UC8zQowCy_ORTgHiAQFs_Ubg",
@@ -192,6 +211,11 @@
                          "channelId":  "UCh4JEUDwGaAPeilfqgAA-NQ",
                          "name":  "julia@21",
                          "avatar":  "https://yt3.ggpht.com/oh71bgYuZvXxWRYznNOkzxSr_6sdNVPau1nmmW6BPF9tiShPzjiL9IotRV43XsgHMkd8G2LveQ=s88-c-k-c0x00ffffff-no-rj"
+                     },
+                     {
+                         "channelId":  "UChEx_u7IICWOgqjAuR4gFUg",
+                         "name":  "Денис Хаязов+в",
+                         "avatar":  "https://yt3.ggpht.com/SL-FtI0vXAq0udGFAKiJEW9O5sEia4PVaQkGoV2D0acvM9WQPKAhwlHPv6ABLPADT4gcbmfc9qg=s88-c-k-c0x00ffffff-no-rj"
                      },
                      {
                          "channelId":  "UCHSGOVGVfRvOczx11qzZ5Tw",

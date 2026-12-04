@@ -1367,7 +1367,7 @@ footer.wrap {
 }
 footer.wrap:has(.footer-info) { padding: 0; }
 .footer-info { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 8px; width: 100%; }
-.footer-info .footer-brand { font-size: 24px; line-height: 1; flex: none; }
+.footer-info .footer-brand { font-size: 17px; line-height: 1; flex: none; }
 .footer-actions { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 6px; min-width: 0; }
 .footer-share-btn {
   appearance: none;
@@ -1391,7 +1391,7 @@ footer.wrap:has(.footer-info) { padding: 0; }
 .footer-share-btn[hidden] { display: none; }
 @media (max-width: 480px) {
   .footer-info { gap: 4px; }
-  .footer-info .footer-brand { font-size: 20px; }
+  .footer-info .footer-brand { font-size: 15px; }
   .footer-actions { gap: 4px; }
   .footer-actions .footer-share-btn { font-size: 11px; gap: 4px; padding: 3px 6px; white-space: nowrap; }
   .footer-actions .footer-share-btn svg { width: 14px; height: 14px; }

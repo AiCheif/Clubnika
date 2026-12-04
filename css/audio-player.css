@@ -177,3 +177,14 @@ body.audio-playing{padding-bottom:calc(138px + env(safe-area-inset-bottom))}
   .audio-dock.is-expanded .audio-queue-list{position:absolute;bottom:0;right:0;width:100%;max-height:70dvh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}
 }
 @media(max-width:350px){.audio-dock.is-expanded{padding-inline:10px}.audio-dock.is-expanded .audio-transport{gap:4px}}
+.audio-track .audio-row-menu{width:34px;height:40px;font-size:24px;border:0;color:var(--muted)}
+.audio-track-menu{width:min(340px,calc(100% - 28px));max-width:100%;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text)}
+.audio-track-menu[open]{display:grid;gap:8px}.audio-track-menu::backdrop{background:#0008}.audio-track-menu h2{font-size:20px;line-height:1.2;margin:0 0 8px;overflow-wrap:anywhere}.audio-track-menu button{border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);padding:12px;text-align:left;cursor:pointer}
+.audio-notice{position:fixed;z-index:1100;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - 24px);padding:10px 16px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;box-shadow:0 4px 18px #0005;text-align:center}
+.audio-queue-row{display:flex;align-items:center;gap:2px}.audio-queue-row .audio-queue-item{flex:1;min-width:0;width:auto}.audio-queue-row button:not(.audio-queue-item){width:30px;height:36px;border-radius:8px}.audio-queue-row button:disabled{opacity:.25;cursor:default}
+.audio-buffering .audio-track.is-current .audio-row-play>*{visibility:hidden}.audio-buffering .audio-track.is-current .audio-row-play::after{content:"";position:absolute;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:audio-spin .8s linear infinite}@keyframes audio-spin{to{transform:rotate(360deg)}}
+.audio-dock #audio-share{width:36px;height:36px;font-size:20px}
+.audio-versions-head #audio-versions-play{width:auto;height:auto;border-radius:10px;font-size:13px;line-height:1.4;padding:9px 12px;margin-top:12px;background:var(--pink);color:var(--accent-ink);border-color:var(--pink)}
+.audio-queue-head #audio-queue-duration{margin-top:5px;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.audio-track-menu{margin:auto auto 0;width:100%;border-radius:16px 16px 0 0;padding-bottom:max(16px,env(safe-area-inset-bottom))}.audio-track .audio-row-menu{width:30px}.audio-dock.is-expanded .audio-cover-button{touch-action:pan-y}}
+@media(prefers-reduced-motion:reduce){.audio-buffering .audio-track.is-current .audio-row-play::after{animation:none}}

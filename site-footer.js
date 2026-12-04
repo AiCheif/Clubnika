@@ -28,11 +28,20 @@
         <span class="footer-brand" aria-hidden="true">🍓</span>
         <span class="footer-desktop-caption"><strong>Ника Моисеева</strong><span>С любовью к музыке</span></span>
         <div class="footer-actions">
+          <button type="button" class="footer-share-btn" id="footer-feedback-btn" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/><path d="M9 10h7m-7 4h4"/></svg><span>Обратная связь</span></button>
           <button type="button" class="footer-share-btn" id="footer-share-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg><span>Поделиться</span></button>
         </div>
       </div>
     </footer>
   `);
+
+  const feedbackStyle = document.createElement('link');
+  feedbackStyle.rel = 'stylesheet';
+  feedbackStyle.href = new URL('css/site-feedback.css?v=1', script.src).href;
+  document.head.append(feedbackStyle);
+  const feedbackScript = document.createElement('script');
+  feedbackScript.src = new URL('js/site-feedback.js?v=1', script.src).href;
+  document.head.append(feedbackScript);
 
   const shareBtn = document.getElementById('footer-share-btn');
   if (shareBtn) {

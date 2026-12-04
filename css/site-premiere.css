@@ -135,6 +135,13 @@ html.anim-ready:not([data-anim="off"]):not(:has(.site-live-panel.is-live)) .prem
   background: linear-gradient(115deg, var(--hero-start), var(--hero-end) 75%);
 }
 :root[data-theme="winter"] .premiere-banner.home-premiere::before { opacity: .14; }
+.premiere-banner.home-premiere::after {
+  background: url('../img/premiere-ribbons.png?v=2') right top / min(40%, 320px) auto no-repeat,
+    linear-gradient(105deg, color-mix(in srgb, var(--panel) 36%, transparent), color-mix(in srgb, var(--panel) 92%, transparent) 48%);
+}
+:root:not([data-theme="winter"]) .premiere-banner.home-premiere::after {
+  background: url('../img/premiere-ribbons.png?v=2') right top / min(46%, 420px) auto no-repeat, linear-gradient(110deg, #24091310, #240913ed 60%);
+}
 @media (max-width: 740px) {
   .premiere-banner.home-premiere {
     grid-template-columns: minmax(76px, 100px) minmax(0, 1fr);
@@ -147,7 +154,8 @@ html.anim-ready:not([data-anim="off"]):not(:has(.site-live-panel.is-live)) .prem
     grid-template-columns: minmax(76px, 100px) minmax(0, 1fr);
     grid-template-areas: "cover copy";
   }
-  .premiere-banner.home-premiere::after { background: linear-gradient(105deg, color-mix(in srgb, var(--panel) 38%, transparent), color-mix(in srgb, var(--panel) 94%, transparent) 43%); }
+  .premiere-banner.home-premiere::after,
+  :root:not([data-theme="winter"]) .premiere-banner.home-premiere::after { background-size: min(40%, 180px) auto, cover; }
   .premiere-status { gap: 3px 6px; }
   .premiere-date { font-size: 11px; padding-left: 6px; }
   .premiere-banner.home-premiere h2 { font-size: 27px; margin: 2px 0; }

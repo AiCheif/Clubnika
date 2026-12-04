@@ -485,13 +485,16 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -12%;
+  inset: -18%;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(ellipse, #ba173b65 30%, #e9345280 52%, #d2204530 65%, transparent 76%);
+  background: radial-gradient(ellipse, #ba173b75 28%, #e9345288 50%, #d2204538 65%, transparent 76%);
   opacity: .8;
 }
 .release-page .release-intro { position: relative; z-index: 1; }
+.release-page .release::after {
+  background: url('../img/premiere-ribbons.png?v=2') right top / min(46%, 420px) auto no-repeat, linear-gradient(110deg, #24091310, #240913ed 60%);
+}
 .release-page .release-ribbon {
   position: absolute;
   z-index: 0;
@@ -578,8 +581,10 @@
 .release-page .snippet-card-new .snippet-label { color: color-mix(in srgb, var(--release-rose) 55%, var(--text)); }
 
 @keyframes releaseHaloBreathe {
-  0%, 100% { transform: scale(.96); opacity: .62; }
-  50% { transform: scale(1.05); opacity: .88; }
+  0%, 100% { transform: translate(-7%, -5%) scale(.98); opacity: .74; }
+  25% { transform: translate(7%, -4%) scale(1.02); opacity: .86; }
+  50% { transform: translate(8%, 6%) scale(1); opacity: .79; }
+  75% { transform: translate(-6%, 6%) scale(1.02); opacity: .86; }
 }
 @keyframes releaseTitleReveal {
   from { opacity: 0; transform: translateY(9px); }
@@ -622,10 +627,10 @@
   .release-page .release-copy > .release-listen-note { margin: 5px 0 0; font-size: 12px; line-height: 1.35; }
   .release-page #presave-hero { margin-top: 3px; }
   .release-page #presave-thanks { font-size: 16px; }
-  .release-page .release-art::before { inset: -8%; }
+  .release-page .release-art::before { inset: -17%; }
   .release-page .release-ribbon-top { width: 75%; right: -24px; top: -34px; opacity: .82; }
   .release-page .release-ribbon-bottom { display: none; }
-  .release-page .release::after { background: linear-gradient(180deg, #2409130f, #240913ed 52%); }
+  .release-page .release::after { background: url('../img/premiere-ribbons.png?v=2') right top / min(48%, 220px) auto no-repeat, linear-gradient(180deg, #2409130f, #240913ed 52%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .release-page .snippet-cards[data-stagger] > * { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -647,7 +652,7 @@
 }
 :root[data-theme="winter"] .release-page .release::before { opacity: .14; }
 :root[data-theme="winter"] .release-page .release::after {
-  background: linear-gradient(110deg, transparent, color-mix(in srgb, var(--panel) 90%, transparent) 58%);
+  background: url('../img/premiere-ribbons.png?v=2') right top / min(46%, 420px) auto no-repeat, linear-gradient(110deg, transparent, color-mix(in srgb, var(--panel) 90%, transparent) 58%);
 }
 :root[data-theme="winter"] .release-page .release-art::before {
   background: radial-gradient(ellipse, var(--hero-glow), transparent 76%);
@@ -660,6 +665,6 @@
 :root[data-theme="winter"] .release-page .release .countdown small { color: var(--muted); }
 @media (max-width: 740px) {
   :root[data-theme="winter"] .release-page .release::after {
-    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--panel) 94%, transparent) 52%);
+    background: url('../img/premiere-ribbons.png?v=2') right top / min(48%, 220px) auto no-repeat, linear-gradient(180deg, transparent, color-mix(in srgb, var(--panel) 94%, transparent) 52%);
   }
 }

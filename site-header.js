@@ -5,7 +5,7 @@
     window.ClubnikaInstallPrompt=event;
   });
   const installScript=document.createElement('script');
-  installScript.src='./js/site-install.js?v=1';
+  installScript.src='./js/site-install.js?v=2';
   installScript.defer=true;
   document.head.append(installScript);
   if(!document.querySelector('link[href="site-fonts.css"]')){
@@ -38,6 +38,16 @@
   primary.className='site-nav site-nav-primary';
   primary.setAttribute('aria-label','Главная навигация');
   actions.append(primary,menu);
+  const musicPlatform=window.NikaSiteConfig?.platforms?.find(section=>section.id==='listen')?.links.find(link=>link.href.startsWith('https://music.yandex.ru/artist/'));
+  const musicLink=document.createElement('a');
+  musicLink.className='site-music-link';
+  musicLink.href=musicPlatform?.href||'https://music.yandex.ru/artist/21014825';
+  musicLink.target='_blank';musicLink.rel='noopener';
+  musicLink.title=musicLink.getAttribute('aria-label')||'Ника в Яндекс Музыке';
+  musicLink.setAttribute('aria-label',musicLink.title);
+  musicLink.innerHTML='<img src="https://www.google.com/s2/favicons?domain=music.yandex.ru&amp;sz=64" width="28" height="28" alt=""><span hidden aria-hidden="true">Я</span>';
+  musicLink.querySelector('img').addEventListener('error',()=>{musicLink.querySelector('img').hidden=true;musicLink.querySelector('span').hidden=false;});
+  menu.before(musicLink);
   nav.insertAdjacentHTML('beforeend',`<button type="button" class="site-settings-trigger" id="site-settings-trigger" aria-label="Настройки сайта" title="Настройки сайта" aria-expanded="false" aria-controls="site-settings-panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 2.8 2.2 1.3 2.8-.8 2 3.5-2.1 2v2.4l2.1 2-2 3.5-2.8-.8-2.2 1.3L14 22h-4l-.7-2.8-2.2-1.3-2.8.8-2-3.5 2.1-2v-2.4l-2.1-2 2-3.5 2.8.8 2.2-1.3z"/><circle cx="12" cy="12" r="3"/></svg><span>Настройки</span></button>`);
   header.querySelector('.nav').insertAdjacentHTML('beforeend',`<div class="site-settings-panel" id="site-settings-panel" hidden><div class="site-settings-heading"><strong>Настройки сайта</strong><button type="button" class="site-settings-close" aria-label="Закрыть настройки">×</button></div><div class="site-settings-controls"><label class="theme-picker" for="theme-picker"><span>Тема</span><select id="theme-picker" aria-label="Тема сайта"><option value="scarlet">Алое золото</option><option value="berry">Клубничная</option><option value="winter">Зимняя сказка</option><option value="lavender">Лавандовая</option><option value="honey">Медовая</option><option value="lime">Лаймовая</option><option value="coral">Коралловая</option></select></label><label class="mascot-picker" for="mascot-picker"><span>Маскот</span><select id="mascot-picker" aria-label="Выбор маскота"><option value="off">Откл.</option><option value="default">Казачок</option><option value="second">Красавица</option></select></label></div></div>`);
   const settings=header.querySelector('#site-settings-panel');
@@ -50,7 +60,6 @@
   settings.querySelector('.site-settings-close').addEventListener('click',()=>{setSettingsOpen(false);settingsFocus().focus();});
   const layout=()=>{
     const wasOpen=menu.open;
-    const installLink=nav.querySelector('.site-install-link');
     const gearInMenu=phone.matches;
     // Измеряем реальные размеры пунктов при текущем шрифте и доступной ширине.
     primary.hidden=false;
@@ -64,13 +73,15 @@
     const menuWidth=summary.getBoundingClientRect().width;
     const liveBtn=actions.querySelector('.live-header-btn');
     const liveWidth=(liveBtn&&!liveBtn.hidden)?liveBtn.getBoundingClientRect().width+groupGap:0;
+    const musicWidth=musicLink.getBoundingClientRect().width+groupGap;
     const sizes=new Map(links.map(link=>[link,link.getBoundingClientRect().width]));
-    const fullWidth=links.reduce((total,link)=>total+sizes.get(link),0)+gap*Math.max(0,links.length-1)+gearWidth+groupGap+liveWidth;
+    const fullWidth=links.reduce((total,link)=>total+sizes.get(link),0)+gap*Math.max(0,links.length-1)+gearWidth+groupGap+liveWidth+musicWidth;
     const visible=new Set();
-    if(!gearInMenu&&(!installLink||installLink.hidden)&&fullWidth<=width-1){links.forEach(link=>visible.add(link));}
+    if(!gearInMenu&&fullWidth<=width-1){links.forEach(link=>visible.add(link));}
     else{
-      let remaining=width-menuWidth-groupGap-(gearInMenu?0:gearWidth+groupGap)-liveWidth-1;
+      let remaining=width-menuWidth-groupGap-(gearInMenu?0:gearWidth+groupGap)-liveWidth-musicWidth-1;
       for(const href of priority){
+        if(gearInMenu&&href==='release.html')continue;
         const link=links.find(item=>item.getAttribute('href')===href);
         if(!link)continue;
         const cost=sizes.get(link)+(visible.size?gap:0);
@@ -82,7 +93,6 @@
     primary.hidden=!visible.size;
     nav.replaceChildren(...links.filter(link=>!visible.has(link)));
     if(gearInMenu)nav.append(gear);
-    if(installLink)nav.append(installLink);
     menu.hidden=![...nav.children].some(child=>!child.hidden);
     menu.open=!menu.hidden&&wasOpen;
   };

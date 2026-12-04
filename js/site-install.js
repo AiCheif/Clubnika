@@ -56,13 +56,13 @@
     const style = document.createElement('link');
     style.rel = 'stylesheet'; style.href = './css/site-install.css?v=1'; document.head.append(style);
     const icon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3M11 18h2"/></svg>';
-    const nav = document.querySelector('.site-nav-overflow');
-    const footer = document.querySelector('.footer-info');
-    for (const [parent, className] of [[nav, 'site-settings-trigger site-install-link'], [footer, 'footer-share-btn site-install-link']]) {
+    const settings = document.querySelector('.site-settings-controls');
+    const footer = document.querySelector('.footer-actions');
+    for (const [parent, className] of [[settings, 'site-settings-install site-install-link'], [footer, 'footer-share-btn site-install-link']]) {
       if (!parent) continue;
       const button = document.createElement('button'); button.type = 'button'; button.className = className;
       button.innerHTML = `${icon}<span>Установить приложение</span>`;
-      button.addEventListener('click', () => { const menu = button.closest('details'); if (menu) menu.open = false; show(true); });
+      button.addEventListener('click', () => { if (settings?.contains(button)) settings.closest('.site-settings-panel').querySelector('.site-settings-close').click(); show(true); });
       parent.append(button); links.push(button);
     }
     window.dispatchEvent(new Event('clubnika:install-link-change'));

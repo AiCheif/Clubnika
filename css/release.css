@@ -429,10 +429,10 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: #fff;
-  background: linear-gradient(135deg, #c1284b, #951334);
-  border-color: #ed7290;
-  box-shadow: 0 5px 18px #8e153444;
+  color: var(--accent-ink);
+  background: var(--pink);
+  border-color: var(--pink);
+  box-shadow: 0 3px 14px color-mix(in srgb, var(--pink) 20%, transparent);
 }
 .release-page .release-copy .actions { margin-top: 8px; }
 .release-page #presave-hero { display: flex; flex-direction: row; width: 100%; gap: 8px; background: var(--pink); color: var(--accent-ink); font-size: 14px; font-weight: 750; border-color: var(--pink); box-shadow: 0 3px 14px color-mix(in srgb, var(--pink) 20%, transparent); margin-top: 8px; padding: 8px 12px; }
@@ -447,7 +447,7 @@
 .release-page #release-share svg { flex: 0 0 18px; }
 .release-page .boosty-prerelease { grid-column: 1 / -1; display: flex; position: relative; z-index: 1; min-width: 0; margin-top: 4px; }
 .release-page #boosty-prerelease-link { width: 100%; gap: 8px; color: var(--accent-ink); border-color: var(--pink); font-size: 14px; font-weight: 750; padding-inline: 10px; background: var(--pink); box-shadow: 0 3px 14px color-mix(in srgb, var(--pink) 20%, transparent); }
-:root:not([data-theme="winter"]) .release-page :is(#presave-hero,#boosty-prerelease-link) { background: linear-gradient(135deg, #ffe9ae, #e5b54f); color: #30150c; border-color: #ffe4a3; }
+:root:not([data-theme="winter"]) .release-page :is(#presave-hero,#boosty-prerelease-link,#presave-link) { background: linear-gradient(135deg, #ffe9ae, #e5b54f); color: #30150c; border-color: #ffe4a3; }
 .release-page #boosty-prerelease-link img { flex: 0 0 24px; border-radius: 5px; }
 .release-page #presave-hero-note { color: inherit; font-size: inherit; font-weight: inherit; line-height: 1.35; text-align: center; text-wrap: balance; margin: 0; }
 .release-page #presave-thanks { margin: 8px 0; color: var(--muted); font-size: 17px; font-weight: 400; line-height: 1.5; text-align: left; text-wrap: wrap; }
@@ -458,11 +458,12 @@
 .release-page .release-actions { margin-top: 16px; }
 .release-page .release-actions #release-status { margin-bottom: 0; text-align: left; }
 .release-page #presave-heading { margin: 4px 0 8px; }
-.release-page #presave-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 32%); grid-template-areas: "intro action" "message action"; align-items: center; gap: 10px 24px; background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--panel) 76%, var(--gold)), var(--panel) 68%); }
+.release-page #presave-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 32%); grid-template-areas: "eyebrow eyebrow" "intro action" "message action"; align-items: center; gap: 10px 24px; background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--panel) 76%, var(--gold)), var(--panel) 68%); }
+.release-page .presave-reminder-eyebrow { grid-area: eyebrow; text-align: left; }
 .release-page .presave-reminder-intro { grid-area: intro; display: flex; align-items: center; gap: 12px; min-width: 0; }
 .release-page .presave-reminder-intro img { display: block; width: 72px; height: 72px; flex: none; object-fit: cover; border: 1px solid var(--line); border-radius: 12px; }
 .release-page .presave-reminder-intro h2 { margin: 3px 0 0; }
-.release-page .presave-reminder-message { grid-area: message; margin: 0; line-height: 1.5; }
+.release-page .presave-reminder-message { grid-area: message; margin: 0; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; }
 .release-page #presave-section .presave-action { grid-area: action; }
 .release-page #release-hero-status { margin-bottom: 4px; }
 .release-page .release-clock { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 5px 10px; padding: 0; }
@@ -502,7 +503,7 @@
   html.anim-ready:not([data-anim="off"]) .release-motion-active .release-art::before { animation-play-state: running; }
 }
 @media (max-width: 740px) {
-  .release-page #presave-section { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "message" "action"; gap: 10px; }
+  .release-page #presave-section { grid-template-columns: minmax(0, 1fr); grid-template-areas: "eyebrow" "intro" "message" "action"; gap: 10px; }
   .release-page .presave-reminder-intro img { width: 58px; height: 58px; }
   .release-page .presave-reminder-intro h2 { font-size: 24px; }
   .release-page .release {

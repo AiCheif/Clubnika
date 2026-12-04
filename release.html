@@ -80,7 +80,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-anim.css?v=3">
 <script src="js/site-anim.js?v=5" defer></script>
 <link rel="stylesheet" href="css/release-achievements.css?v=3">
-<link rel="stylesheet" href="css/release.css?v=61">
+<link rel="stylesheet" href="css/release.css?v=62">
 <link rel="stylesheet" href="css/site-video-player.css?v=1">
 <link rel="stylesheet" href="css/release-live.css?v=5">
 
@@ -129,8 +129,8 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
     </div>
   <div class="release-copy">
     <p id="release-description" data-only="out">Очень жду, когда вы услышите «Окаянную»! 🍓</p>
+    <p class="release-listen-note" id="presave-thanks" data-only="upcoming">Чтобы не пропустить выход моей новой песни и помочь ей найти новых слушателей, сохраните песню заранее. Перейдите на <a id="presave-inline-link" href="https://band.link/dcUeW" target="_blank" rel="noopener noreferrer">band.link <span aria-hidden="true">↗</span></a> и нажмите кнопку «Пресейв» на любимых музыкальных площадках.</p>
     <a class="button" id="presave-hero" data-only="upcoming" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true"><svg class="presave-bookmark" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/><path d="M12 7v6m-3-3h6"/></svg><span id="presave-hero-note">Сохранить на band.link</span><span aria-hidden="true">↗</span></a>
-    <p class="release-listen-note" id="presave-thanks" data-only="upcoming">Чтобы не пропустить выход моей новой песни и помочь ей найти новых слушателей, сохраните песню заранее. Перейдите на <a id="presave-inline-link" href="https://band.link/dcUeW" target="_blank" rel="noopener noreferrer">band.link <span aria-hidden="true">↗</span></a> и нажмите кнопку «Пресейв» на любимых музыкальных площадках. Каждый пресейв очень важен для меня. 🙏</p>
     <div id="platform-section" data-only="out" hidden><p class="release-listen-note">Слушайте на любимой музыкальной площадке</p><div class="presave-platforms" id="platform-links" aria-label="Слушать песню на музыкальных площадках"></div></div>
     <div class="actions" data-only="out"><a class="button gold" id="listen-hero" data-only="out" target="_blank" rel="noopener noreferrer" hidden>Слушать песню ↗</a></div>
     <p class="release-listen-note" id="release-listen-note" data-only="out" role="status" hidden></p>
@@ -171,13 +171,17 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <details class="fan-details fan-ideas"><summary>Обложка для вашего ролика</summary><p>Готовая вертикальная картинка для начала или финала клипа (9:16).</p><div class="actions"><a class="button" href="img/okayannaya-fan-cover-9x16.jpg" download>Скачать обложку 1080 × 1920</a><a class="button" href="img/okayannaya-fan-cover-9x16.jpg" target="_blank" rel="noopener">Посмотреть обложку ↗</a></div></details>
 <details class="fan-details fan-ideas"><summary>Что можно снять?</summary><div class="ideas"><span>🌿 Красивые виды природы</span><span>🐾 Домашние любимцы</span><span>❤️ Семейные моменты</span><span>💃 Танец</span><span>🏙 Любимый город</span><span>📷 История в фотографиях</span><span>✨ Ваши эмоции</span></div><p>Не нужен профессиональный монтаж. Главное — ваше настроение и фантазия!</p></details><p>Поделитесь ссылкой на ролик с нами — будем рады увидеть ваши работы.</p><div class="actions"><a class="button" href="https://t.me/nikamoiseeva" target="_blank" rel="noopener noreferrer">Сообщество в Telegram</a><a class="button" href="https://vk.ru/nikamoiseevaa" target="_blank" rel="noopener noreferrer">Сообщество ВКонтакте</a></div></section>
 <section class="section presave" id="presave-section" data-only="upcoming">
-  <div class="presave-copy"><div class="eyebrow">ПОДДЕРЖКА ДО ПРЕМЬЕРЫ</div><h2>Ещё не сделали пресейв?</h2><p>Сохраните «Окаянную» заранее на любимой музыкальной площадке. Так вы поможете песне найти больше слушателей. ❤️</p></div>
-  <div class="presave-action"><a class="button gold" id="presave-link" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true">❤️ Поддержать премьеру ↗</a><p class="fan-note" id="presave-note">Выберите музыкальную площадку и нажмите «Пресейв».</p></div>
+  <div class="presave-reminder-intro">
+    <img id="presave-reminder-cover" src="img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg" width="72" height="72" alt="" loading="lazy">
+    <div class="presave-copy"><div class="eyebrow">СПАСИБО ЗА ПОДДЕРЖКУ</div><h2>Встретим премьеру вместе!</h2></div>
+  </div>
+  <p class="presave-reminder-message">Спасибо, что ждёте мою новую песню! Буду рада, если вы сохраните её и разделите со мной этот особенный день. До встречи на премьере! 🙏</p>
+  <div class="presave-action"><a class="button gold" id="presave-link" href="https://band.link/dcUeW" target="_blank" rel="noopener" data-analytics-ready="true">Сделать пресейв ↗</a><p class="fan-note" id="presave-note">Выберите любимую музыкальную площадку.</p></div>
 </section>
 </main>
 <script src="site-footer.js?v=3" data-hide-platforms></script>
 <script src="js/site-video-player.js?v=1" defer></script>
-<script src="js/release-live.js?v=24" defer></script>
+<script src="js/release-live.js?v=25" defer></script>
 <script src="release-achievements.js?v=8"></script>
 <script src="js/release-motion.js?v=2" defer></script>
 </body></html>

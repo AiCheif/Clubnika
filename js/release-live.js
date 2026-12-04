@@ -85,6 +85,7 @@
     cover.onload = () => { cover.hidden = false; $('cover-placeholder').hidden = true; };
     cover.onerror = () => { cover.hidden = true; $('cover-placeholder').hidden = false; };
     cover.src = release.cover;
+    $('presave-reminder-cover').src = release.cover;
     hero.style.setProperty('--release-cover', `url(${JSON.stringify(new URL(release.cover, location.href).href)})`);
   }
   if (release.story) { $('story').textContent = release.story; $('story-section').hidden = false; }
@@ -146,7 +147,7 @@
   if (presave) {
     presaveHero.href = presave;
     $('presave-inline-link').href = presave;
-    enableLink('presave-link', 'presave-note', presave, '❤️ Поддержать премьеру ↗', 'Выберите музыкальную площадку и нажмите «Пресейв».');
+    enableLink('presave-link', 'presave-note', presave, 'Сделать пресейв ↗', 'Выберите любимую музыкальную площадку.');
   } else {
     presaveHero.removeAttribute('href');
     $('presave-inline-link').removeAttribute('href');

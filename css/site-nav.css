@@ -99,7 +99,8 @@
 
 /* Верхняя панель остаётся на экране, кроме каталога песен на телефоне. */
 html.site-header-ready { scroll-padding-top: 80px; }
-.top[data-page] { position: sticky; top: 0; border-top: 0; border-bottom: 1px solid var(--gold); }
+.top[data-page] { position: sticky; top: 0; border-top: 0; border-bottom: 0; }
+.top[data-page]::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: .5px; background: #d4aa60; pointer-events: none; }
 .top .nav { position: relative; }
 .top .site-settings-trigger {
   display: inline-flex; align-items: center; justify-content: center; flex: none;

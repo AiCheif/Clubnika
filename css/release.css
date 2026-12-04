@@ -367,6 +367,7 @@
 
 /* 6. Премьерная атмосфера «Окаянной» — только на этой странице. */
 .release-page {
+  --premiere-frame: var(--gold);
   --release-ruby: #a7193c;
   --release-rose: #ee5276;
   --release-ruby-border: #b94a65;
@@ -382,7 +383,7 @@
   --hero-end: #210a13;
   --hero-glow: #8e1534;
   color: var(--text);
-  border-color: var(--release-ruby-border);
+  border-color: var(--premiere-frame);
   background: linear-gradient(120deg, #581026, #200913 78%);
 }
 .release-page .release::after {
@@ -520,7 +521,7 @@
   --hero-start: inherit;
   --hero-end: inherit;
   --hero-glow: inherit;
-  border-color: color-mix(in srgb, var(--gold) 56%, var(--line));
+  border-color: var(--premiere-frame);
   background: linear-gradient(120deg, var(--hero-start), var(--hero-end));
 }
 :root[data-theme="winter"] .release-page .release::before { opacity: .14; }

@@ -12,6 +12,7 @@
       <div class="premiere-status"><div class="premiere-flag">СКОРО ПРЕМЬЕРА</div><time class="premiere-date" hidden></time></div>
       <div class="premiere-subtitle">моей новой песни</div>
       <h2></h2>
+      <div class="premiere-remaining" hidden></div>
     </div>
     <a class="premiere-cta" hidden><span></span><span class="premiere-arrow" aria-hidden="true">↗</span></a>
   </div>
@@ -25,6 +26,7 @@
   image.alt='Обложка сингла «'+release.title+'»';
   card.querySelector('h2').textContent=release.title;
   const date=card.querySelector('.premiere-date');
+  const remainingLabel=card.querySelector('.premiere-remaining');
   const releaseDate=Date.parse(release.date);
   const dateLabel=Number.isFinite(releaseDate)?new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',timeZone:'Europe/Moscow'}).format(releaseDate):'';
   if(Number.isFinite(releaseDate)){
@@ -43,12 +45,13 @@
     const label=listen?'Слушать песню':'Страница релиза';
     card.dataset.releaseState=out?'out':'upcoming';
     date.hidden=out||!Number.isFinite(releaseDate);
+    remainingLabel.hidden=date.hidden;
     if(!date.hidden){
       const remaining=Math.max(0,releaseDate-Date.now());
       const days=Math.ceil(remaining/86400000), hours=Math.ceil(remaining/3600000), minutes=Math.ceil(remaining/60000);
       const format=(n,unit)=>new Intl.NumberFormat('ru-RU',{style:'unit',unit,unitDisplay:'long'}).format(n);
       const duration=remaining>86400000?format(days,'day'):remaining>3600000?format(hours,'hour'):format(minutes,'minute');
-      date.textContent=`${dateLabel} · осталось ${duration}`;
+      remainingLabel.textContent=`осталось ${duration}`;
     }
     card.querySelector('.premiere-flag').textContent=out?'ПРЕМЬЕРА СОСТОЯЛАСЬ':'СКОРО ПРЕМЬЕРА';
     card.querySelector('.premiere-subtitle').textContent=out?'моя новая песня':'моей новой песни';

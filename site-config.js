@@ -4,7 +4,7 @@ window.NikaSiteConfig = {
     "title": "Окаянная",
     "description": "Очень жду, когда вы услышите «Окаянную»! 🍓",
     "releasedDescription": "Спасибо, что разделяете этот момент со мной! 🍓",
-    "date": "2026-12-12T00:00:00+03:00",
+    "date": "2026-12-11T00:00:00+03:00",
     "cover": "img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg",
     "presave": "https://band.link/dcUeW",
     "boostyPrerelease": "https://boosty.to/clubnika",

@@ -2,7 +2,8 @@
 param(
     [string]$Root = 'D:\ClubnikaData\Performances',
     [switch]$SkipExport,
-    [switch]$NoClipboard
+    [switch]$NoClipboard,
+    [string]$OutputPath
 )
 
 $ErrorActionPreference = 'Stop'
@@ -118,7 +119,7 @@ export default {
 };
 '@
 
-$output = Join-Path $folder 'audio-worker.js'
+$output = if ($OutputPath) { $OutputPath } else { Join-Path $folder 'audio-worker.js' }
 Set-Content -LiteralPath $output -Value $code -Encoding utf8
 Write-Host "Worker generated: $output" -ForegroundColor Green
 Write-Host "Tracks: $($tracks.Count)"

@@ -44,8 +44,8 @@
 <meta name="apple-mobile-web-app-title" content="Ника Моисеева">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icons/icon-180.png">
+<link rel="icon" type="image/png" href="img/icons/icon-192.png">
 <script>
 if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(reg=>{if(reg.active)reg.active.postMessage({type:'CACHE_PAGE',url:location.href})}).catch(()=>{})})}
 </script>
@@ -86,14 +86,11 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 
 </head>
 <body>
-<script src="js/site-header.js?v=16" data-page="release.html"></script>
+<script src="js/site-header.js?v=17" data-page="release.html"></script>
 <main class="wrap release-page" data-state="upcoming">
 <section class="section achievement-board" id="release-achievements" hidden><div class="eyebrow">НАШИ ОБЩИЕ ДОСТИЖЕНИЯ</div><h2 class="achievement-heading">Наши клубничные достижения 🍓</h2><div class="achievement-kpis"><div><strong id="achievement-videos">—</strong><span>Создано роликов</span></div><div><strong id="achievement-views">—</strong><span>Всего просмотров</span></div></div><div class="achievement-platforms" id="achievement-platforms" hidden></div><div class="achievement-goal"><span id="achievement-goal">Первая цель: 10 000</span><span id="achievement-percent">0%</span></div><div class="achievement-progress" id="achievement-progress" role="progressbar" aria-label="Прогресс к следующей цели" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0"><div class="achievement-fill" id="achievement-fill"></div></div><p class="achievement-caption" id="achievement-caption">Загружаем статистику…</p><div class="achievement-milestones" id="achievement-milestones"></div><p class="achievement-message" id="achievement-message" role="status"></p><p class="achievement-source" id="achievement-source">Загружаем статистику…</p><div class="achievement-demo" id="achievement-demo" hidden><h3>Тестовый режим</h3><label>Просмотры <input id="achievement-slider" aria-label="Тестовое количество просмотров" type="range" min="0" max="500000" step="100" value="0"></label><label>Точное число просмотров <input id="achievement-demo-views" type="number" min="0" step="1" value="0"></label><label>Количество роликов <input id="achievement-demo-videos" type="number" min="0" step="1" value="0"></label><div class="achievement-demo-buttons"><button class="button gold" id="achievement-next" type="button">Следующая цель</button><button class="button" id="achievement-reset" type="button">Сброс</button><a class="button" href="release.html#fan-clips">Выйти из теста</a></div></div><div class="achievement-sparks" id="achievement-sparks" aria-hidden="true"></div></section>
 <section class="release" aria-labelledby="release-title">
  
-  <!-- <img class="release-ribbon release-ribbon-top" src="img/release-ribbon.png" data-animated="img/release-ribbon.webp" data-poster="img/release-ribbon.png" width="640" height="360" alt="" aria-hidden="true">
-  <img class="release-ribbon release-ribbon-bottom" src="img/release-ribbon.png" data-animated="img/release-ribbon.webp" data-poster="img/release-ribbon.png" width="640" height="360" alt="" aria-hidden="true">
-  -->
   
   <div class="release-art"><div class="cover"><div class="release-disc" id="cover-placeholder" aria-hidden="true" hidden><span>♫</span></div><img id="cover" src="img/e9f858e6-d85e-4b1c-a06a-dab8897f6c3e_1120_1120.jpeg" alt="Обложка сингла Окаянная" width="1120" height="1120"></div></div>
   <div class="release-intro">

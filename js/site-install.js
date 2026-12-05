@@ -66,7 +66,7 @@
       parent.append(button); links.push(button);
     }
     window.dispatchEvent(new Event('clubnika:install-link-change'));
-    document.body.insertAdjacentHTML('beforeend', `<aside id="site-install-banner" class="site-install-banner" aria-label="Установка приложения" hidden><img src="img/icon-192.png" width="44" height="44" alt=""><div class="site-install-copy"><strong>Клубничка всегда рядом!</strong><p id="site-install-message" aria-live="polite"></p></div><div class="site-install-actions"><button type="button" class="site-install-action">Установить</button><button type="button" class="site-install-close" aria-label="Закрыть подсказку">×</button></div></aside>`);
+    document.body.insertAdjacentHTML('beforeend', `<aside id="site-install-banner" class="site-install-banner" aria-label="Установка приложения" hidden><img src="img/icons/icon-192.png" width="44" height="44" alt=""><div class="site-install-copy"><strong>Клубничка всегда рядом!</strong><p id="site-install-message" aria-live="polite"></p></div><div class="site-install-actions"><button type="button" class="site-install-action">Установить</button><button type="button" class="site-install-close" aria-label="Закрыть подсказку">×</button></div></aside>`);
     banner = document.getElementById('site-install-banner'); action = banner.querySelector('.site-install-action'); message = banner.querySelector('#site-install-message');
     banner.querySelector('.site-install-close').addEventListener('click', () => { write('dismissed', Date.now()); hide(); });
     action.addEventListener('click', async () => {

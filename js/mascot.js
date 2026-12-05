@@ -28,7 +28,7 @@
       showAfterScroll: 0,
       autoCloseMs: 10000,
       label: 'Меню Клубнички',
-      mascot: { image: 'img/logo-ruby.png', video: '', alt: 'Клубничка' },
+      mascot: { image: 'img/icons/logo-ruby.png', video: '', alt: 'Клубничка' },
       items: [
         { enabled: true, title: 'Заказать песню', href: 'songs.html', icon: '🎵' },
         { enabled: true, title: 'Оставить комментарий', href: 'support.html', anchorOnPage: '#comment-section', icon: '💌' }

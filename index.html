@@ -18,23 +18,23 @@
 <meta property="og:title" content="Ника Моисеева — Музыка от души">
 <meta property="og:description" content="Авторские песни, музыкальные стримы и репертуар Ники Моисеевой. Выберите любимую песню и закажите её на эфире!">
 <meta property="og:url" content="https://aicheif.github.io/Clubnika/">
-<meta property="og:image" content="https://aicheif.github.io/Clubnika/img/og-preview.jpg">
+<meta property="og:image" content="https://aicheif.github.io/Clubnika/img/og/home.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ника Моисеева в студии звукозаписи — Музыка от души">
+<meta property="og:image:alt" content="Ника Моисеева — Музыка от души">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ника Моисеева — Музыка от души">
 <meta name="twitter:description" content="Авторские песни, музыкальные стримы и репертуар Ники Моисеевой">
-<meta name="twitter:image" content="https://aicheif.github.io/Clubnika/img/og-preview.jpg">
+<meta name="twitter:image" content="https://aicheif.github.io/Clubnika/img/og/home.jpg">
 <meta name="theme-color" content="#15080a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ника Моисеева">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icons/icon-180.png">
+<link rel="icon" type="image/png" href="img/icons/icon-192.png">
 <script>
 if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(reg=>{if(reg.active)reg.active.postMessage({type:'CACHE_PAGE',url:location.href})}).catch(()=>{})})}
 </script>
@@ -104,7 +104,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <script src="js/site-anim.js?v=5" defer></script>
 </head>
 <body class="site-unified-panels">
-<script src="js/site-header.js?v=16" data-page="index.html"></script>
+<script src="js/site-header.js?v=17" data-page="index.html"></script>
 <main class="wrap">
 <script src="js/site-premiere.js?v=11"></script>
 <script src="js/site-live-panel.js?v=14" data-show-order></script>
@@ -358,7 +358,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 </div>
 
 <script>
-(()=>{const photos=[{src:'img/photo_2026-11-22_14-20-12.jpg',alt:'Ника Моисеева в студии звукозаписи'},{src:'img/photo_2026-11-22_14-26-13.jpg',alt:'Ника Моисеева — фото с музыкального мероприятия'},{src:'img/photo_2026-11-22_14-26-16.jpg',alt:'Ника Моисеева — фото с музыкального мероприятия'},{src:'img/yt-post-2026-10-20.webp',alt:'Ника Моисеева'}, {src:'img/yt-post-2026-09-11.webp',alt:'Ника Моисеева'}, ];const image=document.getElementById('hero-photo'),controls=document.getElementById('photo-controls');if(photos.length<2)return;let index=0,timer=null,transition=null,request=0;const reducedQuery=matchMedia('(prefers-reduced-motion: reduce)');const isAnimOff=()=>document.documentElement.dataset.anim==='off'||(!document.documentElement.dataset.anim&&reducedQuery.matches);const buttons=photos.map((photo,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Фото '+(i+1));b.setAttribute('aria-current',String(i===0));b.addEventListener('click',()=>{show(i);restart()});controls.append(b);return b});controls.hidden=false;function show(i){const token=++request;clearTimeout(transition);image.classList.remove('changing');const next=new Image();next.onload=()=>{if(token!==request)return;function apply(){if(token!==request)return;index=i;image.src=photos[i].src;image.alt=photos[i].alt;image.classList.remove('changing');buttons.forEach((b,j)=>b.setAttribute('aria-current',String(j===i)))}if(isAnimOff()){apply();return}image.classList.add('changing');transition=setTimeout(apply,350)};next.onerror=()=>{if(token===request){image.classList.remove('changing');index=i}};next.src=photos[i].src}function restart(){clearInterval(timer);if(!isAnimOff()&&!document.hidden)timer=setInterval(()=>show((index+1)%photos.length),6500)}document.addEventListener('visibilitychange',restart);document.addEventListener('clubnika:animchange',restart);restart()})();
+(()=>{const photos=[{src:'img/photo_2026-11-22_14-20-12.jpg',alt:'Ника Моисеева в студии звукозаписи'},{src:'img/photo_2026-11-22_14-26-13.jpg',alt:'Ника Моисеева — фото с музыкального мероприятия'},{src:'img/photo_2026-11-22_14-26-16.jpg',alt:'Ника Моисеева — фото с музыкального мероприятия'},{src:'img/news/yt-post-2026-10-20.webp',alt:'Ника Моисеева'}, {src:'img/news/yt-post-2026-09-11.webp',alt:'Ника Моисеева'}, ];const image=document.getElementById('hero-photo'),controls=document.getElementById('photo-controls');if(photos.length<2)return;let index=0,timer=null,transition=null,request=0;const reducedQuery=matchMedia('(prefers-reduced-motion: reduce)');const isAnimOff=()=>document.documentElement.dataset.anim==='off'||(!document.documentElement.dataset.anim&&reducedQuery.matches);const buttons=photos.map((photo,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Фото '+(i+1));b.setAttribute('aria-current',String(i===0));b.addEventListener('click',()=>{show(i);restart()});controls.append(b);return b});controls.hidden=false;function show(i){const token=++request;clearTimeout(transition);image.classList.remove('changing');const next=new Image();next.onload=()=>{if(token!==request)return;function apply(){if(token!==request)return;index=i;image.src=photos[i].src;image.alt=photos[i].alt;image.classList.remove('changing');buttons.forEach((b,j)=>b.setAttribute('aria-current',String(j===i)))}if(isAnimOff()){apply();return}image.classList.add('changing');transition=setTimeout(apply,350)};next.onerror=()=>{if(token===request){image.classList.remove('changing');index=i}};next.src=photos[i].src}function restart(){clearInterval(timer);if(!isAnimOff()&&!document.hidden)timer=setInterval(()=>show((index+1)%photos.length),6500)}document.addEventListener('visibilitychange',restart);document.addEventListener('clubnika:animchange',restart);restart()})();
 </script>
 
 </main>

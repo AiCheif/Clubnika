@@ -1,8 +1,8 @@
-/* Загрузка и рендеринг записей YouTube (ВКонтакте временно отключён) из news-posts.json */
+/* Загрузка и рендеринг записей YouTube (ВКонтакте временно отключён) из data/news-posts.json */
 (() => {
   'use strict';
 
-  const DATA_URL = './news-posts.json';
+  const DATA_URL = './data/news-posts.json';
   const PAGE_SIZE = 6;
   const ENABLE_VK = false; // Временно отключить ВК
 
@@ -29,7 +29,9 @@
   function parseTimestamp(dateStr) {
     if (!dateStr || typeof dateStr !== 'string') return 0;
     const raw = dateStr.trim();
-    const parsed = Date.parse(raw.includes('T') ? raw : `${raw}T00:00:00Z`);
+    const isoDate = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    const normalized = isoDate ? `${isoDate[1]}-${isoDate[2].padStart(2, '0')}-${isoDate[3].padStart(2, '0')}` : raw;
+    const parsed = Date.parse(normalized.includes('T') ? normalized : `${normalized}T00:00:00Z`);
     if (Number.isFinite(parsed)) return parsed;
 
     // Поддержка формата ДД.ММ.ГГГГ на случай ручного ввода

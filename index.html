@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/cormorant-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="site-settings.js"></script>
+<script src="js/site-settings.js"></script>
 <link rel="stylesheet" href="css/site-fonts.css?v=2">
 <link rel="canonical" href="https://aicheif.github.io/Clubnika/">
 <meta property="og:type" content="website">
@@ -33,8 +33,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-192.png">
 <script>
 if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(reg=>{if(reg.active)reg.active.postMessage({type:'CACHE_PAGE',url:location.href})}).catch(()=>{})})}
 </script>
@@ -56,34 +56,65 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
   window.addEventListener('pageshow',event=>{if(event.persisted){cancel();return}top();requestAnimationFrame(()=>{top();requestAnimationFrame(()=>{top();cancel();try{if('scrollRestoration' in history)history.scrollRestoration='auto'}catch{}})})},{once:true});
 })();
 </script>
-<meta name="description" content="Репертуар Ники Моисеевой. Найдите и закажите любимую песню на стриме.">
-<title>Ника Моисеева | Песни на заказ</title>
+<meta name="description" content="Сайт певицы Ники Моисеевой: авторские песни, русские версии мировых хитов, каверы, музыкальные эфиры и заказ песен.">
+<title>Ника Моисеева — песни, каверы и музыкальные эфиры</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aicheif.github.io/Clubnika/#website",
+      "url": "https://aicheif.github.io/Clubnika/",
+      "name": "Ника Моисеева",
+      "inLanguage": "ru",
+      "publisher": { "@id": "https://aicheif.github.io/Clubnika/#nika" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://aicheif.github.io/Clubnika/#nika",
+      "name": "Ника Моисеева",
+      "jobTitle": "Певица",
+      "url": "https://aicheif.github.io/Clubnika/about.html",
+      "image": "https://aicheif.github.io/Clubnika/img/photo_2026-11-22_14-20-12.jpg",
+      "sameAs": [
+        "https://www.youtube.com/@nikamoiseeva",
+        "https://music.yandex.ru/artist/21014825",
+        "https://open.spotify.com/artist/36Ra4YAbdNiQ66JSdsK7VB",
+        "https://music.apple.com/us/artist/1714333490",
+        "https://www.twitch.tv/nikaclub",
+        "https://t.me/nikamoiseeva"
+      ]
+    }
+  ]
+}
+</script>
 
 <link rel="stylesheet" href="css/site-nav.css?v=16">
 <link rel="stylesheet" href="css/site-themes.css">
 <link rel="stylesheet" href="css/site-common.css?v=13">
 <link rel="stylesheet" href="css/site-anim.css?v=3">
 
-<link rel="stylesheet" href="css/index.css?v=14">
+<link rel="stylesheet" href="css/index.css?v=15">
 <link rel="stylesheet" href="css/site-premiere.css?v=16">
 <link rel="stylesheet" href="css/site-live-panel.css?v=12">
-<script src="site-config.js?v=15"></script>
-<script src="site-analytics.js?v=8" defer></script>
+<script src="js/site-config.js?v=16"></script>
+<script src="js/site-analytics.js?v=8" defer></script>
 
 <script src="js/site-anim.js?v=5" defer></script>
 </head>
 <body class="site-unified-panels">
-<script src="site-header.js?v=14" data-page="index.html"></script>
+<script src="js/site-header.js?v=16" data-page="index.html"></script>
 <main class="wrap">
 <script src="js/site-premiere.js?v=11"></script>
-<script src="js/site-live-panel.js?v=13" data-show-order></script>
+<script src="js/site-live-panel.js?v=14" data-show-order></script>
 <section class="hero"><h1 class="eyebrow hero-heading">ПЕСНИ, КОТОРЫЕ МЫ ЛЮБИМ</h1><div class="photo-gallery"><div class="photo-visual"><div class="photo-frame"><img id="hero-photo" src="img/photo_2026-11-22_14-20-12.jpg" alt="Ника Моисеева в студии звукозаписи" width="1536" height="2048"><div class="photo-controls" id="photo-controls" hidden aria-label="Выбор фотографии"></div></div></div></div><div class="hero-copy"><p class="hero-intro">Привет, я Ника! На моих музыкальных эфирах звучат любимые песни, душевные мелодии и мои авторские композиции. Мне нравится открывать знакомую музыку заново и делиться с вами новыми песнями. Здесь можно выбрать композицию для ближайшего эфира, спеть вместе со мной и просто провести вечер в тёплой компании. Буду рада видеть вас в нашей клубничной семье! 🍓</p><div class="hero-actions hero-about"><a class="outline about-cta" href="about.html">Узнать обо мне</a></div><div class="hero-stats" aria-label="Ника в цифрах"><a href="songs.html"><span class="hero-platform-value"><svg class="hero-platform-logo hero-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13M9 7l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg><strong id="total" data-count="734">734</strong></span><span>Песни в репертуаре</span></a><a href="originals.html"><span class="hero-platform-value"><svg class="hero-platform-logo hero-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3C11 2 5 7 6 16l-3 5M6 16c8 2 14-4 14-13ZM6 16 15 7M10 12l5 .5"/></svg><strong data-count="11">11</strong></span><span>Авторских песен </span></a><a href="videos.html" aria-label="Просмотры на YouTube"><span class="hero-platform-value"><svg class="hero-platform-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg><strong id="hero-views" data-count="auto">69,3 млн</strong></span><span>Просмотров</span></a><a href="https://music.yandex.ru/artist/21014825" target="_blank" rel="noopener" aria-label="21,3 тыс. слушателей в месяц на Яндекс Музыке (откроется в новой вкладке)"><span class="hero-platform-value"><img class="hero-platform-logo" src="https://www.google.com/s2/favicons?domain=music.yandex.ru&amp;sz=64" alt="" width="23" height="23"><strong data-count="auto">21,3 тыс.</strong><span class="hero-platform-arrow" aria-hidden="true">↗</span></span><span>Слушателей в месяц</span></a></div>
-  <script src="viewer-comments.js"></script>
-  <script src="site-viewer-quotes.js" data-show-support></script>
+  <script src="data/viewer-comments.js"></script>
+  <script src="js/site-viewer-quotes.js" data-show-support></script>
 </div></section>
 
 <div class="home-feature-pair" data-reveal>
-  <script src="site-tv-card.js?v=2"></script>
+  <script src="js/site-tv-card.js?v=2"></script>
 
   <section class="shorts-section" id="translations">
     <div class="shorts-text-col">
@@ -122,6 +153,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       const SUMMARY_URL = "./data/shorts-summary.json";
       const SHORTS_DIR = "img/shorts";
       const AUTOPLAY_MS = 5000;
+      const NEW_TOP_MS = 7 * 24 * 60 * 60 * 1000;
       const STEP = 1;
 
       const root = document.getElementById("shorts-carousel");
@@ -187,6 +219,11 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
         return item.url || (item.id ? `https://www.youtube.com/shorts/${encodeURIComponent(item.id)}` : "videos.html");
       }
 
+      function isNewTop(item) {
+        const age = Date.now() - Date.parse(item.top_added_at || "");
+        return age >= 0 && age < NEW_TOP_MS;
+      }
+
       function esc(v) {
         return String(v ?? "").replace(/[&<>"']/g, (c) => ({
           "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -240,7 +277,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
             <a class="short-slide-card" data-spotlight href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.title)}">
               <span class="short-slide-thumb">
                 ${cover ? `<img src="${esc(cover)}" ${fallback ? `data-fallback="${esc(fallback)}"` : ""} alt="${esc(item.title)}" loading="${idx === 0 ? "eager" : "lazy"}" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback');}">` : ""}
-                <span class="short-slide-badge">Shorts</span>
+                <span class="short-slide-badge${isNewTop(item) ? ' short-slide-badge-new' : ''}">${isNewTop(item) ? 'Впервые в топе' : 'Shorts'}</span>
                 <span class="short-slide-play" aria-hidden="true">▶</span>
               </span>
             </a>
@@ -314,10 +351,10 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 </div>
 
 <div class="home-feature-pair" data-reveal>
-  <script src="site-original-songs.js?v=4"></script>
-  <script src="signs/data.js"></script>
-  <script src="signs/albums.js"></script>
-  <script src="site-home-signs.js?v=2"></script>
+  <script src="js/site-original-songs.js?v=4"></script>
+  <script src="data/signs-data.js"></script>
+  <script src="data/signs-albums.js"></script>
+  <script src="js/site-home-signs.js?v=3"></script>
 </div>
 
 <script>
@@ -325,7 +362,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 </script>
 
 </main>
-<script src="site-footer.js?v=6"></script>
+<script src="js/site-footer.js?v=7"></script>
 
 <script>
 const moreMenus=[...document.querySelectorAll('.more-links')];
@@ -333,4 +370,4 @@ document.addEventListener('click',e=>{for(const menu of moreMenus)if(menu.open&&
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const opened=moreMenus.find(m=>m.open);moreMenus.forEach(m=>m.open=false);if(opened)opened.querySelector('summary').focus()}});
 for(const menu of moreMenus)menu.addEventListener('toggle',()=>{if(menu.open)for(const other of moreMenus)if(other!==menu)other.open=false});
 </script>
-<script src="data/shorts-data.js?v=9"></script><script src="shorts.js?v=16"></script></body></html>
+<script src="data/shorts-data.js?v=9"></script><script src="js/shorts.js?v=16"></script></body></html>

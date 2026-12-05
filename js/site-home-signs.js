@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Clubnika — Компонент «Сигны с эфиров» на главной странице (site-home-signs.js)
+   Clubnika — Компонент «Сигны с эфиров» на главной странице (js/site-home-signs.js)
    Подключается внутри контейнера .home-feature-pair.
    Автоматически листает сигны по одной при включённом режиме анимаций.
    ========================================================================== */
@@ -76,8 +76,8 @@
   async function ensureSignAlbums() {
     if (Array.isArray(window.SIGN_ALBUMS)) return window.SIGN_ALBUMS;
     try {
-      await loadScriptOnce('signs/data.js');
-      await loadScriptOnce('signs/albums.js');
+      await loadScriptOnce('data/signs-data.js');
+      await loadScriptOnce('data/signs-albums.js');
     } catch (err) {
       console.warn('[site-home-signs]', err);
     }

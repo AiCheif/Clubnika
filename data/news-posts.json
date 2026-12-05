@@ -1,6 +1,30 @@
 {
   "communityUrl": "https://vk.ru/nikamoiseevaa",
   "posts": [
+    {
+      "type": "youtube",
+      "url": "https://www.youtube.com/post/Ugkxkw8Qj_UCqJ-ulSl9zYlfM8v6TjmkrQrL",
+      "image": "img/yt-post-2026-12-05.jpg",
+      "date": "2026-12-05"
+    },
+    {
+      "type": "youtube",
+      "url": "https://www.youtube.com/post/UgkxvnDnPs0oatrMwlWobewQLv2bV6pIfGh8",
+      "image": "img/yt-post-2026-12-03.jpg",
+      "date": "2026-12-03"
+    },
+    {
+      "type": "youtube",
+      "url": "https://www.youtube.com/post/Ugkx-qXKmDpPAlCCONvoJj8qsg6ZdYvns1u5",
+      "image": "img/yt-post-2026-11-30.jpg",
+      "date": "2026-11-30"
+    },
+    {
+      "type": "youtube",
+      "url": "https://www.youtube.com/post/UgkxHH1jY9XLBTWVyAiPS9O8r-rPk-PM_cbe",
+      "image": "img/yt-post-2026-11-28.jpg",
+      "date": "2026-11-28"
+    },
      {
       "type": "vk",
       "ownerId": -223456789,
@@ -103,21 +127,21 @@
       "type": "youtube",
       "url": "https://www.youtube.com/post/Ugkx9uq3AZhUgxMcLfRgqBNnljRhfa4A45uy",
       "image": "img/yt-post-2026-10-17.webp",
-      "date": "2026-11-25"
+      "date": "2026-10-17"
     },
     
 {
       "type": "youtube",
       "url": "https://www.youtube.com/post/UgkxywiTeugeoF46tNi0ygzlTw-qEBcxTqIM",
       "image": "img/yt-post-2026-10-20.webp",
-      "date": "2026-11-25"
+      "date": "2026-10-20"
     },
     
 {
       "type": "youtube",
       "url": "https://www.youtube.com/post/UgkxFS3wB7wTp8Uh1YOAXmW6LlJ5VW8uSosB",
       "image": "img/yt-post-2026-10-23.webp",
-      "date": "2026-11-23"
+      "date": "2026-10-23"
     },
     
 {
@@ -131,14 +155,14 @@
       "type": "youtube",
       "url": "https://www.youtube.com/post/UgkxmjkxlQwEVUTqJdQH9OlbOH9-p453-wVa",
       "image": "img/yt-post-2026-11-5.webp",
-      "date": "2026-11-25"
+      "date": "2026-11-05"
     },
     
 {
       "type": "youtube",
       "url": "https://www.youtube.com/post/UgkxkJRbA4uTwVPg2nAf7z9yOI6uLiuqYJVD",
       "image": "img/yt-post-2026-11-8.webp",
-      "date": "2026-11-8"
+      "date": "2026-11-08"
     },
     
 {

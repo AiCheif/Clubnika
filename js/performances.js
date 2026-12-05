@@ -21,7 +21,7 @@
 
   function coverFor(stream) {
     const cover = typeof stream.cover === 'string' ? stream.cover : '';
-    const localPath = `data/stream-covers/${stream.videoId}.`;
+    const localPath = `img/stream-covers/${stream.videoId}.`;
     if (cover.startsWith(localPath) && /^(?:jpe?g|png|webp|avif)$/i.test(cover.slice(localPath.length))) return cover;
     if (/^https:\/\/(?:i\.ytimg\.com|img\.youtube\.com)\//i.test(cover)) return cover;
     return `https://i.ytimg.com/vi/${stream.videoId}/hqdefault.jpg`;

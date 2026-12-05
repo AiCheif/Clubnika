@@ -247,6 +247,12 @@
   font-size: 10px;
   font-weight: 700;
 }
+.short-slide-badge.short-slide-badge-new {
+  background: #ffda7c;
+  color: #382008;
+  box-shadow: 0 2px 8px #0006;
+  white-space: nowrap;
+}
 .short-slide-play {
   position: absolute;
   left: 50%;

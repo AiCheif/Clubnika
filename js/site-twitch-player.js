@@ -3,7 +3,7 @@
   const script = document.currentScript;
   const rootUrl = script?.src ? new URL('../', script.src) : new URL('./', location.href);
   const site = window.NikaSiteConfig || {};
-  const LIVE_JSON_URL = new URL('live.json', rootUrl).href;
+  const LIVE_JSON_URL = new URL('data/live.json', rootUrl).href;
   const FIREBASE_SSE_URL = (typeof site.firebaseLiveUrl === 'string' && site.firebaseLiveUrl.trim())
     ? site.firebaseLiveUrl.trim()
     : 'https://clubnika-2ceb2-default-rtdb.europe-west1.firebasedatabase.app/siteState.json';

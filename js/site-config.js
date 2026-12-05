@@ -87,7 +87,7 @@ window.NikaSiteConfig = {
         {
           "href": "https://open.spotify.com/artist/36Ra4YAbdNiQ66JSdsK7VB",
           "attrs": "target=\"_blank\" rel=\"noopener\" title=\"Ника Моисеева — Spotify\"",
-          "html": "<span class=\"platform-mark\" aria-hidden=\"true\"><img src=\"https://www.google.com/s2/favicons?domain=spotify.com&amp;sz=64\" alt=\"\" width=\"32\" height=\"32\" loading=\"lazy\" onerror=\"this.hidden=true;this.nextElementSibling.hidden=false\"><span hidden>S</span></span>Spotify"
+          "html": "<span class=\"platform-mark\" aria-hidden=\"true\"><svg class=\"platform-icon\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#1ed760\"/><g fill=\"none\" stroke=\"#191414\" stroke-linecap=\"round\"><path d=\"M5.5 9c4.6-1.6 9.2-1 13 1.3\" stroke-width=\"2\"/><path d=\"M6.5 12.5c3.9-1.1 7.7-.7 10.9 1.2\" stroke-width=\"1.7\"/><path d=\"M7.5 16c3.1-.8 6.1-.4 8.8 1.1\" stroke-width=\"1.5\"/></g></svg></span>Spotify"
         }
       ]
     },

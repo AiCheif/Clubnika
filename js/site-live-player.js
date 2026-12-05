@@ -2,7 +2,7 @@
 (() => {
   const script = document.currentScript;
   const rootUrl = script?.src ? new URL('../', script.src) : new URL('./', location.href);
-  const LIVE_JSON_URL = new URL('live.json', rootUrl).href;
+  const LIVE_JSON_URL = new URL('data/live.json', rootUrl).href;
   const POS_KEY = 'clubnika_live_dock_pos';
   const PLATFORM_KEY = 'clubnika_live_platform';
   const YT_ID_RE = /^[a-zA-Z0-9_-]{11}$/;

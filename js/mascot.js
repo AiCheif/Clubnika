@@ -1,7 +1,7 @@
 /* Floating mascot dock, animations, drag-and-drop and quick menu. */
 (() => {
   const currentScript = document.currentScript;
-  const baseHref = currentScript?.src || location.href;
+  const baseHref = currentScript?.src ? new URL('../', currentScript.src).href : location.href;
 
   const initMascot = () => {
     const body = document.body;
@@ -676,7 +676,7 @@
       restoreSavedPosition();
     }, { signal });
 
-    const menuUrl = new URL('./floating-menu.json', baseHref).href;
+    const menuUrl = new URL('./data/floating-menu.json', baseHref).href;
     fetch(menuUrl, { signal })
       .then(r => (r.ok ? r.json() : FALLBACK_MENU))
       .then(renderMenu)

@@ -36,10 +36,10 @@
 
   const feedbackStyle = document.createElement('link');
   feedbackStyle.rel = 'stylesheet';
-  feedbackStyle.href = new URL('css/site-feedback.css?v=1', script.src).href;
+  feedbackStyle.href = new URL('../css/site-feedback.css?v=1', script.src).href;
   document.head.append(feedbackStyle);
   const feedbackScript = document.createElement('script');
-  feedbackScript.src = new URL('js/site-feedback.js?v=1', script.src).href;
+  feedbackScript.src = new URL('site-feedback.js?v=1', script.src).href;
   document.head.append(feedbackScript);
 
   const shareBtn = document.getElementById('footer-share-btn');
@@ -75,7 +75,7 @@
 
     async function refresh() {
       try {
-        const response = await fetch('./live.json', { cache: 'no-store' });
+        const response = await fetch('./data/live.json', { cache: 'no-store' });
         if (!response.ok) return;
         const data = await response.json();
         const live = data.status === 'live' && Date.parse(data.liveUntil) > Date.now();

@@ -9,24 +9,24 @@
 <link rel="preload" href="fonts/cormorant-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="site-settings.js"></script>
+<script src="js/site-settings.js"></script>
 <link rel="stylesheet" href="css/site-fonts.css?v=2">
   <title>Аудиотека — Ника Моисеева</title>
   <meta name="description" content="Любимые песни в исполнении Ники Моисеевой из музыкальных эфиров.">
   <link rel="canonical" href="https://aicheif.github.io/Clubnika/audio.html">
-  <link rel="icon" href="icon-192.png">
+  <link rel="icon" href="img/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/site-nav.css?v=16">
   <link rel="stylesheet" href="css/site-themes.css">
 <link rel="stylesheet" href="css/site-common.css?v=13">
   <link rel="stylesheet" href="css/audio-player.css?v=10">
   <link rel="stylesheet" href="css/site-video-player.css?v=1">
-  <script src="site-config.js?v=15"></script>
+  <script src="js/site-config.js?v=16"></script>
   <script src="js/site-video-player.js?v=1" defer></script>
-  <script src="js/audio-player.js?v=10" defer></script>
+  <script src="js/audio-player.js?v=11" defer></script>
 </head>
 <body>
-<script src="site-header.js?v=14" data-page="audio.html"></script>
+<script src="js/site-header.js?v=16" data-page="audio.html"></script>
 <main class="wrap audio-page">
   <div class="eyebrow">МУЗЫКА ИЗ ЭФИРОВ</div>
   <h1>Аудиотека</h1>
@@ -47,12 +47,12 @@
   <p id="audio-notice" class="audio-notice" role="status" hidden></p>
   <button class="outline audio-more" id="audio-more" hidden>Показать ещё</button>
 </main>
-<script src="site-footer.js?v=6"></script>
+<script src="js/site-footer.js?v=7"></script>
 <dialog id="audio-versions-panel" class="audio-versions-panel" aria-labelledby="audio-versions-title"><header class="audio-versions-head"><div><small>ВСЕ ИСПОЛНЕНИЯ</small><h2 id="audio-versions-title"></h2><p id="audio-versions-meta"></p><button id="audio-versions-play" class="primary">▶ Слушать все исполнения</button></div><button id="audio-versions-close" aria-label="Закрыть исполнения">×</button></header><div id="audio-versions-items" class="audio-versions-items"></div></dialog>
 <dialog id="audio-track-menu" class="audio-track-menu" aria-labelledby="audio-menu-title"><h2 id="audio-menu-title"></h2><button id="audio-menu-next">Слушать следующим</button><button id="audio-menu-add">Добавить в конец очереди</button><button id="audio-menu-share">Поделиться исполнением</button><button id="audio-menu-close">Отмена</button></dialog>
 <section class="audio-dock" id="audio-dock" aria-label="Аудиоплеер" hidden>
   <button id="audio-collapse" class="audio-collapse" aria-label="Свернуть плеер" hidden>⌄</button>
-  <div class="audio-now"><button id="audio-expand-player" class="audio-cover-button" aria-label="Развернуть плеер" aria-expanded="false"><img id="audio-cover" src="icon-192.png" alt="" width="64" height="64"></button><div class="audio-now-info"><strong id="audio-title"></strong><span id="audio-meta"></span><a id="audio-video" hidden>▶ Смотреть эфир</a></div></div>
+  <div class="audio-now"><button id="audio-expand-player" class="audio-cover-button" aria-label="Развернуть плеер" aria-expanded="false"><img id="audio-cover" src="img/icon-192.png" alt="" width="64" height="64"></button><div class="audio-now-info"><strong id="audio-title"></strong><span id="audio-meta"></span><a id="audio-video" hidden>▶ Смотреть эфир</a></div></div>
   <div class="audio-transport">
     <button id="audio-shuffle" aria-label="Случайный порядок" aria-pressed="false">⤨</button>
     <button id="audio-prev" aria-label="Предыдущая песня">⏮</button>

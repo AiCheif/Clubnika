@@ -440,7 +440,7 @@
           return;
         }
 
-        // Ждём динамической подстановки числа (например, #hero-views из shorts.js)
+        // Ждём динамической подстановки числа (например, #hero-views из js/shorts.js)
         const mo = new MutationObserver(() => {
           const lateSpec = parseCounterSpec(el);
           if (lateSpec) {

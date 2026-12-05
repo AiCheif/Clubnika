@@ -23,9 +23,9 @@ const replayHosts={youtube:['youtube.com','youtu.be'],vk:['vk.ru','vk.com','vkvi
 const canOrder=script.hasAttribute('data-show-order');
 const COMMENT_URL=new URL('support.html',rootUrl).href;
 const ORDER_URL=new URL('songs.html',rootUrl).href;
-const LIVE_JSON_URL=new URL('live.json',rootUrl).href;
-const STREAMS_JSON_URL=new URL('streams.json',rootUrl).href;
-const PROMPTS_JSON_URL=new URL('comment-prompts.json',rootUrl).href;
+const LIVE_JSON_URL=new URL('data/live.json',rootUrl).href;
+const STREAMS_JSON_URL=new URL('data/streams.json',rootUrl).href;
+const PROMPTS_JSON_URL=new URL('data/comment-prompts.json',rootUrl).href;
 const FIREBASE_SSE_URL=(typeof site.firebaseLiveUrl==='string'&&site.firebaseLiveUrl.trim())
   ?site.firebaseLiveUrl.trim()
   :'https://clubnika-2ceb2-default-rtdb.europe-west1.firebasedatabase.app/siteState.json';
@@ -658,7 +658,7 @@ function render(){
     return;
   }
 
-  // Режим 2: Ссылки на записи готовы -> две большие кнопки из streams.json
+  // Режим 2: Ссылки на записи готовы -> две большие кнопки из data/streams.json
   if(replayReady){
     clearClock();
     hideAnnouncePreview();

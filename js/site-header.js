@@ -5,7 +5,7 @@
     window.ClubnikaInstallPrompt=event;
   });
   const installScript=document.createElement('script');
-  installScript.src='./js/site-install.js?v=2';
+  installScript.src='./js/site-install.js?v=4';
   installScript.defer=true;
   document.head.append(installScript);
   const script=document.currentScript;
@@ -133,7 +133,7 @@
     if(mascotMode==='off'||root.dataset.mascotChoice==='off'||mascotLoading||document.getElementById('mascot-dock'))return;
     mascotLoading=true;
     const mascotScript=document.createElement('script');
-    mascotScript.src='./mascot.js?v=2';
+    mascotScript.src='./js/mascot.js?v=3';
     if(mascotMode)mascotScript.dataset.mode=mascotMode;
     mascotScript.onload=mascotScript.onerror=()=>{mascotLoading=false;mascotScript.remove();};
     document.head.append(mascotScript);

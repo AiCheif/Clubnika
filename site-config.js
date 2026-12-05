@@ -50,7 +50,7 @@ window.NikaSiteConfig = {
         {
           "href": "https://live.vkvideo.ru/clubnika",
           "attrs": "data-live-platform=\"vkLive\"  target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"VK Video Live\"",
-          "html": "<span class=\"platform-mark\" aria-hidden=\"true\"><svg class=\"platform-icon\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0077ff\"/><path d=\"M12 0H19Q24 0 24 5V19Q24 24 19 24H12Q4 24 4 17V7Q4 0 12 0Z\" fill=\"#ff2442\"/><path d=\"M8 9v5.5h2.5M12 9v5.5M13.5 9l1.5 5.5L16.5 9M20 9h-2.2v5.5H20m-2.2-2.75H20\" fill=\"none\" stroke=\"#fff\" stroke-width=\".85\" stroke-linejoin=\"round\"/></svg></span><span>VK Video Live</span>"
+          "html": "<span class=\"platform-mark\" aria-hidden=\"true\"><svg class=\"platform-icon\" width=\"24\" height=\"24\" viewBox=\"-2.4 -2.4 28.8 28.8\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"5\" fill=\"#0077ff\"/><path d=\"M12 0H19Q24 0 24 5V19Q24 24 19 24H12Q4 24 4 17V7Q4 0 12 0Z\" fill=\"#ff2442\"/><path d=\"M8 9v5.5h2.5M12 9v5.5M13.5 9l1.5 5.5L16.5 9M20 9h-2.2v5.5H20m-2.2-2.75H20\" fill=\"none\" stroke=\"#fff\" stroke-width=\".85\" stroke-linejoin=\"round\"/></svg></span><span>VK Video Live</span>"
         }
       ]
     },

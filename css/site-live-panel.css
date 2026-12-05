@@ -330,7 +330,27 @@ main > .site-live-panel.is-post-stream{border-color:color-mix(in srgb,var(--gold
   border-color:var(--gold);
   background:color-mix(in srgb,var(--gold) 15%,transparent);
 }
-.site-live-order:not(.is-comment-cta){text-transform:uppercase;font-weight:850;letter-spacing:.035em}
+.site-live-order:not(.is-comment-cta){
+  text-transform:uppercase;
+  font-weight:900;
+  letter-spacing:.055em;
+  background-image:linear-gradient(115deg,var(--pink),color-mix(in srgb,var(--pink) 72%,white),var(--pink),color-mix(in srgb,var(--pink) 86%,black),var(--pink));
+  background-size:240% 100%;
+  background-position:0% 50%;
+  box-shadow:0 3px 14px color-mix(in srgb,var(--pink) 28%,transparent);
+  animation:liveOrderGradient 4.5s ease-in-out infinite alternate;
+}
+:root[data-theme="scarlet"] .site-live-order:not(.is-comment-cta){
+  background-image:linear-gradient(115deg,#e7b152,#fff3c4,#f2c66b,#c68a35,#fff0b8,#e7b152);
+  background-size:240% 100%;
+}
+:root[data-theme="winter"] .site-live-order:not(.is-comment-cta){
+  background-image:linear-gradient(115deg,#125681,#176b9a,#1e719e,#124e78,#176b9a);
+}
+@keyframes liveOrderGradient{
+  from{background-position:0% 50%}
+  to{background-position:100% 50%}
+}
 .site-live-order:not(.is-comment-cta):hover{filter:brightness(1.08)}
 
 @media(min-width:741px){
@@ -443,7 +463,9 @@ main > .site-live-panel.is-post-stream{border-color:color-mix(in srgb,var(--gold
 
 @media(prefers-reduced-motion:reduce){
   .live-beacon,.clock-roll-old,.clock-roll-new{animation:none}
+  .site-live-order:not(.is-comment-cta){animation:none}
 }
+html[data-anim="off"] .site-live-order:not(.is-comment-cta){animation:none}
 html[data-anim="off"] .live-beacon,
 html[data-anim="off"] .clock-roll-old,
 html[data-anim="off"] .clock-roll-new{animation:none}

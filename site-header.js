@@ -175,10 +175,4 @@
     document.head.appendChild(osScript);
   }
 
-  if (!document.querySelector('script[src*="site-live-player.js"]')) {
-    const livePlayerScript = document.createElement('script');
-    livePlayerScript.src = './js/site-live-player.js?v=1';
-    livePlayerScript.defer = true;
-    document.head.append(livePlayerScript);
-  }
 })();

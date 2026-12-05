@@ -1,5 +1,5 @@
 (() => {
-  const SOCIAL_STATS_URL = './remixes/release-social.json';
+  const SOCIAL_STATS_URL = './data/release-social.json';
 
   const goals = [
     { views: 10000, name: 'Клубничный старт', icon: '🍓' },
@@ -264,13 +264,7 @@
 
   async function fetchYouTube() {
     try {
-      const registryRes = await fetch('./remixes/projects.json', { cache: 'no-cache' });
-      if (!registryRes.ok) return null;
-      const registry = await registryRes.json();
-      const project = registry.projects?.find(p => p.id === registry.releaseProject);
-      if (!project?.ranking) return null;
-
-      const res = await fetch(`./${project.ranking}`, { cache: 'no-cache' });
+      const res = await fetch('./data/release-youtube.json', { cache: 'no-cache' });
       if (!res.ok) return null;
       const data = await res.json();
       if (!data.stats || !Number.isFinite(data.stats.views) || !Number.isFinite(data.stats.videoCount)) return null;

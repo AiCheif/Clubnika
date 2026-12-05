@@ -5,7 +5,7 @@
   const enabled=location.protocol==='https:'&&new URLSearchParams(location.search).get('demo')!=='1';
   const names=new Set(['song_order','song_catalog_open','song_payment_click','watch_stream','leave_comment','comment_page_open','music_listen','presave','presave_interest','create_short','create_short_interest','release_banner_open','release_snippet_click','release_share','challenge_step_view','release_prerelease_click','release_fan_video_click','release_create_click','release_hashtag_click','release_ideas_view','release_community_click','release_scroll_depth']);
   function track(event,params={}){
-    if(!enabled||!names.has(event))return;
+    if(!enabled||!window.NikaCookieConsent?.allowsAnalytics()||!names.has(event))return;
     // GTM retains omitted keys, so explicitly clear parameters absent from this event.
     const data={source_page:page,platform:undefined,song_title:undefined,song_artist:undefined,placement:undefined,snippet:undefined,video_id:undefined,scroll_percent:undefined};
     for(const key of ['platform','song_title','song_artist','placement','snippet','video_id'])if(typeof params[key]==='string'&&params[key].trim())data[key]=params[key].trim().slice(0,100);

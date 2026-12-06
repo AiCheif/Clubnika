@@ -139,7 +139,28 @@
       player.on('started', () => {
         if (!started) { started = true; unmute(); }
       });
-      if (isShort) player.on('ended', () => { if (isCurrent(token)) modal.close(); });
+      if (isShort) {
+        const closeClip = () => { if (isCurrent(token)) modal.close(); };
+        let lastTime = null, lastDuration = null;
+        player.on('ended', closeClip);
+        player.on('timeupdate', state => {
+          if (!isCurrent(token)) return;
+          let time, duration;
+          try {
+            time = Number(state?.time ?? player.getCurrentTime?.());
+            duration = Number(state?.duration ?? player.getDuration?.());
+          } catch { return; }
+          if (!Number.isFinite(time) || time < 0 || !Number.isFinite(duration) || duration <= 0) return;
+          // Some VK clips repeat without emitting ended. Detect the end of
+          // the actual media timeline, not a wall-clock playback timeout.
+          const atEnd = time >= duration - 0.12;
+          const restarted = lastTime !== null && lastDuration === duration &&
+            lastTime >= duration - 1 && time < 0.5 && time < lastTime;
+          if (atEnd || restarted) { closeClip(); return; }
+          lastTime = time;
+          lastDuration = duration;
+        });
+      }
     } catch { /* Playback remains available without the API. */ }
   }
 
@@ -173,6 +194,7 @@
     if (isVk) {
       vkUrl.searchParams.set('js_api', '1');
       vkUrl.searchParams.set('muted', '0');
+      if (isShort) vkUrl.searchParams.set('loop', '0');
     }
     iframe.src = isVk ? vkUrl.href : `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
     if (!modal.open) modal.showModal();

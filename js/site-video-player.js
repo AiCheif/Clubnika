@@ -16,7 +16,7 @@
   </div>
 </dialog>`);
   const modal = document.getElementById('video-modal');
-  const iframe = document.getElementById('video-modal-iframe');
+  let iframe = document.getElementById('video-modal-iframe');
   const titleEl = document.getElementById('video-modal-title');
   const metaEl = document.getElementById('video-modal-meta');
   const externalEl = document.getElementById('video-modal-external');
@@ -25,6 +25,41 @@
 
   let savedScrollY = 0;
   let lastTrigger = null;
+  let vkApi = null;
+  let vkPlayer = null;
+  let playbackToken = 0;
+
+  function loadVkApi() {
+    if (window.VK?.VideoPlayer) return Promise.resolve(window.VK);
+    if (!vkApi) vkApi = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://vk.com/js/api/videoplayer.js';
+      script.onload = () => window.VK?.VideoPlayer ? resolve(window.VK) : reject();
+      script.onerror = reject;
+      document.head.append(script);
+    }).catch(() => { vkApi = null; return null; });
+    return vkApi;
+  }
+
+  async function enableVkSound(token, frame) {
+    const api = await loadVkApi();
+    if (!api || token !== playbackToken || !modal.open) return;
+    try {
+      const player = api.VideoPlayer(frame);
+      vkPlayer = player;
+      const unmute = () => {
+        if (token !== playbackToken || !modal.open) return;
+        try { player.unmute(); } catch { /* Native sound control remains available. */ }
+      };
+      let initialized = false, started = false;
+      player.on('inited', () => {
+        if (!initialized && !started) { initialized = true; unmute(); }
+      });
+      player.on('started', () => {
+        if (!started) { started = true; unmute(); }
+      });
+    } catch { /* Playback remains available without the API. */ }
+  }
 
   function openPlayer(link) {
     const isVk = link.dataset.videoPlatform === 'vk';
@@ -50,8 +85,14 @@
     const platformName = isVk ? 'VK Видео' : 'YouTube';
     externalEl.textContent = `Открыть в ${platformName} ↗`;
     iframe.title = `Видеоплеер ${platformName}`;
+    const token = ++playbackToken;
+    if (isVk) {
+      vkUrl.searchParams.set('js_api', '1');
+      vkUrl.searchParams.set('muted', '0');
+    }
     iframe.src = isVk ? vkUrl.href : `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
     modal.showModal();
+    if (isVk) enableVkSound(token, iframe);
     return true;
   }
 
@@ -68,6 +109,17 @@
     if (event.target === modal) modal.close();
   });
   modal.addEventListener('close', () => {
+    ++playbackToken;
+    if (vkPlayer) {
+      const replacement = iframe.cloneNode(false);
+      replacement.src = 'about:blank';
+      const container = iframe.parentNode;
+      try { vkPlayer.destroy(); } catch { /* Replace the old frame below. */ }
+      if (iframe.parentNode) iframe.replaceWith(replacement);
+      else container.append(replacement);
+      vkPlayer = null;
+      iframe = replacement;
+    }
     iframe.src = 'about:blank';
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus({preventScroll: true});

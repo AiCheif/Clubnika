@@ -210,8 +210,8 @@
       platformNotice.hidden = !isVk() || vkReady || document.getElementById('translations')?.hidden;
       platformNotice.textContent = vkError ? 'Не удалось загрузить каталог VK Клипов. Попробуйте переключить площадку ещё раз.' : 'Загрузка каталога VK Клипов…';
     }
-    if (total && tabCount) total.textContent = isVk() ? String(available.length) : formatViews(available.reduce((sum,item)=>sum+(Number.isFinite(item.views)?item.views:0),0));
-    if (totalLabel && tabCount) totalLabel.textContent = isVk() ? 'клипов VK в коллекции' : originalTotalLabel;
+    if (total && tabCount) total.textContent = isVk() && !vkReady ? '…' : formatViews(available.reduce((sum,item)=>sum+(Number.isFinite(item.views)?item.views:0),0));
+    if (totalLabel && tabCount) totalLabel.textContent = isVk() ? 'просмотров клипов VK в коллекции' : originalTotalLabel;
     if (date && tabCount) date.hidden = isVk();
     const query = (search?.value || '').trim().toLocaleLowerCase('ru');
     currentResult = available.filter(item =>

@@ -95,7 +95,9 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-common.css?v=13">
 <link rel="stylesheet" href="css/site-anim.css?v=3">
 
-<link rel="stylesheet" href="css/index.css?v=16">
+<link rel="stylesheet" href="css/index.css?v=17">
+<link rel="stylesheet" href="css/site-video-player.css?v=1">
+<script src="js/site-video-player.js?v=3" defer></script>
 <link rel="stylesheet" href="css/site-premiere.css?v=16">
 <link rel="stylesheet" href="css/site-live-panel.css?v=12">
 <script src="js/site-config.js?v=16"></script>
@@ -121,16 +123,17 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       <div class="sectionhead">
         <div>
           <div class="eyebrow">ПЕРЕВОДЫ И КАВЕРЫ</div>
-          <h2>Песни без границ</h2>
+          <div class="shorts-heading-row"><h2>Песни без границ</h2>
+            <div class="home-video-platform" role="group" aria-label="Площадка просмотра">
+              <button type="button" data-home-video-platform="youtube" aria-pressed="false" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg></button>
+              <button type="button" data-home-video-platform="vk" aria-pressed="false" aria-label="VK Видео" title="VK Видео"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0077ff"/><path d="M12 0H19Q24 0 24 5V19Q24 24 19 24H12Q4 24 4 17V7Q4 0 12 0Z" fill="#ff2442"/><path d="m11 7 7 5-7 5z" fill="#fff"/></svg></button>
+            </div>
+          </div>
           <p>Мировые хиты на русском и любимые песни в новом исполнении.</p>
         </div>
       </div>
 
       <div class="shorts-caption">
-      <div class="home-video-platform" role="group" aria-label="Площадка просмотра">
-        <button type="button" data-home-video-platform="youtube" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg>YouTube</button>
-        <button type="button" data-home-video-platform="vk" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0077ff"/><path d="M12 0H19Q24 0 24 5V19Q24 24 19 24H12Q4 24 4 17V7Q4 0 12 0Z" fill="#ff2442"/><path d="m11 7 7 5-7 5z" fill="#fff"/></svg>VK</button>
-      </div>
       <a class="shorts-active-info" id="shorts-active-info" href="videos.html" target="_blank" rel="noopener noreferrer" hidden>
         <span class="shorts-feature-label" id="shorts-feature-label"></span>
         <strong class="shorts-active-title" id="shorts-active-title"></strong>
@@ -247,6 +250,11 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
         cancelAnimationFrame(statsFrame);
 
         activeBox.href = getShortHref(item);
+        activeBox.dataset.videoId = item.id || '';
+        activeBox.dataset.videoPlatform = item.platform === 'vk' ? 'vk' : 'youtube';
+        activeBox.dataset.videoType = 'short';
+        activeBox.dataset.videoPlayer = 'always';
+        activeBox.dataset.videoTitle = item.title || '';
         activeTitle.textContent = item.title || "";
         const collectedAt = new Date(item.collected_at || "");
         updatedLabel.textContent = item.platform === 'vk' ? 'Просмотры по данным VK Видео' : item.views_catalog_date ? `Просмотры по данным YouTube на ${item.views_catalog_date}` : Number.isNaN(collectedAt.getTime()) ? initialUpdatedLabel :
@@ -283,7 +291,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
           const fallback = item.platform === 'vk' ? 'img/vk-clips-placeholder.svg' : item.id ? `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/hqdefault.jpg` : "";
 
           return `
-            <a class="short-slide-card" data-spotlight href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.title)}">
+            <a class="short-slide-card" data-spotlight href="${esc(href)}" data-video-id="${esc(item.id)}" data-video-platform="${item.platform === 'vk' ? 'vk' : 'youtube'}" data-video-type="short" data-video-player="always" data-video-title="${esc(item.title)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.title)}">
               <span class="short-slide-thumb">
                 ${cover ? `<img src="${esc(cover)}" ${fallback ? `data-fallback="${esc(fallback)}"` : ""} alt="${esc(item.title)}" loading="${idx === 0 ? "eager" : "lazy"}" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback');}">` : ""}
                 <span class="short-slide-badge${isNewTop(item) ? ' short-slide-badge-new' : ''}">${isNewTop(item) ? 'Впервые в топе' : item.platform === 'vk' ? 'VK Клипы' : 'Shorts'}</span>
@@ -320,7 +328,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       function startAutoplay() {
         stopAutoplay();
         if (isAnimDisabled() || document.hidden || items.length <= 1) return;
-        timer = setInterval(() => stepTo(activeIndex + STEP, true), AUTOPLAY_MS);
+        timer = setInterval(() => { if (!document.querySelector('.video-modal[open]')) stepTo(activeIndex + STEP, true); }, AUTOPLAY_MS);
       }
 
       for (const el of [viewport, activeBox].filter(Boolean)) {

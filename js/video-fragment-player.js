@@ -694,13 +694,19 @@
   }
 
   function setViewMode(nextMode) {
-    viewMode = ['mini', 'controls', 'full'].includes(nextMode) ? nextMode : 'controls';
+    viewMode = ['collapsed', 'mini', 'controls', 'full'].includes(nextMode) ? nextMode : 'controls';
     stage.dataset.mode = viewMode;
+    document.body.classList.toggle('vfp-mode-collapsed', viewMode === 'collapsed');
     document.body.classList.toggle('vfp-mode-mini', viewMode === 'mini');
     document.body.classList.toggle('vfp-mode-full', viewMode === 'full');
     stage.querySelectorAll('[data-set-mode]').forEach(btn => {
       btn.setAttribute('aria-pressed', String(btn.dataset.setMode === viewMode));
     });
+    const collapseButton = stage.querySelector('[data-set-mode="collapsed"]');
+    const collapsed = viewMode === 'collapsed';
+    collapseButton.textContent = collapsed ? '＋' : '−';
+    collapseButton.title = collapsed ? 'Развернуть плеер' : 'Свернуть плеер';
+    collapseButton.setAttribute('aria-label', collapseButton.title);
 
     if (viewMode === 'mini') {
       requestAnimationFrame(() => {
@@ -712,7 +718,7 @@
   }
 
   stage.querySelectorAll('[data-set-mode]').forEach(btn => {
-    btn.onclick = () => setViewMode(btn.dataset.setMode);
+    btn.onclick = () => setViewMode(btn.dataset.setMode === 'collapsed' && viewMode === 'collapsed' ? 'controls' : btn.dataset.setMode);
   });
 
   // Перетаскивание в мини-режиме (работает и мышью, и пальцем)

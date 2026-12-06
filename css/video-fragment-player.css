@@ -589,3 +589,45 @@ body.vfp-mode-full {
 @media (max-width: 740px) {
   .vfp-stage[data-mode="controls"] { top: 52px; }
 }
+
+/* Полностью свёрнутый плеер: компактная панель без пересоздания iframe. */
+body.vfp-mode-collapsed .vfp-layout {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 960px;
+  padding-bottom: 88px;
+}
+.vfp-stage[data-mode="collapsed"] {
+  position: fixed;
+  inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px)) auto;
+  z-index: 120;
+  width: min(440px, calc(100% - 24px));
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 35%);
+}
+.vfp-stage[data-mode="collapsed"] .vfp-frame-wrap,
+.vfp-stage[data-mode="collapsed"] .vfp-progress,
+.vfp-stage[data-mode="collapsed"] .vfp-transport,
+.vfp-stage[data-mode="collapsed"] .vfp-error,
+.vfp-stage[data-mode="collapsed"] .vfp-queue-panel,
+.vfp-stage[data-mode="collapsed"] .vfp-now span,
+.vfp-stage[data-mode="collapsed"] .vfp-ext-link {
+  display: none !important;
+}
+.vfp-stage[data-mode="collapsed"] .vfp-now {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.vfp-stage[data-mode="collapsed"] .vfp-now strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .85rem;
+}
+.vfp-stage[data-mode="collapsed"] .vfp-modebar { margin: 0; flex-shrink: 0; }
+.vfp-stage[data-mode="collapsed"] .vfp-mode-btns button:not([data-set-mode="collapsed"]) { display: none; }
+.vfp-stage[data-mode="collapsed"] .vfp-mode-btns button { height: 36px; width: 36px; }

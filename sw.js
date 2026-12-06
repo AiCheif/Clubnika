@@ -1,5 +1,5 @@
 try{importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js')}catch(error){console.warn('OneSignal SDK unavailable:',error)}
-const CACHE='nika-catalog-pwa-v269';
+const CACHE='nika-catalog-pwa-v270';
 const BASE=new URL('./',self.location.href);
 const CORE=['./','./index.html','./songs.html','./originals.html','./originals.css','./js/originals.js','./about.html','./support.html','./release.html','./release-achievements.css','./js/release-achievements.js?v=2','./signs.html','./Nika-Catalog.html','./videos.html','./shorts.html','./data/shorts-data.js?v=7','./js/shorts.js?v=12','./news.html','./css/news.css?v=1','./js/news.js?v=3','./data/news-posts.json','./data/floating-menu.json','./site-nav.css','./site-common.css','./site-themes.css','./site-fonts.css','./css/site-anim.css?v=1','./fonts/cormorant-italic-cyrillic-ext.woff2','./fonts/cormorant-italic-cyrillic.woff2','./fonts/cormorant-italic-vietnamese.woff2','./fonts/cormorant-italic-latin-ext.woff2','./fonts/cormorant-italic-latin.woff2','./fonts/cormorant-normal-cyrillic-ext.woff2','./fonts/cormorant-normal-cyrillic.woff2','./fonts/cormorant-normal-vietnamese.woff2','./fonts/cormorant-normal-latin-ext.woff2','./fonts/cormorant-normal-latin.woff2','./fonts/manrope-normal-cyrillic-ext.woff2','./fonts/manrope-normal-cyrillic.woff2','./fonts/manrope-normal-greek.woff2','./fonts/manrope-normal-vietnamese.woff2','./fonts/manrope-normal-latin-ext.woff2','./fonts/manrope-normal-latin.woff2','./js/site-config.js','./js/site-original-songs.js','./js/site-tv-card.js','./img/tv-preview.png','./js/site-live-panel.js','./js/site-analytics.js','./js/site-header.js','./js/mascot.js','./js/site-footer.js','./js/site-settings.js','./data/viewer-comments.js','./js/site-viewer-quotes.js','./js/site-anim.js?v=1','./manifest.webmanifest','./img/icons/logo-ruby.png','./img/icons/icon-180.png','./img/icons/icon-192.png','./img/icons/icon-512.png','./img/icons/icon-maskable.png'];
 const APP_PAGES=new Set(['./','./index.html','./songs.html','./originals.html','./about.html','./support.html','./release.html','./signs.html','./Nika-Catalog.html','./videos.html','./shorts.html','./news.html'].map(p=>new URL(p,BASE).pathname));
@@ -106,6 +106,7 @@ CORE.push('./audio.html','./css/audio-player.css?v=10','./js/audio-player.js?v=1
 const relativeURL=p=>new URL(p,BASE).href;
 CORE.push('./js/news.js?v=4');
 CORE.push('./css/news.css?v=3');
+CORE.push('./js/site-header.js?v=18','./js/site-settings.js?v=1','./js/performances.js?v=8','./css/performances.css?v=6');
 async function cacheEntry(cache,url){try{const response=await fetch(url,{cache:'reload'});if(response.ok&&response.type!=='opaque')await cache.put(url,response)}catch{}}
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.all(CORE.map(p=>cacheEntry(cache,relativeURL(p))));await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('nika-catalog-pwa-')&&name!==CACHE)await caches.delete(name);await self.clients.claim()})()));
@@ -121,6 +122,7 @@ self.addEventListener('fetch',event=>{
   const isFloatingMenu=url.pathname===new URL('./data/floating-menu.json',BASE).pathname;
   const isNewsPosts=url.pathname===new URL('./data/news-posts.json',BASE).pathname;
   const isStreamHighlights=url.pathname===new URL('./data/stream-highlights.json',BASE).pathname;
-  if(!['image','style','script','font','manifest'].includes(request.destination)&&!releaseData&&!isFloatingMenu&&!isNewsPosts&&!isStreamHighlights)return;
-  event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(request,{cache:request.destination==='script'||request.destination==='style'||releaseData||isFloatingMenu||isNewsPosts||isStreamHighlights?'no-cache':'default'});if(response.ok&&response.type!=='opaque')await cache.put(request,response.clone());return response}catch{return await cache.match(request)||Response.error()}})());
+  const isVkPerformanceLinks=url.pathname===new URL('./data/vk-performance-links.json',BASE).pathname;
+  if(!['image','style','script','font','manifest'].includes(request.destination)&&!releaseData&&!isFloatingMenu&&!isNewsPosts&&!isStreamHighlights&&!isVkPerformanceLinks)return;
+  event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(request,{cache:request.destination==='script'||request.destination==='style'||releaseData||isFloatingMenu||isNewsPosts||isStreamHighlights||isVkPerformanceLinks?'no-cache':'default'});if(response.ok&&response.type!=='opaque')await cache.put(request,response.clone());return response}catch{return await cache.match(request)||Response.error()}})());
 });

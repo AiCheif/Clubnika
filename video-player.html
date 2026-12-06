@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Видеоплеер фрагментов — Ника Моисеева</title>
+  <link rel="stylesheet" href="css/site-fonts.css?v=2">
+  <link rel="stylesheet" href="css/site-themes.css">
+  <link rel="stylesheet" href="css/site-common.css?v=13">
+  <link rel="stylesheet" href="css/video-fragment-player.css?v=1">
+  <script src="js/video-fragment-player.js?v=1" defer></script>
+</head>
+<body class="vfp-body">
+<main class="wrap vfp-layout">
+  <!-- Левая / верхняя колонка: плеер и очередь -->
+  <section class="vfp-stage" aria-label="Видеоплеер">
+    <div class="vfp-frame-wrap">
+      <div id="vfp-yt-player"></div>
+      <div id="vfp-placeholder" class="vfp-placeholder">
+        Выберите песню, эфир или плейлист
+      </div>
+    </div>
+
+    <div class="vfp-now">
+      <strong id="vfp-title">Ничего не воспроизводится</strong>
+      <span id="vfp-meta"></span>
+      <a id="vfp-external" class="vfp-ext-link" target="_blank" rel="noopener noreferrer" hidden>Открыть на YouTube ↗</a>
+    </div>
+
+    <div class="vfp-progress">
+      <span id="vfp-elapsed">0:00</span>
+      <input id="vfp-seek" type="range" min="0" max="100" value="0" step="0.1" disabled aria-label="Позиция внутри песни">
+      <span id="vfp-duration">0:00</span>
+    </div>
+
+    <div class="vfp-transport">
+      <button type="button" id="vfp-shuffle" aria-pressed="false" title="Перемешать">⤨</button>
+      <button type="button" id="vfp-prev" title="Предыдущая">⏮</button>
+      <button type="button" id="vfp-play" class="primary" title="Пауза / Воспроизвести">▶</button>
+      <button type="button" id="vfp-next" title="Следующая">⏭</button>
+      <button type="button" id="vfp-repeat" aria-pressed="false" title="Повтор">↻</button>
+      <button type="button" id="vfp-queue-toggle" aria-expanded="false">≡ 0</button>
+    </div>
+
+    <p id="vfp-error" class="vfp-error" role="status"></p>
+
+    <section id="vfp-queue-panel" class="vfp-queue-panel" hidden>
+      <header class="vfp-queue-head">
+        <strong>Очередь</strong>
+        <span id="vfp-queue-summary"></span>
+      </header>
+      <div id="vfp-queue-items" class="vfp-queue-items"></div>
+    </section>
+  </section>
+
+  <!-- Правая / нижняя колонка: каталог и плейлисты -->
+  <section class="vfp-library" aria-label="Каталог исполнений">
+    <div class="vfp-tabs" role="group" aria-label="Разделы">
+      <button type="button" id="vfp-tab-songs" aria-pressed="true">Песни</button>
+      <button type="button" id="vfp-tab-streams" aria-pressed="false">Эфиры</button>
+      <button type="button" id="vfp-tab-playlists" aria-pressed="false">Плейлисты</button>
+    </div>
+
+    <div id="vfp-catalog-view">
+      <div class="vfp-controls">
+        <input id="vfp-search" type="search" placeholder="Поиск песни, исполнителя или даты" aria-label="Поиск">
+        <select id="vfp-sort" aria-label="Сортировка">
+          <option value="title">По названию</option>
+          <option value="newest">Сначала новые</option>
+          <option value="count">По числу исполнений</option>
+        </select>
+      </div>
+      <div class="vfp-actions">
+        <button type="button" id="vfp-play-all" class="primary" disabled>▶ Смотреть всё</button>
+        <button type="button" id="vfp-mix-all" class="outline" disabled>⤨ Перемешать</button>
+      </div>
+      <p id="vfp-status" role="status">Загрузка архива…</p>
+      <div id="vfp-list" class="vfp-list"></div>
+      <button type="button" id="vfp-more" class="outline vfp-more" hidden>Показать ещё</button>
+    </div>
+
+    <div id="vfp-playlists-view" hidden>
+      <div id="vfp-pl-index">
+        <form id="vfp-pl-create" class="vfp-pl-create">
+          <input id="vfp-pl-name" type="text" maxlength="40" placeholder="Название нового плейлиста" required>
+          <button type="submit" class="primary">+ Создать</button>
+        </form>
+        <div id="vfp-pl-cards" class="vfp-list"></div>
+      </div>
+
+      <div id="vfp-pl-detail" hidden>
+        <header class="vfp-pl-head">
+          <button type="button" id="vfp-pl-back" class="outline">← Все плейлисты</button>
+          <h2 id="vfp-pl-title"></h2>
+          <div class="vfp-actions">
+            <button type="button" id="vfp-pl-play" class="primary">▶ Смотреть</button>
+            <button type="button" id="vfp-pl-shuffle" class="outline">⤨</button>
+            <button type="button" id="vfp-pl-delete" class="outline">Удалить</button>
+          </div>
+        </header>
+        <div id="vfp-pl-tracks" class="vfp-list"></div>
+      </div>
+    </div>
+
+    <p id="vfp-notice" class="vfp-notice" role="status" hidden></p>
+  </section>
+</main>
+
+<!-- Диалог всех исполнений одной песни -->
+<dialog id="vfp-versions-dialog" class="vfp-dialog">
+  <header class="vfp-dialog-head">
+    <div>
+      <h2 id="vfp-versions-title"></h2>
+      <small id="vfp-versions-meta"></small>
+    </div>
+    <button type="button" id="vfp-versions-close" aria-label="Закрыть">×</button>
+  </header>
+  <button type="button" id="vfp-versions-play" class="primary">▶ Смотреть все исполнения</button>
+  <div id="vfp-versions-items" class="vfp-list"></div>
+</dialog>
+
+<!-- Диалог добавления трека в плейлист -->
+<dialog id="vfp-picker-dialog" class="vfp-dialog">
+  <header class="vfp-dialog-head">
+    <h2 id="vfp-picker-title">Добавить в плейлист</h2>
+    <button type="button" id="vfp-picker-close" aria-label="Закрыть">×</button>
+  </header>
+  <div id="vfp-picker-list" class="vfp-list"></div>
+  <form id="vfp-picker-create" class="vfp-pl-create">
+    <input id="vfp-picker-new" type="text" maxlength="40" placeholder="Новый плейлист…">
+    <button type="submit" class="primary">+</button>
+  </form>
+</dialog>
+</body>
+</html>

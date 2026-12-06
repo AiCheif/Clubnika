@@ -28,3 +28,62 @@
    });
  });
 })();
+
+/* Performance links use the real timestamp of the selected platform. */
+(()=>{
+ const key='nika.video.platform';
+ let platform='youtube', links=new Map(), pending=null;
+ try{if(localStorage.getItem(key)==='vk')platform='vk';}catch{}
+ const get=()=>platform;
+ const set=value=>{
+   if(!['youtube','vk'].includes(value)||value===platform)return;
+   platform=value;
+   try{localStorage.setItem(key,value);}catch{}
+   document.dispatchEvent(new CustomEvent('clubnika:video-platform-change',{detail:{platform}}));
+ };
+ const loadLinks=()=>{
+   if(!pending)pending=fetch('data/vk-performance-links.json',{cache:'no-cache'}).then(response=>{
+     if(!response.ok)throw new Error('VK links unavailable');
+     return response.json();
+   }).then(data=>{
+     const map=new Map();
+     for(const stream of data.links||[]){
+       if(!/^[\w-]{11}$/.test(stream.youtubeId)||!/^-[0-9]+_[0-9]+$/.test(stream.vkId))continue;
+       for(const entry of stream.performances||[]){
+         if(!Number.isSafeInteger(entry.youtubeSeconds)||!Number.isSafeInteger(entry.vkSeconds)||entry.youtubeSeconds<0||entry.vkSeconds<0)continue;
+         let url;try{url=new URL(entry.vkUrl);}catch{continue;}
+         if(url.origin!=='https://vkvideo.ru'||url.pathname!==`/live${stream.vkId}`||!/^\d+h\d+m\d+s$/.test(url.searchParams.get('t')||''))continue;
+         map.set(`${stream.youtubeId}:${entry.youtubeSeconds}`,{url:url.href,time:entry.vkTime,seconds:entry.vkSeconds});
+       }
+     }
+     links=map;
+     return links;
+   }).catch(()=>{pending=null;return links;});
+   return pending;
+ };
+ const find=(videoId,seconds)=>platform==='vk'?links.get(`${videoId}:${seconds}`)||null:null;
+ window.NikaVideoPreference={get,set,loadLinks,find};
+ const originals=new WeakMap();
+ async function applySongPage(){
+   const anchors=[...document.querySelectorAll('.song-recording,.song-video,.song-intro .originals-quick a')];
+   if(!anchors.length)return;
+   if(get()==='vk')await loadLinks();
+   for(const anchor of anchors){
+     if(!originals.has(anchor)){
+       let url;try{url=new URL(anchor.href);}catch{continue;}
+       const id=url.searchParams.get('v'),time=url.searchParams.get('t');
+       if(url.hostname!=='www.youtube.com'||url.pathname!=='/watch'||!/^\d+s$/.test(time||'')||!/^[-\w]{11}$/.test(id||''))continue;
+       originals.set(anchor,{href:anchor.href,id,seconds:parseInt(time,10),aria:anchor.getAttribute('aria-label'),label:anchor.getAttribute('title'),time:anchor.querySelector('small')?.textContent});
+     }
+     const original=originals.get(anchor);if(!original)continue;
+     const vk=find(original.id,original.seconds);
+     anchor.href=vk?.url||original.href;
+     anchor.dataset.videoPlatform=vk?'vk':'youtube';
+     if(original.aria)anchor.setAttribute('aria-label',vk?original.aria.replace(/YouTube/g,'VK Видео'):original.aria);
+     if(vk)anchor.title='Смотреть в VK Видео';else if(original.label!==null)anchor.title=original.label;else anchor.removeAttribute('title');
+     const time=anchor.querySelector('small');if(time&&original.time!=null)time.textContent=vk?.time||original.time;
+   }
+ }
+ document.addEventListener('DOMContentLoaded',applySongPage);
+ document.addEventListener('clubnika:video-platform-change',applySongPage);
+})();

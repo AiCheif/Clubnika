@@ -47,14 +47,16 @@
     for (const entry of group.entries) {
       const date = entry.date ? dateFormat.format(new Date(entry.date)) : 'Дата неизвестна';
       const link = make('a','performance-link');
-      link.href = `https://www.youtube.com/watch?v=${entry.videoId}&t=${entry.seconds}s`;
+      const vk = window.NikaVideoPreference?.find(entry.videoId,entry.seconds);
+      link.href = vk?.url || `https://www.youtube.com/watch?v=${entry.videoId}&t=${entry.seconds}s`;
       link.target = '_blank'; link.rel = 'noopener noreferrer';
-      link.dataset.videoId = entry.videoId;
-      link.dataset.start = String(entry.seconds);
+      link.dataset.videoPlatform = vk ? 'vk' : 'youtube';
+      if(!vk){link.dataset.videoId = entry.videoId;link.dataset.start = String(entry.seconds);}
       link.dataset.videoTitle = `${group.song} — ${group.artist}`;
       link.dataset.videoMeta = `Эфир от ${date}`;
       link.setAttribute('aria-label', `${group.song}: смотреть исполнение (${date})`);
-      link.title = date;
+      link.title = `${date} · ${vk?'VK Видео':'YouTube'}`;
+      link.setAttribute('aria-label',`${link.getAttribute('aria-label')} — ${vk?'VK Видео':'YouTube'}`);
       const preview = make('span','performance-preview');
       const image = make('img'); image.alt = ''; image.loading = 'lazy'; image.decoding = 'async';
       const fallback = `https://i.ytimg.com/vi/${entry.videoId}/hqdefault.jpg`;
@@ -64,6 +66,7 @@
       });
       image.src = entry.cover;
       preview.append(image);
+      preview.append(make('span','performance-platform',vk?'VK Видео':'YouTube'));
       link.append(preview,make('span','performance-entry-date',date));
       fragment.append(link);
     }
@@ -120,6 +123,7 @@
       const response = await fetch('data/performances.json',{cache:'no-cache'});
       if (!response.ok) throw new Error('Archive unavailable');
       const streams = await response.json();
+      if(window.NikaVideoPreference?.get()==='vk')await window.NikaVideoPreference.loadLinks();
       const map = new Map();
       for (const stream of streams) {
         if (!/^[\w-]{11}$/.test(stream.videoId)) continue;
@@ -173,6 +177,10 @@
   search.addEventListener('input',()=>{limit=20;render();});
   sort.addEventListener('change',()=>{limit=20;render();});
   more.addEventListener('click',()=>{limit+=20;render();});
+  document.addEventListener('clubnika:video-platform-change',async()=>{
+    if(window.NikaVideoPreference?.get()==='vk')await window.NikaVideoPreference.loadLinks();
+    if(loaded)render();
+  });
   const params = new URLSearchParams(location.search);
   const initial = panels.findIndex(panel => panel.id === params.get('view'));
   if (initial>=0) {

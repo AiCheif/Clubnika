@@ -47,6 +47,15 @@
     }
     if (Number.isFinite(item.views)) copy.append(make('span', 'short-views', `${formatViews(item.views)} просмотров`));
     link.append(preview, copy);
+    const songPage = window.NikaSongPages?.[item.id];
+    if (songPage && /^music\/[a-z0-9-]+\.html$/.test(songPage)) {
+      const wrapper = make('div', 'short-card-with-info');
+      const info = make('a', 'short-song-info', 'О песне →');
+      info.href = songPage;
+      info.setAttribute('aria-label', `О песне: ${displayTitle}`);
+      wrapper.append(link, info);
+      return wrapper;
+    }
     return link;
   }
 

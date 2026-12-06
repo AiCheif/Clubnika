@@ -96,7 +96,15 @@
         if (selectedKey === group.id) collapseExpanded();
         else expandGroup(group,card,header,dates);
       });
-      card.append(header,dates); fragment.append(card);
+      card.append(header);
+      const songPage=window.NikaPerformancePages?.[group.id];
+      if(songPage&&/^music\/[a-z0-9-]+\.html$/.test(songPage)){
+        const info=make('a','performance-song-info','О песне →');
+        info.href=songPage;
+        info.setAttribute('aria-label',`О песне: ${group.song}`);
+        card.append(info);
+      }
+      card.append(dates); fragment.append(card);
       if (previouslySelected === group.id) expandGroup(group,card,header,dates);
     }
     list.replaceChildren(fragment);

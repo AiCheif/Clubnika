@@ -129,6 +129,10 @@
 .short-card:hover {
   border-color: var(--gold);
 }
+.short-card-with-info{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.short-card-with-info .short-card{border:0;border-radius:0;flex:1}
+.short-song-info{display:block;padding:9px 11px;color:var(--gold);font-size:13px;font-weight:700;border-top:1px solid var(--line);text-align:center}
+.short-song-info:hover{text-decoration:underline}
 .short-preview {
   position: relative;
   display: grid;

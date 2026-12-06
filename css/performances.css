@@ -25,3 +25,5 @@
 .performance-entry-date{display:block;padding:5px 4px;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .performance-more{display:block;margin:16px auto 0;padding:10px 20px;border:1px solid var(--gold);border-radius:9px;color:var(--gold);background:transparent;font-weight:700;min-height:44px}
 @media(max-width:540px){.video-tabs button{padding:8px 5px;font-size:14px}.performance-card-header{padding:8px 10px;gap:8px}.performance-dates{padding:2px 10px 10px}.performance-link{min-height:44px}.performance-count{font-size:11px;padding:3px 6px}.performance-song{font-size:16px}}
+.performance-song-info{display:block;color:var(--gold);font-size:13px;font-weight:700;padding:8px 14px;border-top:1px solid var(--line);text-align:right}
+.performance-song-info:hover{text-decoration:underline}

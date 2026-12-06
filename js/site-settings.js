@@ -53,7 +53,12 @@
          if(!Number.isSafeInteger(entry.youtubeSeconds)||!Number.isSafeInteger(entry.vkSeconds)||entry.youtubeSeconds<0||entry.vkSeconds<0)continue;
          let url;try{url=new URL(entry.vkUrl);}catch{continue;}
          if(url.origin!=='https://vkvideo.ru'||url.pathname!==`/live${stream.vkId}`||!/^\d+h\d+m\d+s$/.test(url.searchParams.get('t')||''))continue;
-         map.set(`${stream.youtubeId}:${entry.youtubeSeconds}`,{url:url.href,time:entry.vkTime,seconds:entry.vkSeconds});
+         const [ownerId,videoId]=stream.vkId.split('_');
+         const seconds=entry.vkSeconds;
+         const time=`${Math.floor(seconds/3600)}h${Math.floor(seconds%3600/60)}m${seconds%60}s`;
+         const playerUrl=new URL('https://vkvideo.ru/video_ext.php');
+         playerUrl.search=new URLSearchParams({oid:ownerId,id:videoId,t:time.replace(/^0h/,''),autoplay:'1'});
+         map.set(`${stream.youtubeId}:${entry.youtubeSeconds}`,{url:playerUrl.href,time:entry.vkTime,seconds});
        }
      }
      links=map;

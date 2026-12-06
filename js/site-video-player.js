@@ -27,8 +27,13 @@
   let lastTrigger = null;
 
   function openPlayer(link) {
+    const isVk = link.dataset.videoPlatform === 'vk';
     const videoId = link.dataset.videoId;
-    if (!/^[\w-]{11}$/.test(videoId || '')) return false;
+    let vkUrl;
+    if (isVk) {
+      try { vkUrl = new URL(link.href); } catch { return false; }
+      if (vkUrl.origin !== 'https://vkvideo.ru' || vkUrl.pathname !== '/video_ext.php') return false;
+    } else if (!/^[\w-]{11}$/.test(videoId || '')) return false;
     const isShort = link.dataset.videoType === 'short';
     const start = Math.max(0, parseInt(link.dataset.start || '0', 10) || 0);
     const params = new URLSearchParams({autoplay: '1', rel: '0', playsinline: '1'});
@@ -42,16 +47,19 @@
     metaEl.textContent = link.dataset.videoMeta || '';
     metaEl.hidden = !metaEl.textContent;
     externalEl.href = link.href;
-    iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
+    const platformName = isVk ? 'VK Видео' : 'YouTube';
+    externalEl.textContent = `Открыть в ${platformName} ↗`;
+    iframe.title = `Видеоплеер ${platformName}`;
+    iframe.src = isVk ? vkUrl.href : `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
     modal.showModal();
     return true;
   }
 
   document.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest('a[data-video-id]');
+    const link = event.target.closest('a[data-video-id], a[data-video-platform="vk"]');
     if (!link) return;
-    if (link.dataset.videoPlayer !== 'always' && window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (link.dataset.videoPlatform !== 'vk' && link.dataset.videoPlayer !== 'always' && window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     if (openPlayer(link)) event.preventDefault();
   });
 

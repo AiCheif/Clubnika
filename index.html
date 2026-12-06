@@ -95,7 +95,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-common.css?v=13">
 <link rel="stylesheet" href="css/site-anim.css?v=3">
 
-<link rel="stylesheet" href="css/index.css?v=15">
+<link rel="stylesheet" href="css/index.css?v=16">
 <link rel="stylesheet" href="css/site-premiere.css?v=16">
 <link rel="stylesheet" href="css/site-live-panel.css?v=12">
 <script src="js/site-config.js?v=16"></script>
@@ -127,6 +127,10 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       </div>
 
       <div class="shorts-caption">
+      <div class="home-video-platform" role="group" aria-label="Площадка просмотра">
+        <button type="button" data-home-video-platform="youtube" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg>YouTube</button>
+        <button type="button" data-home-video-platform="vk" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0077ff"/><path d="M12 0H19Q24 0 24 5V19Q24 24 19 24H12Q4 24 4 17V7Q4 0 12 0Z" fill="#ff2442"/><path d="m11 7 7 5-7 5z" fill="#fff"/></svg>VK</button>
+      </div>
       <a class="shorts-active-info" id="shorts-active-info" href="videos.html" target="_blank" rel="noopener noreferrer" hidden>
         <span class="shorts-feature-label" id="shorts-feature-label"></span>
         <strong class="shorts-active-title" id="shorts-active-title"></strong>
@@ -151,6 +155,9 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
     <script>
     (() => {
       const SUMMARY_URL = "./data/shorts-summary.json";
+      const VK_LINKS_URL = "./data/vk-clips.json";
+      const MIN_YOUTUBE_VIEWS = 1000000;
+      const MIN_VK_VIEWS = 500000;
       const SHORTS_DIR = "img/shorts";
       const AUTOPLAY_MS = 5000;
       const NEW_TOP_MS = 7 * 24 * 60 * 60 * 1000;
@@ -165,6 +172,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       const updatedLabel = document.getElementById("shorts-updated");
       const initialUpdatedLabel = updatedLabel.textContent;
       const featureLabel = document.getElementById("shorts-feature-label");
+      const platformButtons = [...document.querySelectorAll('[data-home-video-platform]')];
       if (!root || !track || !viewport) return;
 
       let items = [];
@@ -172,6 +180,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       let timer = null;
       let captionAnimation = null;
       let statsFrame = 0;
+      let loadToken = 0;
       const reducedQuery = matchMedia("(prefers-reduced-motion: reduce)");
       const isAnimDisabled = () =>
         document.documentElement.dataset.anim === "off" ||
@@ -180,7 +189,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       function formatViews(num) {
         const n = Number(num);
         if (num == null || num === "" || !Number.isFinite(n) || n < 0) return "";
-        if (n >= 1000000) return `${(n / 1000000).toFixed(1).replace(".", ",").replace(/,0$/, "")} млн`;
+        if (n >= 999500) return `${(n / 1000000).toFixed(1).replace(".", ",").replace(/,0$/, "")} млн`;
         if (n >= 1000) return `${Math.round(n / 1000)} тыс.`;
         return n.toLocaleString("ru-RU");
       }
@@ -189,7 +198,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
         const counters = [...activeMeta.querySelectorAll("[data-short-count]")];
         if (!counters.length || typeof requestAnimationFrame !== "function") return;
         const formatStep = (value, target) => {
-          if (target >= 1000000) return `${(value / 1000000).toFixed(1).replace(".", ",").replace(/,0$/, "")} млн`;
+          if (target >= 1000000 || value >= 999500) return `${(value / 1000000).toFixed(1).replace(".", ",").replace(/,0$/, "")} млн`;
           if (target >= 1000) return `${Math.round(value / 1000)} тыс.`;
           return Math.round(value).toLocaleString("ru-RU");
         };
@@ -240,7 +249,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
         activeBox.href = getShortHref(item);
         activeTitle.textContent = item.title || "";
         const collectedAt = new Date(item.collected_at || "");
-        updatedLabel.textContent = item.views_catalog_date ? `Просмотры по данным YouTube на ${item.views_catalog_date}` : Number.isNaN(collectedAt.getTime()) ? initialUpdatedLabel :
+        updatedLabel.textContent = item.platform === 'vk' ? 'Просмотры по данным VK Видео' : item.views_catalog_date ? `Просмотры по данным YouTube на ${item.views_catalog_date}` : Number.isNaN(collectedAt.getTime()) ? initialUpdatedLabel :
           `Просмотры по данным YouTube на ${collectedAt.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Moscow" })}`;
         featureLabel.textContent = item.rank ? `★ Топ ${item.rank}` : "★ Популярное";
 
@@ -261,7 +270,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       }
 
       function renderCards(data) {
-        items = Array.isArray(data) ? data.filter((x) => x && (x.title || x.id)) : [];
+        items = Array.isArray(data) ? data.filter((x) => x && (x.title || x.id) && (x.platform === 'vk' ? Number(x.views ?? x.catalog_views) > MIN_VK_VIEWS : Number(x.views ?? x.catalog_views) >= MIN_YOUTUBE_VIEWS)) : [];
         if (!items.length) {
           root.hidden = true;
           if (activeBox) activeBox.hidden = true;
@@ -271,13 +280,13 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
         track.innerHTML = items.map((item, idx) => {
           const href = getShortHref(item);
           const cover = resolveCover(item);
-          const fallback = item.id ? `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/hqdefault.jpg` : "";
+          const fallback = item.platform === 'vk' ? 'img/vk-clips-placeholder.svg' : item.id ? `https://i.ytimg.com/vi/${encodeURIComponent(item.id)}/hqdefault.jpg` : "";
 
           return `
             <a class="short-slide-card" data-spotlight href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.title)}">
               <span class="short-slide-thumb">
                 ${cover ? `<img src="${esc(cover)}" ${fallback ? `data-fallback="${esc(fallback)}"` : ""} alt="${esc(item.title)}" loading="${idx === 0 ? "eager" : "lazy"}" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback');}">` : ""}
-                <span class="short-slide-badge${isNewTop(item) ? ' short-slide-badge-new' : ''}">${isNewTop(item) ? 'Впервые в топе' : 'Shorts'}</span>
+                <span class="short-slide-badge${isNewTop(item) ? ' short-slide-badge-new' : ''}">${isNewTop(item) ? 'Впервые в топе' : item.platform === 'vk' ? 'VK Клипы' : 'Shorts'}</span>
                 <span class="short-slide-play" aria-hidden="true">▶</span>
               </span>
             </a>
@@ -335,16 +344,35 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
         }
       }, { passive: true });
 
-      fetch(SUMMARY_URL, { cache: "no-store" })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((json) => {
-          renderCards(json);
+      async function loadTop() {
+        const token = ++loadToken;
+        const vk = window.NikaVideoPreference?.get() === 'vk';
+        const selected = vk ? 'vk' : 'youtube';
+        platformButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.homeVideoPlatform===selected)));
+        const picker = document.getElementById('video-platform-picker');
+        if(picker)picker.value=selected;
+        stopAutoplay();
+        try {
+          const response = await fetch(vk ? VK_LINKS_URL : SUMMARY_URL, {cache:'no-store'});
+          if (!response.ok) throw new Error('Top catalog unavailable');
+          const data = await response.json();
+          let rows = data;
+          if (vk) {
+            rows = (data.items||[]).filter(entry=>/^-211665841_\d+$/.test(entry.id)&&entry.platform==='vk'&&entry.views>MIN_VK_VIEWS)
+              .sort((a,b)=>b.views-a.views).map((x,i)=>({...x,rank:i+1}));
+          }
+          if(token!==loadToken)return;
+          renderCards(rows);
           startAutoplay();
-        })
-        .catch(() => {
-          root.hidden = true;
-          if (activeBox) activeBox.hidden = true;
-        });
+        } catch {
+          if(token!==loadToken)return;
+          root.hidden=true;
+          if(activeBox)activeBox.hidden=true;
+        }
+      }
+      document.addEventListener('clubnika:video-platform-change',loadTop);
+      platformButtons.forEach(button=>button.addEventListener('click',()=>window.NikaVideoPreference?.set(button.dataset.homeVideoPlatform)));
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadTop,{once:true});else loadTop();
     })();
     </script>
   </section>

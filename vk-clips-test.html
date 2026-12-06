@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VK Клипы — тест</title>
+<style>body{font:16px system-ui;background:#171717;color:#eee;margin:16px;text-align:center}iframe{width:min(90vw,38vh,360px);aspect-ratio:9/16;border:0;background:#000}button{font:inherit;padding:8px;margin:4px}pre{white-space:pre-wrap;text-align:left;max-width:640px;margin:auto}</style>
+<h1>VK Клипы — проверка плеера</h1>
+<p>Два клипа Ники. После окончания первого должен включиться второй.</p>
+<button id="start">Начать тест</button><button id="next" disabled>Следующий клип</button>
+<p id="status">Ожидает запуска</p>
+<div id="stage"></div><pre id="log"></pre>
+<script src="https://vk.com/js/api/videoplayer.js"></script>
+<script>
+const ids=['456240312','456240307'];
+const start=document.getElementById('start'),next=document.getElementById('next'),status=document.getElementById('status'),stage=document.getElementById('stage'),log=document.getElementById('log');
+let index=-1,player=null;
+const report=text=>{log.textContent+=text+'\n'};
+function playClip(i){
+  if(i>=ids.length){status.textContent='УСПЕХ: очередь завершена';next.disabled=true;return;}
+  index=i;next.disabled=false;
+  if(player){player.destroy();player=null;}
+  const frame=document.createElement('iframe');
+  frame.title=`VK Клип ${i+1}`;frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;
+  frame.src=`https://vkvideo.ru/video_ext.php?oid=-211665841&id=${ids[i]}&autoplay=1&js_api=1`;
+  stage.replaceChildren(frame);status.textContent=`Клип ${i+1} из ${ids.length}: загрузка`;
+  if(!window.VK?.VideoPlayer){report('API VK недоступен. Проверьте воспроизведение вручную.');return;}
+  player=VK.VideoPlayer(frame);
+  player.on('inited',()=>{if(index===i){report(`Клип ${i+1}: API готов`);status.textContent=`Клип ${i+1}: готов. При необходимости нажмите Play.`;}});
+  player.on('started',()=>{if(index===i){report(`Клип ${i+1}: started`);status.textContent=`Клип ${i+1}: воспроизводится`;}});
+  player.on('timeupdate',s=>{if(index===i&&Number.isFinite(s?.time))status.textContent=`Клип ${i+1}: ${s.time.toFixed(1)} / ${Number(s.duration||0).toFixed(1)} с`;});
+  player.on('ended',()=>{if(index===i){report(`Клип ${i+1}: ended — автоматический переход`);playClip(i+1);}});
+  player.on('error',()=>{if(index===i){report(`Клип ${i+1}: ошибка`);status.textContent='Ошибка плеера';}});
+}
+start.onclick=()=>{start.disabled=true;playClip(0);};
+next.onclick=()=>{report('Ручной переход');playClip(index+1);};
+</script>
+</html>

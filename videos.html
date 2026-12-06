@@ -65,7 +65,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <script src="js/site-anim.js?v=5" defer></script>
 <link rel="stylesheet" href="css/shorts.css?v=4">
 <link rel="stylesheet" href="css/site-video-player.css?v=1">
-<link rel="stylesheet" href="css/performances.css?v=6">
+<link rel="stylesheet" href="css/performances.css?v=8">
 <link rel="stylesheet" href="css/stream-highlights.css?v=2">
 <script src="js/site-config.js?v=16"></script>
 <script src="js/site-analytics.js?v=8" defer></script>
@@ -76,7 +76,9 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <script src="js/site-header.js?v=18" data-page="videos.html"></script>
 <main class="wrap shorts-page">
 <script src="js/site-premiere.js?v=11"></script>
-<div class="video-tabs" role="tablist" aria-label="Мои видео"><button id="video-tab-shorts" type="button" role="tab" aria-selected="true" aria-controls="translations">Шортсы</button><button id="video-tab-performances" type="button" role="tab" aria-selected="false" aria-controls="performances" tabindex="-1">Песни из эфиров</button><button id="video-tab-moments" type="button" role="tab" aria-selected="false" aria-controls="moments" tabindex="-1">Моменты эфиров</button></div>
+<div class="video-platform-controls" role="group" aria-label="Площадка просмотра"><span>Площадка просмотра:</span><button type="button" data-catalog-platform="youtube" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg>YouTube</button><button type="button" data-catalog-platform="vk" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0077ff"/><path d="M12 0H19Q24 0 24 5V19Q24 24 19 24H12Q4 24 4 17V7Q4 0 12 0Z" fill="#ff2442"/><path d="m11 7 7 5-7 5z" fill="#fff"/></svg>VK Видео</button></div>
+<div class="video-tabs" role="tablist" aria-label="Мои видео"><button id="video-tab-shorts" type="button" role="tab" aria-selected="true" aria-controls="translations">Шортсы <span class="video-tab-count" id="shorts-tab-count">…</span></button><button id="video-tab-performances" type="button" role="tab" aria-selected="false" aria-controls="performances" tabindex="-1">Песни из эфиров <span class="video-tab-count" id="performances-tab-count">…</span></button><button id="video-tab-moments" type="button" role="tab" aria-selected="false" aria-controls="moments" tabindex="-1">Моменты эфиров <span class="video-tab-count" id="moments-tab-count">…</span></button></div>
+<p id="video-platform-notice" class="shorts-count" role="status" hidden>Для этой вкладки каталог VK Видео ещё не подготовлен. Пока доступны записи YouTube.</p>
 <section class="shorts-section" id="translations" role="tabpanel" aria-labelledby="video-tab-shorts">
   <div class="sectionhead">
     <div><div class="eyebrow">ПЕРЕВОДЫ, КАВЕРЫ И АВТОРСКИЕ ПЕСНИ</div><h1>Песни без границ</h1><p>Мировые хиты на русском, любимые песни в новом исполнении и мои авторские композиции.</p></div>
@@ -129,9 +131,9 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <script src="js/site-footer.js?v=7"></script>
 <script src="data/shorts-data.js?v=9"></script>
 <script src="data/song-page-links.js?v=3"></script>
-<script src="js/shorts.js?v=18"></script>
-<script src="js/performances.js?v=8"></script>
-<script src="js/stream-highlights.js?v=4"></script>
+<script src="js/shorts.js?v=19"></script>
+<script src="js/performances.js?v=12"></script>
+<script src="js/stream-highlights.js?v=6"></script>
 <script src="js/site-video-player.js?v=1" defer></script>
 <script src="js/video-analytics.js?v=2" defer></script>
 </body></html>

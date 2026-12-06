@@ -3,6 +3,7 @@
   'use strict';
 
   const DATA_URL = './data/news-posts.json';
+  const STATISTICS_URL = './data/daily-news.json';
   const PAGE_SIZE = 6;
   const ENABLE_VK = false; // Временно отключить ВК
 
@@ -55,6 +56,16 @@
     const kind = String(raw.type || '').toLowerCase();
     const url = safeUrl(raw.url);
     const timestamp = parseTimestamp(raw.date);
+
+    if (kind === 'statistics') {
+      const title = String(raw.title || '').trim();
+      if (!title || !timestamp) return null;
+      return {
+        type: 'statistics', key: String(raw.id || `stats_${idx}`), order: idx,
+        timestamp, title, paragraphs: Array.isArray(raw.paragraphs) ? raw.paragraphs.filter(p => typeof p === 'string') : [],
+        url: /^https:\/\//i.test(url) ? url : raw.category === 'release' ? './release.html' : ''
+      };
+    }
 
     // 1. Запись сообщества YouTube
     if (kind === 'youtube' || (!raw.ownerId && !raw.owner_id && !raw.embed && /youtube\.com|youtu\.be/i.test(url))) {
@@ -206,13 +217,65 @@
     return article;
   }
 
+  function renderStatisticsCard(post) {
+    const article = document.createElement('article');
+    article.className = 'news-card news-card--statistics';
+    article.innerHTML = `
+      <header class="news-card-head">
+        <span class="news-card-source">🍓 Наши достижения</span>
+        <time datetime="${new Date(post.timestamp).toISOString().slice(0, 10)}">${new Date(post.timestamp).toLocaleDateString('ru-RU', { timeZone: 'UTC' })}</time>
+      </header>
+      <h2 class="news-card-title">${esc(post.title)}</h2>
+      ${post.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}
+      ${post.url ? `<a class="news-stat-link" href="${esc(post.url)}">Подробнее ↗</a>` : ''}
+    `;
+    return article;
+  }
+
+  function getSignPosts() {
+    const albums = Array.isArray(window.SIGN_ALBUMS) ? window.SIGN_ALBUMS : [];
+    const posts = new Map();
+    for (const album of albums) {
+      if (!album || !/^\d{4}-\d{2}-\d{2}$/.test(album.date) || !Array.isArray(album.items) || !album.items.length) continue;
+      const timestamp = parseTimestamp(album.date);
+      if (!timestamp) continue;
+      const photos = album.items.filter(item => item.type === 'photo').length;
+      const videos = album.items.filter(item => item.type === 'video').length;
+      posts.set(album.date, {
+        type: 'signs', key: `signs_${album.date}`, order: 0, timestamp,
+        date: album.date, image: safeUrl(album.cover), photos, videos,
+        url: `./signs.html#album-${album.date}`
+      });
+    }
+    return [...posts.values()];
+  }
+
+  function renderSignCard(post) {
+    const article = document.createElement('article');
+    article.className = 'news-card news-card--signs';
+    const date = new Date(post.timestamp).toLocaleDateString('ru-RU', { timeZone: 'UTC' });
+    article.innerHTML = `
+      <header class="news-card-head">
+        <span class="news-card-source">🍓 Сигны</span>
+        <time datetime="${esc(post.date)}">${esc(date)}</time>
+      </header>
+      <h2 class="news-card-title">Сигны от ${esc(date)}</h2>
+      <a class="news-sign-stage" href="${esc(post.url)}">
+        ${post.image ? `<img src="${esc(post.image)}" alt="Обложка альбома сигн от ${esc(date)}" loading="lazy" decoding="async">` : ''}
+        <span>Фото: ${post.photos} · Видео: ${post.videos}</span>
+        <strong>Открыть альбом ↗</strong>
+      </a>
+    `;
+    return article;
+  }
+
   function renderBatch() {
     const slice = allPosts.slice(renderedCount, renderedCount + PAGE_SIZE);
     if (!slice.length) return;
 
     const fragment = document.createDocumentFragment();
     for (const post of slice) {
-      fragment.append(post.type === 'youtube' ? renderYoutubeCard(post) : renderVkCard(post));
+      fragment.append(post.type === 'signs' ? renderSignCard(post) : post.type === 'statistics' ? renderStatisticsCard(post) : post.type === 'youtube' ? renderYoutubeCard(post) : renderVkCard(post));
     }
 
     grid.append(fragment);
@@ -227,14 +290,17 @@
 
   moreBtn?.addEventListener('click', renderBatch);
 
-  fetch(DATA_URL, { cache: 'no-store' })
+  const loadPosts = url => fetch(url, { cache: 'no-store' })
     .then(res => (res.ok ? res.json() : null))
-    .then(data => {
-      const rawList = Array.isArray(data) ? data : Array.isArray(data?.posts) ? data.posts : [];
+    .then(data => Array.isArray(data) ? data : Array.isArray(data?.posts) ? data.posts : []);
+  Promise.all([loadPosts(DATA_URL), loadPosts(STATISTICS_URL).catch(() => [])])
+    .then(([socialPosts, statisticsPosts]) => {
+      const rawList = [...socialPosts, ...statisticsPosts];
 
       allPosts = rawList
         .map(normalizePost)
         .filter(Boolean)
+        .concat(getSignPosts())
         .sort((a, b) => (b.timestamp - a.timestamp) || (b.order - a.order));
 
       if (!allPosts.length) {

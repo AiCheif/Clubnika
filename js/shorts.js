@@ -13,6 +13,31 @@
   const heroViews = document.getElementById('hero-views');
   if (heroViews) heroViews.textContent = formatViews(items.reduce((sum, item) => sum + (Number.isFinite(item.views) ? item.views : 0), 0));
   if (!grid) return;
+  const tabCount = document.getElementById('shorts-tab-count');
+  const platformNotice = document.getElementById('video-platform-notice');
+  const isVk = () => !!tabCount && window.NikaVideoPreference?.get() === 'vk';
+  let vkClips = new Map(), vkPending = null, vkReady = false, vkError = false;
+  function loadVkClips() {
+    if (vkReady) return Promise.resolve();
+    vkError = false;
+    if (!vkPending) vkPending = fetch('data/vk-clip-links.json', {cache:'no-cache'}).then(r => {
+      if (!r.ok) throw new Error('VK clips unavailable');
+      return r.json();
+    }).then(data => {
+      for (const entry of data.links || []) {
+        if (!/^[\w-]{11}$/.test(entry.youtubeId) || !/^-211665841_\d+$/.test(entry.vkId)) continue;
+        const [oid,id] = entry.vkId.split('_');
+        const url = new URL('https://vkvideo.ru/video_ext.php');
+        url.search = new URLSearchParams({oid,id,autoplay:'1'});
+        const raw = String(entry.displayViews || '').trim().replace(/\s/g,'');
+        const match = raw.match(/^(\d+(?:[.,]\d+)?)([KM])?$/i);
+        const views = match ? Number(match[1].replace(',','.')) * ({K:1000,M:1000000}[match[2]?.toUpperCase()] || 1) : null;
+        vkClips.set(entry.youtubeId, {url:url.href,views});
+      }
+      vkReady = true;
+    }).catch(()=>{vkPending=null;vkError=true;});
+    return vkPending;
+  }
   const category = item => item.type === 'personal' ? 'Личное' : item.type === 'original' ? 'Авторская песня' : item.type === 'cover' ? 'Кавер' : 'Перевод песни';
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
@@ -25,10 +50,12 @@
     const manualTitle = getManualTitle(item);
     const displayTitle = manualTitle || item.song || item.title;
     const link = make('a', animate ? 'short-card is-new' : 'short-card');
-    link.href = `https://www.youtube.com/shorts/${item.id}`;
+    const vk = isVk() ? vkClips.get(item.id) : null;
+    link.href = vk?.url || `https://www.youtube.com/shorts/${item.id}`;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.dataset.videoId = item.id;
+    link.dataset.videoPlatform = vk ? 'vk' : 'youtube';
     link.dataset.videoType = 'short';
     link.dataset.videoTitle = displayTitle;
     link.dataset.videoMeta = category(item);
@@ -39,13 +66,14 @@
     img.addEventListener('error', () => { if (img.src !== fallback) img.src = fallback; }, {once: true});
     img.alt = '';
     img.loading = 'lazy';
-    preview.append(img, make('span', 'short-badge', 'Shorts'));
+    preview.append(img, make('span', 'short-badge', vk ? 'VK Клипы' : 'Shorts'));
     const copy = make('span', 'short-copy');
     copy.append(make('span', 'short-category', category(item)), make('strong', '', displayTitle));
     if (!manualTitle && item.song && item.title && item.title !== item.song) {
       copy.append(make('span', 'short-category', item.title));
     }
-    if (Number.isFinite(item.views)) copy.append(make('span', 'short-views', `${formatViews(item.views)} просмотров`));
+    const views = vk ? vk.views : item.views;
+    if (Number.isFinite(views)) copy.append(make('span', 'short-views', `${formatViews(views)} просмотров`));
     link.append(preview, copy);
     const songPage = window.NikaSongPages?.[item.id];
     if (songPage && /^music\/[a-z0-9-]+\.html$/.test(songPage)) {
@@ -78,6 +106,8 @@
 
   const total = document.getElementById('shorts-total-number');
   const date = document.getElementById('shorts-updated');
+  const totalLabel = total?.nextElementSibling;
+  const originalTotalLabel = totalLabel?.textContent;
   if (total) total.textContent = formatViews(displayed.reduce((sum, item) => sum + (Number.isFinite(item.views) ? item.views : 0), 0));
 
   const daily = document.getElementById('my-music');
@@ -181,8 +211,17 @@
   }
 
   function render() {
+    const available = isVk() ? displayed.filter(item => vkClips.has(item.id)) : displayed;
+    if (tabCount) tabCount.textContent = isVk()&&!vkReady ? '…' : new Intl.NumberFormat('ru-RU').format(available.length);
+    if (platformNotice) {
+      platformNotice.hidden = !isVk() || document.getElementById('translations')?.hidden;
+      platformNotice.textContent = vkError ? 'Не удалось загрузить каталог VK Клипов. Попробуйте переключить площадку ещё раз.' : !vkReady ? 'Загрузка каталога VK Клипов…' : 'Показаны только клипы, сопоставленные с YouTube.';
+    }
+    if (total && tabCount) total.textContent = isVk() ? String(available.length) : formatViews(available.reduce((sum,item)=>sum+(Number.isFinite(item.views)?item.views:0),0));
+    if (totalLabel && tabCount) totalLabel.textContent = isVk() ? 'клипов VK в коллекции' : originalTotalLabel;
+    if (date && tabCount) date.hidden = isVk();
     const query = (search?.value || '').trim().toLocaleLowerCase('ru');
-    currentResult = displayed.filter(item =>
+    currentResult = available.filter(item =>
       (filter === 'all' || item.type === filter) &&
       (!songFilter?.value || item.song === songFilter.value) &&
       `${getManualTitle(item)} ${item.title} ${item.song || ''} ${item.search || ''}`.toLocaleLowerCase('ru').includes(query)
@@ -190,13 +229,15 @@
     currentResult.sort(
       sort?.value === 'newest' ? newestFirst :
       sort?.value === 'title' ? (a, b) => getDisplayTitle(a).localeCompare(getDisplayTitle(b), 'ru') :
-      byViews
+      isVk() ? (a,b)=>(vkClips.get(b.id)?.views??-1)-(vkClips.get(a.id)?.views??-1) : byViews
     );
 
     grid.replaceChildren();
     renderedCount = 0;
 
-    if (!currentResult.length) {
+    if (isVk() && !vkReady) {
+      loadMoreWrap.hidden = true;
+    } else if (!currentResult.length) {
       grid.append(make('p', 'empty', 'Ничего не найдено. Попробуйте изменить запрос.'));
       loadMoreWrap.hidden = true;
     } else if (!filters) {
@@ -205,7 +246,7 @@
       appendNextBatch(false);
     }
 
-    if (count) count.textContent = `Найдено: ${currentResult.length} из ${items.length}`;
+    if (count) count.textContent = `Найдено: ${currentResult.length} из ${available.length}`;
   }
 
   filters?.addEventListener('click', event => {
@@ -218,6 +259,14 @@
 
   search?.addEventListener('input', () => render());
   sort?.addEventListener('change', () => render());
+  async function syncPlatform(){
+    if (isVk()) { render(); await loadVkClips(); }
+    render();
+  }
+  if (tabCount) {
+    document.addEventListener('clubnika:video-platform-change',syncPlatform);
+    document.addEventListener('video-tab-change',()=>{if(platformNotice)platformNotice.hidden=!isVk()||document.getElementById('translations')?.hidden;});
+  }
   syncFilters();
-  render();
+  syncPlatform();
 })();

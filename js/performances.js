@@ -8,6 +8,8 @@
   const count = document.getElementById('performances-count');
   const total = document.getElementById('performances-total');
   const more = document.getElementById('performances-more');
+  const platformButtons = [...document.querySelectorAll('[data-catalog-platform]')];
+  const formatCount = new Intl.NumberFormat('ru-RU');
   const normalize = text => String(text || '').toLocaleLowerCase('ru-RU').replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
   const dateFormat = new Intl.DateTimeFormat('ru-RU', {day:'2-digit', month:'2-digit', year:'numeric', timeZone:'Europe/Moscow'});
   const make = (tag, cls, text) => {
@@ -76,8 +78,15 @@
 
   function render() {
     if (!loaded) return;
+    const isVk = window.NikaVideoPreference?.get()==='vk';
+    const available = isVk ? groups.map(group=>{
+      const entries=group.entries.filter(entry=>window.NikaVideoPreference.find(entry.videoId,entry.seconds));
+      return {...group,entries,latest:entries.length ? Date.parse(entries[0].date)||0 : 0};
+    }).filter(group=>group.entries.length) : groups;
+    total.querySelector('strong').textContent = available.reduce((n,g)=>n+g.entries.length,0);
+    document.getElementById('performances-tab-count').textContent = formatCount.format(available.length);
     const words = normalize(search.value).split(' ').filter(Boolean);
-    const filtered = groups.filter(group => words.every(word => group.searchKey.includes(word)));
+    const filtered = available.filter(group => words.every(word => group.searchKey.includes(word)));
     filtered.sort((a,b) => sort.value === 'newest' ? b.latest-a.latest : sort.value === 'count' ? b.entries.length-a.entries.length || a.song.localeCompare(b.song,'ru') : a.song.localeCompare(b.song,'ru') || a.artist.localeCompare(b.artist,'ru'));
     const fragment = document.createDocumentFragment();
     const previouslySelected = selectedKey;
@@ -111,7 +120,7 @@
       if (previouslySelected === group.id) expandGroup(group,card,header,dates);
     }
     list.replaceChildren(fragment);
-    count.textContent = filtered.length ? `Найдено: ${filtered.length} из ${groups.length} песен · ${filtered.reduce((n,g)=>n+g.entries.length,0)} исполнений` : 'Песни не найдены. Попробуйте изменить запрос.';
+    count.textContent = filtered.length ? `Найдено: ${filtered.length} из ${available.length} песен · ${filtered.reduce((n,g)=>n+g.entries.length,0)} исполнений` : !available.length && isVk ? 'Нет доступных исполнений в VK Видео. Попробуйте YouTube.' : 'Песни не найдены. Попробуйте изменить запрос.';
     more.hidden = filtered.length <= limit;
   }
 
@@ -157,6 +166,7 @@
   function activate(index, updateUrl = true) {
     tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;panels[i].hidden=i!==index;});
     const panelId = panels[index].id;
+    syncPlatform();
     if (panelId==='performances') load(); else collapseExpanded();
     if (updateUrl) {
       const url = new URL(location.href);
@@ -177,9 +187,23 @@
   search.addEventListener('input',()=>{limit=20;render();});
   sort.addEventListener('change',()=>{limit=20;render();});
   more.addEventListener('click',()=>{limit+=20;render();});
+  function syncPlatform() {
+    const value=window.NikaVideoPreference?.get()||'youtube';
+    platformButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.catalogPlatform===value)));
+    const settingsPicker=document.getElementById('video-platform-picker');
+    if(settingsPicker)settingsPicker.value=value;
+  }
+  platformButtons.forEach(button=>button.addEventListener('click',()=>window.NikaVideoPreference?.set(button.dataset.catalogPlatform)));
+  syncPlatform();
   document.addEventListener('clubnika:video-platform-change',async()=>{
-    if(window.NikaVideoPreference?.get()==='vk')await window.NikaVideoPreference.loadLinks();
-    if(loaded)render();
+    syncPlatform();
+    limit=20;
+    if(window.NikaVideoPreference?.get()==='vk'){
+      document.getElementById('performances-tab-count').textContent='…';
+      if(loaded){collapseExpanded();list.replaceChildren();more.hidden=true;total.hidden=true;count.textContent='Загрузка исполнений VK Видео…';}
+      await window.NikaVideoPreference.loadLinks();
+    }
+    if(loaded){total.hidden=false;render();}
   });
   const params = new URLSearchParams(location.search);
   const initial = panels.findIndex(panel => panel.id === params.get('view'));
@@ -187,4 +211,5 @@
     if (panels[initial].id==='performances') search.value=params.get('q')||'';
     activate(initial,false);
   }
+  load();
 })();

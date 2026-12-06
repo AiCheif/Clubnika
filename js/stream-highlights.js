@@ -29,11 +29,15 @@
   };
   let items = [], result = [], shown = 0, limit = batchSize, filter = 'all', loaded = false, loading = false;
   let privateApi = null, privateLoading = false;
+  let vkLinks = new Map(), vkLoaded = false;
+  const isVk = () => window.NikaVideoPreference?.get()==='vk';
+  const vkKey = item => `${item.videoId}:${item.start}:${item.end}`;
 
   function getVisibleItems() {
-    return privateApi?.isDeleted
+    const visible = privateApi?.isDeleted
       ? items.filter(item => !privateApi.isDeleted(item))
       : items;
+    return isVk() ? visible.filter(item=>vkLinks.has(vkKey(item))) : visible;
   }
 
   function row(item) {
@@ -45,6 +49,16 @@
     link.dataset.videoId = item.videoId;
     link.dataset.videoType = 'short';
     link.dataset.start = String(item.start);
+    if(isVk()){
+      const match=vkLinks.get(vkKey(item));
+      const [oid,id]=match.vkId.split('_');
+      const seconds=match.vkStart;
+      const t=`${Math.floor(seconds/3600)}h${Math.floor(seconds%3600/60)}m${seconds%60}s`.replace(/^0h/,'');
+      link.href=`https://vkvideo.ru/video_ext.php?${new URLSearchParams({oid,id,t,autoplay:'1'})}`;
+      link.dataset.videoPlatform='vk';
+      link.dataset.start=String(seconds);
+      link.dataset.videoType='stream';
+    }
     link.dataset.videoTitle = item.title;
     link.dataset.videoMeta = date;
     link.setAttribute('aria-label', `${item.title} (${date}). ${item.description}`);
@@ -145,6 +159,8 @@
 
     const words = normalize(search.value).split(' ').filter(Boolean);
     const visibleItems = getVisibleItems();
+    document.getElementById('moments-tab-count').textContent=isVk()&&!vkLoaded?'—':new Intl.NumberFormat('ru-RU').format(visibleItems.length);
+    total.querySelector('strong').textContent=visibleItems.length;
     result = visibleItems.filter(item => filterMatches(item, filter) && words.every(word => item.searchKey.includes(word)));
     count.textContent = `Найдено: ${result.length} из ${visibleItems.length}`;
 
@@ -169,7 +185,17 @@
     more.hidden = true;
     count.textContent = 'Загрузка моментов…';
     try {
-      const response = await fetch('data/stream-highlights.json', {cache: 'no-cache'});
+      const [response, vkData] = await Promise.all([
+        fetch('data/stream-highlights.json', {cache: 'no-cache'}),
+        fetch('data/vk-highlight-links.json', {cache: 'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json();}).catch(()=>null)
+      ]);
+      if(Array.isArray(vkData?.links)){
+        for(const m of vkData.links){
+          if(!/^[\w-]{11}$/.test(m.videoId)||!/^-[0-9]+_[0-9]+$/.test(m.vkId)||![m.youtubeStart,m.youtubeEnd,m.vkStart,m.vkEnd].every(Number.isSafeInteger)||m.vkStart<0||m.vkEnd<=m.vkStart)continue;
+          vkLinks.set(`${m.videoId}:${m.youtubeStart}:${m.youtubeEnd}`,m);
+        }
+        vkLoaded=true;
+      }
       if (!response.ok) throw new Error('Highlights unavailable');
       const data = await response.json();
       if (!Array.isArray(data)) throw new Error('Invalid highlights');
@@ -231,8 +257,7 @@
       loadPrivateMode();
     }
   });
-  if (!panel.hidden) {
-    load();
-    loadPrivateMode();
-  }
+  document.addEventListener('clubnika:video-platform-change',()=>{if(loaded)render();});
+  load();
+  if (!panel.hidden) loadPrivateMode();
 })();

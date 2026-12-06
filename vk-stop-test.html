@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VK: тест остановки</title>
+<style>body{font:18px system-ui;background:#171717;color:#eee;margin:24px}iframe{width:min(100%,850px);aspect-ratio:16/9;border:0}button{font:inherit;padding:10px}pre{white-space:pre-wrap}</style>
+<h1>VK Видео: тест 06:10–06:15</h1>
+<button id="start">Начать тест</button>
+<p id="status">Ожидает запуска</p>
+<iframe id="video" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+<pre id="log"></pre>
+<script src="https://vk.com/js/api/videoplayer.js"></script>
+<script>
+const start=document.getElementById('start'), frame=document.getElementById('video'), status=document.getElementById('status'), log=document.getElementById('log');
+const report=text=>{log.textContent+=text+'\n'};
+start.onclick=()=>{
+  if(!window.VK?.VideoPlayer){status.textContent='API VK не загрузился';return;}
+  start.disabled=true;
+  frame.src='https://vkvideo.ru/video_ext.php?oid=-211665841&id=456240317&t=6m10s&autoplay=1&js_api=1';
+  const player=VK.VideoPlayer(frame);
+  let stopping=false, confirmed=false;
+  player.on('inited',()=>{report('API: initialized');status.textContent='Плеер готов. При необходимости нажмите Play.'});
+  player.on('started',()=>report('Воспроизведение началось'));
+  player.on('timeupdate',state=>{
+    const time=Number(state?.time ?? player.getCurrentTime());
+    if(!Number.isFinite(time)||confirmed)return;
+    status.textContent=`Позиция: ${time.toFixed(2)} с; цель: 375 с`;
+    if(time>=375&&!stopping){stopping=true;report(`Команда pause(): ${time.toFixed(2)} с`);player.pause();}
+  });
+  player.on('paused',state=>{const time=Number(state?.time ?? player.getCurrentTime());report(`Событие paused: ${time.toFixed(2)} с`);if(stopping&&Number.isFinite(time)&&time>=375){confirmed=true;status.textContent=`УСПЕХ: остановлено на ${time.toFixed(2)} с (06:15)`;}});
+  player.on('error',()=>{status.textContent='Ошибка плеера';report('Событие error');});
+  setTimeout(()=>{if(!confirmed)report('Тест не подтвердил остановку за 30 секунд. Проверьте состояние видео.');},30000);
+};
+</script>
+</html>

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "posts": [
+    {
+      "id": "daily-stats-2026-12-06",
+      "type": "statistics",
+      "category": "release",
+      "date": "2026-12-06",
+      "title": "До премьеры «Окаянной» — 5 дней!",
+      "views": 105255,
+      "daysToRelease": 5,
+      "paragraphs": [
+        "🍓 Ремиксы на «Окаянную» уже набрали 105 255 просмотров!",
+        "Спасибо за вашу поддержку! ❤️"
+      ]
+    },
+    {
+      "id": "short-Zv6DJEu5Ny8-1m",
+      "type": "statistics",
+      "category": "shorts-milestone",
+      "date": "2026-12-06",
+      "title": "У Ники уже 16 шортсов-миллионников!",
+      "views": 1000000,
+      "milestones": [
+        {
+          "id": "short-Zv6DJEu5Ny8-1m",
+          "kind": "video",
+          "videoId": "Zv6DJEu5Ny8",
+          "threshold": 1000000,
+          "videoTitle": "Интересно, как бы звучал этот хит в его исполнении 🤔?",
+          "millionaireCount": 16,
+          "title": "«Интересно, как бы звучал этот хит в его исполнении 🤔?» — 1 000 000 просмотров!",
+          "url": "https://www.youtube.com/shorts/Zv6DJEu5Ny8"
+        }
+      ],
+      "paragraphs": [
+        "🎉 Ролик «Интересно, как бы звучал этот хит в его исполнении 🤔?» преодолел отметку в 1 000 000 просмотров!"
+      ],
+      "url": "https://www.youtube.com/shorts/Zv6DJEu5Ny8"
+    }
+  ]
+}

@@ -133,6 +133,23 @@
   display: none;
 }
 
+.news-card--statistics { border-color: var(--gold); }
+.news-card--statistics .news-card-head { flex-wrap: wrap; }
+.news-card--statistics time { color: var(--muted); font-size: 13px; }
+.news-card--statistics .news-card-title,
+.news-card--statistics p { margin: 0; overflow-wrap: anywhere; }
+.news-card--statistics p { line-height: 1.55; }
+.news-stat-link { color: var(--gold); font-weight: 700; align-self: flex-start; }
+
+.news-card--signs .news-card-head { flex-wrap: wrap; }
+.news-card--signs time { color: var(--muted); font-size: 13px; }
+.news-card--signs .news-card-title { margin: 0; }
+.news-sign-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; color: var(--text); text-align: center; }
+.news-sign-stage img { display: block; width: min(220px, 85%); max-height: 220px; object-fit: cover; border-radius: 12px; }
+.news-sign-stage span { color: var(--muted); font-size: 13px; }
+.news-sign-stage strong { color: var(--gold); }
+.news-sign-stage:hover strong { text-decoration: underline; }
+
 /* Контейнер под виджет ВК (временно не используется) */
 .news-widget-frame {
   position: relative;

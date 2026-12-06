@@ -511,3 +511,81 @@ body.vfp-mode-full {
   width: min(520px, 100%);
   margin-inline: auto;
 }
+
+/* Clubnika: общая шапка, цветовые темы и оформление каталога. */
+.vfp-heading {
+  padding-block: 20px 8px;
+}
+.vfp-heading h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+  margin: 4px 0;
+}
+.vfp-heading p { max-width: none; }
+.vfp-back {
+  display: inline-block;
+  color: var(--gold);
+  font-size: .85rem;
+  margin-bottom: 12px;
+}
+.vfp-back:hover { text-decoration: underline; }
+.vfp-layout { padding-inline: 0; grid-template-columns: minmax(290px, 380px) minmax(0, 1fr); }
+.vfp-library { min-width: 0; }
+.vfp-stage {
+  top: 74px;
+  background: var(--panel);
+  border-color: var(--line);
+}
+.vfp-tabs,
+.vfp-row,
+.vfp-stream-card,
+.vfp-pl-card,
+.vfp-controls input,
+.vfp-pl-create input,
+.vfp-controls select,
+.vfp-transport button:not(.primary),
+.vfp-mode-btns button,
+.vfp-row-play,
+.vfp-icon-btn,
+.vfp-ver-btn,
+.vfp-dialog-head button {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--text);
+}
+.vfp-q-item { background: color-mix(in srgb, var(--panel) 90%, var(--pink)); }
+.vfp-queue-panel { border-color: var(--line); }
+.vfp-tabs button[aria-pressed="true"],
+.vfp-mode-btns button[aria-pressed="true"],
+.vfp-transport button[aria-pressed="true"],
+.vfp-stream-toggle[aria-expanded="true"],
+.vfp-q-item.is-current,
+.vfp-row.is-current {
+  background: color-mix(in srgb, var(--panel) 83%, var(--pink));
+  border-color: var(--pink);
+  color: var(--gold);
+}
+.vfp-stream-card.is-open { border-color: var(--pink); }
+.vfp-transport button:not(.primary):hover,
+.vfp-row-play:hover,
+.vfp-icon-btn:hover { background: color-mix(in srgb, var(--panel) 75%, var(--pink)); }
+.vfp-progress input { min-width: 0; width: 100%; accent-color: var(--pink); }
+.vfp-placeholder { color: #fff; }
+.vfp-dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); }
+.vfp-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.vfp-stage[data-mode="mini"], .vfp-stage[data-mode="full"] { background: var(--panel); }
+.vfp-stage[data-mode="mini"] { z-index: 120; }
+.vfp-stage[data-mode="full"] { z-index: 1000; }
+@media (max-width: 860px) {
+  .vfp-layout { grid-template-columns: minmax(0, 1fr); }
+  .vfp-stage[data-mode="controls"] { top: 58px; }
+  .vfp-heading { padding-top: 12px; }
+  .vfp-transport { gap: 5px; }
+  .vfp-transport button { padding-inline: 8px; min-width: 0; }
+  .vfp-tabs button { padding-inline: 4px; }
+  .vfp-controls input, .vfp-pl-create input { min-width: 0; }
+  .vfp-row { gap: 6px; padding-inline: 8px; }
+}
+@media (max-width: 740px) {
+  .vfp-stage[data-mode="controls"] { top: 52px; }
+}

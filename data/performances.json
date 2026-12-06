@@ -14,7 +14,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=356s",
         "songId": null,
         "isOriginal": false,
-        "endSeconds": null
+        "endSeconds": 631
       },
       {
         "song": "С днем рождения",
@@ -26,7 +26,7 @@
         "isOriginal": false,
         "sourceSong": "С днем рождения",
         "sourceArtist": "Юрий Шатунов",
-        "endSeconds": null
+        "endSeconds": 1122
       },
       {
         "song": "Лада",
@@ -38,7 +38,7 @@
         "isOriginal": false,
         "sourceSong": "Лада",
         "sourceArtist": "Вадим Мулерман",
-        "endSeconds": null
+        "endSeconds": 1396
       },
       {
         "song": "Генералы песчаных карьеров",
@@ -48,7 +48,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=1834s",
         "songId": "алексей кортнев из к ф генералы песчаных карьеров|генералы песчаных карьеров",
         "isOriginal": false,
-        "endSeconds": null
+        "endSeconds": 2061
       },
       {
         "song": "Для тебя",
@@ -58,7 +58,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=2234s",
         "songId": "ани лорак|для тебя",
         "isOriginal": false,
-        "endSeconds": null
+        "endSeconds": 2407
       },
       {
         "song": "Карандаши",
@@ -68,7 +68,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=2487s",
         "songId": "рождество|карандаши",
         "isOriginal": false,
-        "endSeconds": null
+        "endSeconds": 2661
       },
       {
         "song": "Родина",
@@ -78,7 +78,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=2744s",
         "songId": null,
         "isOriginal": false,
-        "endSeconds": null
+        "endSeconds": 2959
       },
       {
         "song": "С днем рождения",
@@ -90,7 +90,7 @@
         "isOriginal": false,
         "sourceSong": "С Днём Рождения!",
         "sourceArtist": "Марина Девятова",
-        "endSeconds": null
+        "endSeconds": 3308
       },
       {
         "song": "Этот город",
@@ -100,7 +100,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=3465s",
         "songId": "браво|этот город",
         "isOriginal": false,
-        "endSeconds": null
+        "endSeconds": 3647
       },
       {
         "song": "Мой мармеладный",
@@ -112,7 +112,7 @@
         "isOriginal": false,
         "sourceSong": "Мой мармеладный",
         "sourceArtist": "Катя Лель",
-        "endSeconds": null
+        "endSeconds": 4037
       },
       {
         "song": "Я тебя всегда буду ждать",
@@ -122,7 +122,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=4148s",
         "songId": null,
         "isOriginal": false,
-        "endSeconds": null
+        "endSeconds": 4367
       },
       {
         "song": "Конь",
@@ -132,7 +132,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=4535s",
         "songId": "любэ|конь",
         "isOriginal": false,
-        "endSeconds": null
+        "endSeconds": 4759
       },
       {
         "song": "Вольный ветер",
@@ -142,7 +142,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=4861s",
         "songId": "ника моисеева|вольный ветер",
         "isOriginal": true,
-        "endSeconds": null
+        "endSeconds": 5013
       },
       {
         "song": "Черноглазая казачка",
@@ -152,7 +152,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=5062s",
         "songId": null,
         "isOriginal": false,
-        "endSeconds": null
+        "endSeconds": 5221
       },
       {
         "song": "Там нет меня",
@@ -162,7 +162,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=5355s",
         "songId": null,
         "isOriginal": false,
-        "endSeconds": null
+        "endSeconds": 5565
       },
       {
         "song": "Люли",
@@ -172,7 +172,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=5696s",
         "songId": "ника моисеева|люли",
         "isOriginal": true,
-        "endSeconds": null
+        "endSeconds": 5836
       },
       {
         "song": "Капитан Арктика",
@@ -182,7 +182,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=5903s",
         "songId": null,
         "isOriginal": false,
-        "endSeconds": null
+        "endSeconds": 6182
       },
       {
         "song": "Ведьма и осёл",
@@ -192,7 +192,7 @@
         "url": "https://www.youtube.com/watch?v=uZdOlPCiZy0&t=6204s",
         "songId": null,
         "isOriginal": false,
-        "endSeconds": null
+        "endSeconds": 6383
       },
       {
         "song": "Колыбельная",
@@ -204,7 +204,7 @@
         "isOriginal": false,
         "sourceSong": "Колыбельная",
         "sourceArtist": "Анна Герман",
-        "endSeconds": null
+        "endSeconds": 6616
       }
     ]
   },

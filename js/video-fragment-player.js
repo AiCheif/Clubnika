@@ -707,6 +707,16 @@
     collapseButton.textContent = collapsed ? '＋' : '−';
     collapseButton.title = collapsed ? 'Развернуть плеер' : 'Свернуть плеер';
     collapseButton.setAttribute('aria-label', collapseButton.title);
+    const fullButton = stage.querySelector('[data-set-mode="full"]');
+    fullButton.title = viewMode === 'full' ? 'Выйти из полноэкранного режима' : 'На весь экран';
+    fullButton.setAttribute('aria-label', fullButton.title);
+    fullButton.textContent = viewMode === 'full' ? '×' : '⛶';
+
+    if (viewMode === 'full' && !document.fullscreenElement && stage.requestFullscreen) {
+      stage.requestFullscreen().catch(() => {});
+    } else if (viewMode !== 'full' && document.fullscreenElement === stage) {
+      document.exitFullscreen().catch(() => {});
+    }
 
     if (viewMode === 'mini') {
       requestAnimationFrame(() => {
@@ -718,7 +728,11 @@
   }
 
   stage.querySelectorAll('[data-set-mode]').forEach(btn => {
-    btn.onclick = () => setViewMode(btn.dataset.setMode === 'collapsed' && viewMode === 'collapsed' ? 'controls' : btn.dataset.setMode);
+    btn.onclick = () => setViewMode(['collapsed', 'full'].includes(viewMode) && btn.dataset.setMode === viewMode ? 'controls' : btn.dataset.setMode);
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && viewMode === 'full') setViewMode('controls');
   });
 
   // Перетаскивание в мини-режиме (работает и мышью, и пальцем)

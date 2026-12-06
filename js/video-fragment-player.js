@@ -150,6 +150,29 @@
   // --- YouTube IFrame Player API ---
  let ytApiLoaded = false, ytApiRequested = false;
   let loadedVideoId = null;
+  let ytStartAllowed = false;
+
+  // YouTube должен оставаться видимым: скрытый плеер не воспроизводит видео.
+  function youtubeVisible() {
+    if (document.hidden || viewMode === 'collapsed') return false;
+    const frame = document.querySelector('.vfp-frame-wrap');
+    if (!frame) return false;
+    const rect = frame.getBoundingClientRect();
+    if (rect.width < 200 || rect.height < 200) return false;
+    const width = Math.max(0, Math.min(rect.right, window.innerWidth) - Math.max(rect.left, 0));
+    const height = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+    return width * height > rect.width * rect.height / 2;
+  }
+
+  function pauseHiddenYouTube(force = false) {
+    if (platform !== 'youtube' || (!force && youtubeVisible())) return;
+    ytStartAllowed = false;
+    if (ytReady && ytPlayer) {
+      try { ytPlayer.pauseVideo(); } catch {}
+      stopTicker();
+      $('play').textContent = '▶';
+    }
+  }
 
   function initYouTubeApi() {
     if (window.YT?.Player) { ytApiLoaded = true; return; }
@@ -179,7 +202,7 @@
       host: 'https://www.youtube-nocookie.com',
       videoId: initialTrack.videoId,
       playerVars: {
-        autoplay: 1,
+        autoplay: 0,
         start: initialTrack.start,
         rel: 0,
         playsinline: 1,
@@ -192,19 +215,22 @@
           if (pendingTrack) {
             const t = pendingTrack;
             pendingTrack = null;
-            loadIntoYT(t);
+            loadIntoYT(t, ytStartAllowed);
           } else {
-            e.target.playVideo();
+            if (ytStartAllowed && youtubeVisible()) e.target.playVideo();
           }
         },
         onStateChange: e => {
           if (generation !== mediaGeneration || platform !== 'youtube') return;
           const playing = e.data === YT.PlayerState.PLAYING;
+          if (playing && !youtubeVisible()) { pauseHiddenYouTube(); return; }
+          if (playing) ytStartAllowed = true;
           $('play').textContent = playing ? '⏸' : '▶';
           playing ? startTicker() : stopTicker();
           if (e.data === YT.PlayerState.ENDED && !endedFired) {
             endedFired = true;
-            next(true);
+            if (youtubeVisible()) next(true);
+            else finishPlayback('ended');
           }
         },
         onError: e => {
@@ -215,7 +241,7 @@
           clearTimeout(skipTimer);
           if (queue.length > 1) {
             skipTimer = setTimeout(() => {
-              if (queue[qIndex]?.id === cur?.id) next(true);
+              if (youtubeVisible() && queue[qIndex]?.id === cur?.id) next(true);
             }, 2500);
           }
         }
@@ -223,13 +249,14 @@
     });
   }
 
-  function loadIntoYT(t) {
+  function loadIntoYT(t, allowStart = true) {
     $('placeholder').hidden = true;
     $('error').textContent = '';
     clearTimeout(skipTimer);
     endedFired = false;
 
     if (t.platform === 'vk') { loadIntoVK(t); return; }
+    ytStartAllowed = allowStart && youtubeVisible();
     initYouTubeApi();
 
     if (!ytPlayer) {
@@ -239,7 +266,10 @@
     }
     if (!ytReady) { pendingTrack = t; return; }
 
-    if (loadedVideoId === t.videoId && typeof ytPlayer.seekTo === 'function') {
+    if (!ytStartAllowed) {
+      loadedVideoId = t.videoId;
+      ytPlayer.cueVideoById({ videoId: t.videoId, startSeconds: t.start });
+    } else if (loadedVideoId === t.videoId && typeof ytPlayer.seekTo === 'function') {
       ytPlayer.seekTo(t.start, true);
       ytPlayer.playVideo();
     } else {
@@ -250,6 +280,7 @@
 
   function resetMedia() {
     ++mediaGeneration;
+    ytStartAllowed = false;
     stopTicker();
     clearTimeout(skipTimer);
     pendingTrack = null;
@@ -352,13 +383,17 @@
   const mediaTime = () => Number(platform === 'vk' ? vkPlayer?.getCurrentTime?.() : ytPlayer?.getCurrentTime?.()) || 0;
   const mediaPlaying = () => platform === 'vk' ? vkPlaying : ytPlayer?.getPlayerState?.() === window.YT?.PlayerState?.PLAYING;
   function mediaPause() { if (platform === 'vk') vkPlayer?.pause(); else ytPlayer?.pauseVideo(); }
-  function mediaPlay() { if (platform === 'vk') vkPlayer?.play(); else ytPlayer?.playVideo(); }
+  function mediaPlay() {
+    if (platform === 'vk') vkPlayer?.play();
+    else if (youtubeVisible()) { ytStartAllowed = true; ytPlayer?.playVideo(); }
+  }
   function mediaSeek(seconds) { if (platform === 'vk') vkPlayer?.seek(seconds); else ytPlayer?.seekTo(seconds, true); }
 
   function startTicker() {
     stopTicker();
     ticker = setInterval(() => {
       const t = queue[qIndex];
+      if (platform === 'youtube' && !youtubeVisible()) { pauseHiddenYouTube(); return; }
       if (!t || !mediaReady() || !mediaPlaying()) return;
       const abs = mediaTime();
       samplePlayback(t, abs);
@@ -408,6 +443,7 @@
 
   function playAt(i, record = true, reason = 'selection') {
     if (i < 0 || i >= queue.length) return;
+    if (platform === 'youtube' && viewMode === 'collapsed' && !document.hidden && reason !== 'ended') setViewMode('controls');
     if (record && qIndex >= 0 && qIndex !== i) history.push(qIndex);
     qIndex = i;
     remaining.delete(i);
@@ -1017,8 +1053,10 @@
         const startX = pos.x ?? (window.innerWidth - 216);
         const startY = pos.y ?? (window.innerHeight - 400);
         applyMiniPos(startX, startY);
+        pauseHiddenYouTube();
       });
     }
+    if (viewMode === 'collapsed') pauseHiddenYouTube();
   }
 
   stage.querySelectorAll('[data-set-mode]').forEach(btn => {
@@ -1054,7 +1092,15 @@
 
   window.addEventListener('resize', () => {
     if (viewMode === 'mini') applyMiniPos(pos.x ?? 16, pos.y ?? 16);
+    pauseHiddenYouTube();
   });
+
+  document.addEventListener('visibilitychange', () => pauseHiddenYouTube());
+  window.addEventListener('pagehide', () => pauseHiddenYouTube(true));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(() => pauseHiddenYouTube(), { threshold: [0, 0.5, 1] });
+    observer.observe(document.querySelector('.vfp-frame-wrap'));
+  }
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && viewMode === 'full') setViewMode('controls');

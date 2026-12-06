@@ -1,0 +1,10 @@
+.music-catalog-controls{display:grid;gap:12px}.music-catalog-controls[hidden],.music-catalog [hidden]{display:none!important}
+.music-catalog-controls label{font-size:14px;color:var(--muted)}
+.music-catalog-controls input{font:inherit;width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.music-catalog-controls input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.music-catalog-filters{display:flex;gap:8px;flex-wrap:wrap}.music-catalog-filters button{background:transparent;cursor:pointer}.music-catalog-filters button.primary{background:var(--gold);color:var(--accent-ink)}
+.music-catalog-count{color:var(--muted);font-size:14px;margin:12px 3px}
+.music-catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:10px}
+.music-catalog-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-width:0;color:var(--text)}
+.music-catalog-card:hover{border-color:var(--gold)}.music-catalog-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.music-catalog-copy{display:grid;gap:4px;flex:1;min-width:0;overflow-wrap:anywhere}.music-catalog-copy strong{font-size:16px}.music-catalog-copy small{color:var(--muted);font-size:13px}.music-catalog-arrow{color:var(--gold);font-size:20px;flex:none}

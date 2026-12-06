@@ -70,6 +70,7 @@
  window.NikaVideoPreference={get,set,loadLinks,find};
  const originals=new WeakMap();
  async function applySongPage(){
+   if(document.querySelector('[data-song-inline]'))return;
    const anchors=[...document.querySelectorAll('.song-recording,.song-video,.song-intro .originals-quick a')];
    if(!anchors.length)return;
    if(get()==='vk')await loadLinks();

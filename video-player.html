@@ -2,18 +2,29 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Видеоплеер фрагментов — Ника Моисеева</title>
+  <meta name="theme-color" content="#15080a">
+  <link rel="icon" type="image/png" href="img/icons/icon-192.png">
   <link rel="stylesheet" href="css/site-fonts.css?v=2">
   <link rel="stylesheet" href="css/site-themes.css">
   <link rel="stylesheet" href="css/site-common.css?v=13">
-  <link rel="stylesheet" href="css/video-fragment-player.css?v=1">
-  <script src="js/video-fragment-player.js?v=1" defer></script>
+  <link rel="stylesheet" href="css/video-fragment-player.css?v=3">
+  <script src="js/video-fragment-player.js?v=3" defer></script>
 </head>
 <body class="vfp-body">
 <main class="wrap vfp-layout">
-  <!-- Левая / верхняя колонка: плеер и очередь -->
-  <section class="vfp-stage" aria-label="Видеоплеер">
+  <!-- Плеер и очередь -->
+  <section class="vfp-stage" id="vfp-stage" data-mode="controls" aria-label="Видеоплеер">
+    <div class="vfp-modebar" id="vfp-drag-handle">
+      <span class="vfp-grip" title="Перетащить плеер">⋮⋮</span>
+      <div class="vfp-mode-btns" role="group" aria-label="Режим отображения плеера">
+        <button type="button" data-set-mode="mini" aria-pressed="false" title="Только видео (перетаскиваемое)">◳</button>
+        <button type="button" data-set-mode="controls" aria-pressed="true" title="С кнопками управления">◫</button>
+        <button type="button" data-set-mode="full" aria-pressed="false" title="На весь экран">⛶</button>
+      </div>
+    </div>
+
     <div class="vfp-frame-wrap">
       <div id="vfp-yt-player"></div>
       <div id="vfp-placeholder" class="vfp-placeholder">
@@ -39,7 +50,7 @@
       <button type="button" id="vfp-play" class="primary" title="Пауза / Воспроизвести">▶</button>
       <button type="button" id="vfp-next" title="Следующая">⏭</button>
       <button type="button" id="vfp-repeat" aria-pressed="false" title="Повтор">↻</button>
-      <button type="button" id="vfp-queue-toggle" aria-expanded="false">≡ 0</button>
+      <button type="button" id="vfp-queue-toggle" aria-expanded="false" title="Очередь">≡ 0</button>
     </div>
 
     <p id="vfp-error" class="vfp-error" role="status"></p>
@@ -53,7 +64,7 @@
     </section>
   </section>
 
-  <!-- Правая / нижняя колонка: каталог и плейлисты -->
+  <!-- Каталог и плейлисты -->
   <section class="vfp-library" aria-label="Каталог исполнений">
     <div class="vfp-tabs" role="group" aria-label="Разделы">
       <button type="button" id="vfp-tab-songs" aria-pressed="true">Песни</button>
@@ -94,7 +105,7 @@
           <h2 id="vfp-pl-title"></h2>
           <div class="vfp-actions">
             <button type="button" id="vfp-pl-play" class="primary">▶ Смотреть</button>
-            <button type="button" id="vfp-pl-shuffle" class="outline">⤨</button>
+            <button type="button" id="vfp-pl-shuffle" class="outline" title="Перемешать">⤨</button>
             <button type="button" id="vfp-pl-delete" class="outline">Удалить</button>
           </div>
         </header>
@@ -107,7 +118,7 @@
 </main>
 
 <!-- Диалог всех исполнений одной песни -->
-<dialog id="vfp-versions-dialog" class="vfp-dialog">
+<dialog id="vfp-versions-dialog" class="vfp-dialog" aria-labelledby="vfp-versions-title">
   <header class="vfp-dialog-head">
     <div>
       <h2 id="vfp-versions-title"></h2>
@@ -120,7 +131,7 @@
 </dialog>
 
 <!-- Диалог добавления трека в плейлист -->
-<dialog id="vfp-picker-dialog" class="vfp-dialog">
+<dialog id="vfp-picker-dialog" class="vfp-dialog" aria-labelledby="vfp-picker-title">
   <header class="vfp-dialog-head">
     <h2 id="vfp-picker-title">Добавить в плейлист</h2>
     <button type="button" id="vfp-picker-close" aria-label="Закрыть">×</button>

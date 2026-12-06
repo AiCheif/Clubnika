@@ -374,3 +374,140 @@
   margin-top: 4px;
   padding: 8px 12px;
 }
+/* Панель переключения режимов и ручка перетаскивания */
+.vfp-modebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  user-select: none;
+}
+
+.vfp-grip {
+  display: none;
+  padding: 2px 6px;
+  font-size: 0.9rem;
+  opacity: 0.75;
+  letter-spacing: 1px;
+}
+
+.vfp-mode-btns {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.vfp-mode-btns button {
+  width: 30px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  cursor: pointer;
+}
+
+.vfp-mode-btns button[aria-pressed="true"] {
+  border-color: rgba(242, 201, 109, 0.75);
+  background: rgba(242, 201, 109, 0.18);
+  color: #f6d58e;
+}
+
+/* Во время перетаскивания отключаем перехват мыши/тача внутри iframe YouTube */
+body.vfp-dragging iframe {
+  pointer-events: none;
+}
+
+/* === РЕЖИМ 1: MINI (работа со списками, плавающее видео без кнопок) === */
+body.vfp-mode-mini .vfp-layout {
+  grid-template-columns: 1fr;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.vfp-stage[data-mode="mini"] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: 204px;
+  padding: 2px;
+  border-radius: 12px;
+  background: #15080a;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  transform: translate3d(var(--vfp-x, 16px), var(--vfp-y, 16px), 0);
+  will-change: transform;
+}
+
+.vfp-stage[data-mode="mini"] .vfp-modebar {
+  margin: 0;
+  padding: 3px 4px;
+  cursor: grab;
+  touch-action: none;
+}
+
+body.vfp-dragging .vfp-stage[data-mode="mini"] .vfp-modebar {
+  cursor: grabbing;
+}
+
+.vfp-stage[data-mode="mini"] .vfp-grip {
+  display: inline-block;
+}
+
+.vfp-stage[data-mode="mini"] .vfp-frame-wrap {
+  width: 200px;
+  min-width: 200px;
+  min-height: 200px;
+  height: min(356px, 48vh);
+  aspect-ratio: 9 / 16;
+  border-radius: 9px;
+}
+
+/* Скрываем все подписи, ползунок, кнопки и очередь в мини-режиме */
+.vfp-stage[data-mode="mini"] .vfp-now,
+.vfp-stage[data-mode="mini"] .vfp-progress,
+.vfp-stage[data-mode="mini"] .vfp-transport,
+.vfp-stage[data-mode="mini"] .vfp-error,
+.vfp-stage[data-mode="mini"] .vfp-queue-panel {
+  display: none !important;
+}
+
+/* === РЕЖИМ 2: FULL (полноэкранный) === */
+body.vfp-mode-full {
+  overflow: hidden;
+}
+
+.vfp-stage[data-mode="full"] {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  border-radius: 0;
+  border: 0;
+  background: #15080a;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+}
+
+.vfp-stage[data-mode="full"] .vfp-frame-wrap {
+  flex: 1 1 auto;
+  height: auto;
+  max-height: 70vh;
+  min-height: 240px;
+  min-width: 200px;
+  width: auto;
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+}
+
+.vfp-stage[data-mode="full"] .vfp-now,
+.vfp-stage[data-mode="full"] .vfp-progress,
+.vfp-stage[data-mode="full"] .vfp-transport,
+.vfp-stage[data-mode="full"] .vfp-queue-panel {
+  width: min(520px, 100%);
+  margin-inline: auto;
+}

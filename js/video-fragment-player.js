@@ -670,7 +670,85 @@
     const t = queue[qIndex];
     if (t?.duration && ytReady) ytPlayer.seekTo(t.start + (Number($('seek').value) / 100) * t.duration, true);
   };
+// --- Режимы плеера (mini / controls / full) и перетаскивание ---
+  const stage = $('stage');
+  const dragHandle = $('drag-handle');
+  const POS_KEY = 'clubnika-vfp-mini-pos';
+  let viewMode = 'controls';
+  let pos = { x: null, y: null };
 
+  try {
+    const saved = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
+    if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) pos = saved;
+  } catch {}
+
+  function applyMiniPos(x, y, save = false) {
+    const rect = stage.getBoundingClientRect();
+    const w = rect.width || 204;
+    const h = rect.height || 390;
+    const pad = 8;
+    const clampedX = Math.max(pad, Math.min(window.innerWidth - w - pad, x));
+    const clampedY = Math.max(pad, Math.min(window.innerHeight - h - pad, y));
+    pos = { x: clampedX, y: clampedY };
+    stage.style.setProperty('--vfp-x', `${clampedX}px`);
+    stage.style.setProperty('--vfp-y', `${clampedY}px`);
+    if (save) { try { localStorage.setItem(POS_KEY, JSON.stringify(pos)); } catch {} }
+  }
+
+  function setViewMode(nextMode) {
+    viewMode = ['mini', 'controls', 'full'].includes(nextMode) ? nextMode : 'controls';
+    stage.dataset.mode = viewMode;
+    document.body.classList.toggle('vfp-mode-mini', viewMode === 'mini');
+    document.body.classList.toggle('vfp-mode-full', viewMode === 'full');
+    stage.querySelectorAll('[data-set-mode]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setMode === viewMode));
+    });
+
+    if (viewMode === 'mini') {
+      requestAnimationFrame(() => {
+        const startX = pos.x ?? (window.innerWidth - 216);
+        const startY = pos.y ?? (window.innerHeight - 400);
+        applyMiniPos(startX, startY);
+      });
+    }
+  }
+
+  stage.querySelectorAll('[data-set-mode]').forEach(btn => {
+    btn.onclick = () => setViewMode(btn.dataset.setMode);
+  });
+
+  // Перетаскивание в мини-режиме (работает и мышью, и пальцем)
+  let drag = null;
+  dragHandle.addEventListener('pointerdown', e => {
+    if (viewMode !== 'mini' || e.target.closest('button')) return;
+    dragHandle.setPointerCapture(e.pointerId);
+    document.body.classList.add('vfp-dragging');
+    drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, origX: pos.x || 0, origY: pos.y || 0 };
+  });
+
+  dragHandle.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    applyMiniPos(drag.origX + (e.clientX - drag.startX), drag.origY + (e.clientY - drag.startY));
+  });
+
+  const endDrag = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    document.body.classList.remove('vfp-dragging');
+    applyMiniPos(pos.x, pos.y, true);
+    drag = null;
+  };
+  dragHandle.addEventListener('pointerup', endDrag);
+  dragHandle.addEventListener('pointercancel', endDrag);
+
+  window.addEventListener('resize', () => {
+    if (viewMode === 'mini') applyMiniPos(pos.x ?? 16, pos.y ?? 16);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && viewMode === 'full') setViewMode('controls');
+  });
+
+  setViewMode('controls');
   initYouTubeApi();
   loadData();
 })();

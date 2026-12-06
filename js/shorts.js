@@ -2,9 +2,9 @@
   const grid = document.getElementById('shorts-grid');
   if (typeof shortsCatalog === 'undefined') return;
   const {items, updated} = shortsCatalog;
-  const manualTitles = shortsCatalog.manualTitles || {};
+  const manualTitles = Object.assign(Object.create(null), shortsCatalog.manualTitles || {});
   const getManualTitle = item => (manualTitles[item.id] || item.customTitle || '').trim();
-  const getDisplayTitle = item => item.platform === 'vk' ? item.title : getManualTitle(item) || item.song || item.title;
+  const getDisplayTitle = item => getManualTitle(item) || (item.platform === 'vk' ? item.title : item.song || item.title);
 
   const channelOrder = new Map((shortsCatalog.chronology || []).map((id, index) => [id, index]));
   const newestFirst = (a, b) => (channelOrder.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (channelOrder.get(b.id) ?? Number.MAX_SAFE_INTEGER);
@@ -264,4 +264,5 @@
   }
   syncFilters();
   syncPlatform();
+  fetch('data/shorts-titles.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(titles=>{for(const [id,title] of Object.entries(titles||{}))if(typeof title==='string'&&title.trim())manualTitles[id]=title.trim();render();}).catch(()=>{});
 })();

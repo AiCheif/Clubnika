@@ -369,8 +369,9 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
             rows = (data.items||[]).filter(entry=>/^-211665841_\d+$/.test(entry.id)&&entry.platform==='vk'&&entry.views>MIN_VK_VIEWS)
               .sort((a,b)=>b.views-a.views).map((x,i)=>({...x,rank:i+1}));
           }
+          const titles = await fetch('./data/shorts-titles.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
           if(token!==loadToken)return;
-          renderCards(rows);
+          renderCards(Array.isArray(rows)?rows.map(item=>({...item,title:typeof titles?.[item.id]==='string'&&titles[item.id].trim()?titles[item.id].trim():item.title})):rows);
           startAutoplay();
         } catch {
           if(token!==loadToken)return;

@@ -84,6 +84,9 @@
     }
 
     // 2. Виджет поста ВКонтакте (временно отключён)
+    if (kind === 'vk' && /^https:\/\/(?:www\.)?vk\.(?:com|ru)\/wall-?\d+_\d+$/i.test(url) && /^img\/news\/[\w./-]+$/u.test(raw.image || '') && !raw.image.split('/').includes('..')) {
+      return { type: 'vk-image', key: `vk_image_${idx}`, order: idx, timestamp, image: raw.image, url };
+    }
     if (!ENABLE_VK) return null;
 
     let ownerId = Number(raw.ownerId ?? raw.owner_id);
@@ -192,6 +195,12 @@
   }
 
   function renderVkCard(post) {
+    if (post.type === 'vk-image') {
+      const article = document.createElement('article');
+      article.className = 'news-card news-card--vk';
+      article.innerHTML = `<header class="news-card-head"><span class="news-card-source">ВКонтакте</span></header><a class="news-yt-stage" href="${esc(post.url)}" target="_blank" rel="noopener noreferrer"><img class="news-yt-thumb" src="${esc(post.image)}" alt="Запись ВКонтакте" loading="lazy" decoding="async"><span class="news-yt-caption">Открыть запись ВКонтакте</span></a>`;
+      return article;
+    }
     const widgetId = `vk_post_${post.key}`;
     const article = document.createElement('article');
     article.className = 'news-card news-card--vk';

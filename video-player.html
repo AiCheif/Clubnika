@@ -12,9 +12,11 @@
   <link rel="stylesheet" href="css/site-nav.css?v=16">
   <link rel="stylesheet" href="css/site-themes.css">
   <link rel="stylesheet" href="css/site-common.css?v=13">
-  <link rel="stylesheet" href="css/video-fragment-player.css?v=6">
+  <link rel="stylesheet" href="css/site-cookie-consent.css?v=1">
+  <script src="js/site-cookie-consent.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/video-fragment-player.css?v=7">
   <script src="js/site-config.js?v=16"></script>
-  <script src="js/video-fragment-player.js?v=6" defer></script>
+  <script src="js/video-fragment-player.js?v=8" defer></script>
 </head>
 <body class="vfp-body" data-mascot="off">
 <script src="js/site-header.js?v=18" data-page="videos.html"></script>
@@ -23,6 +25,10 @@
   <div class="eyebrow">МУЗЫКА В ПРЯМОМ ЭФИРЕ</div>
   <h1>Видеоплеер</h1>
   <p>Любимые исполнения Ники, очереди воспроизведения и ваши плейлисты.</p>
+  <div class="vfp-platform" role="group" aria-label="Площадка просмотра">
+    <button type="button" data-vfp-platform="youtube" aria-pressed="false">YouTube</button>
+    <button type="button" data-vfp-platform="vk" aria-pressed="false">VK Видео</button>
+  </div>
 </div>
 <main class="wrap vfp-layout">
   <!-- Плеер и очередь -->

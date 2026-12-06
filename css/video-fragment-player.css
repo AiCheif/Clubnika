@@ -643,3 +643,57 @@ body.vfp-mode-collapsed .vfp-layout {
 .vfp-stage[data-mode="collapsed"] .vfp-modebar { margin: 0; flex-shrink: 0; }
 .vfp-stage[data-mode="collapsed"] .vfp-mode-btns button:not([data-set-mode="collapsed"]) { display: none; }
 .vfp-stage[data-mode="collapsed"] .vfp-mode-btns button { height: 36px; width: 36px; }
+
+/* Выбор площадки и горизонтальные записи эфиров VK. */
+.vfp-platform {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  max-width: 420px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.vfp-platform button {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text);
+  background: transparent;
+  font-weight: 650;
+}
+.vfp-platform button[aria-pressed="true"] {
+  border-color: var(--pink);
+  background: color-mix(in srgb, var(--panel) 83%, var(--pink));
+  color: var(--gold);
+}
+body[data-vfp-platform="vk"]:not(.vfp-mode-mini):not(.vfp-mode-collapsed) .vfp-layout {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+body[data-vfp-platform="vk"] .vfp-stage[data-mode="controls"] .vfp-frame-wrap {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+body[data-vfp-platform="vk"] .vfp-stage[data-mode="mini"] {
+  width: min(320px, calc(100vw - 16px));
+}
+body[data-vfp-platform="vk"] .vfp-stage[data-mode="mini"] .vfp-frame-wrap {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+@media (max-width: 860px) {
+  body[data-vfp-platform="vk"]:not(.vfp-mode-mini):not(.vfp-mode-collapsed) .vfp-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body[data-vfp-platform="vk"] .vfp-stage[data-mode="controls"] .vfp-frame-wrap {
+    max-width: min(100%, 78vh);
+  }
+}

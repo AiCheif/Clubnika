@@ -28,6 +28,8 @@
 
   // --- Состояние ---
   let tracks = [];          // плоский список всех исполнений
+  let allTracks = [], vkLinks = new Map(), archiveReady = false;
+  let platform = window.NikaVideoPreference?.get() || 'youtube';
   let trackById = new Map();// id ("videoId:seconds") -> track
   let groups = [];          // текущие группы (по песне или по эфиру)
   let shown = 0;
@@ -43,6 +45,8 @@
   let remaining = new Set();
 
   let ytPlayer = null;
+  let vkPlayer = null, vkReady = false, vkPlaying = false, vkApi = null;
+  let mediaGeneration = 0;
   let ytReady = false;
   let pendingTrack = null;
   let ticker = null;
@@ -50,6 +54,90 @@
   let skipTimer = null;
   let scrubbing = false;
   let noticeTimer = null;
+
+  // События аналитики: общий dataLayer сайта, только после согласия.
+  // Тексты поиска и пользовательские названия плейлистов не передаются.
+  const analyticsAllowed = () => location.protocol === 'https:' &&
+    new URLSearchParams(location.search).get('demo') !== '1' &&
+    window.NikaCookieConsent?.allowsAnalytics() === true;
+  let analyticsOpened = false;
+  function playerEvent(event, track = null, details = {}) {
+    if (!analyticsAllowed()) { analyticsOpened = false; return false; }
+    const layer = window.dataLayer = window.dataLayer || [];
+    if (!analyticsOpened) {
+      analyticsOpened = true;
+      layer.push({ event: 'vfp_open', source_page: 'video-player.html', platform });
+    }
+    if (event === 'vfp_open') return true;
+    layer.push({ event, source_page: 'video-player.html', platform: track?.platform || platform,
+      video_id: track?.videoId ?? null, song_title: track?.song?.slice(0, 100) ?? null,
+      song_artist: track?.artist?.slice(0, 100) ?? null, fragment_start: track?.start ?? null,
+      fragment_duration: track?.duration ?? null, exact_end: track?.exact ?? null,
+      watch_seconds: null, progress_percent: null, player_mode: null, switch_reason: null, ...details });
+    return true;
+  }
+  let playback = null;
+  function flushWatch(p = playback) {
+    if (!p || p.unreported < 1) return;
+    const seconds = Math.floor(p.unreported);
+    if (playerEvent('vfp_watch_time', p.track, { watch_seconds: seconds })) p.unreported -= seconds;
+    else p.unreported = 0;
+  }
+  function finishPlayback(reason) {
+    if (!playback) return;
+    flushWatch();
+    if (playback.started && reason !== 'ended') playerEvent('vfp_track_exit', playback.track, { switch_reason: reason });
+    playback = null;
+  }
+  function beginPlayback(track, reason = 'selection') {
+    const previous = playback?.track;
+    finishPlayback(reason);
+    if (previous && previous.id !== track.id) playerEvent('vfp_track_switch', track, { switch_reason: reason });
+    playback = { track, started: false, last: null, intervals: [], milestones: new Set(), unreported: 0 };
+  }
+  function samplePlayback(track, abs) {
+    const p = playback;
+    if (!p || p.track.id !== track.id) return;
+    if (!analyticsAllowed()) {
+      p.last = null; p.started = false; p.intervals = []; p.milestones.clear(); p.unreported = 0;
+      analyticsOpened = false;
+      return;
+    }
+    if ((track.platform !== 'vk' && ytPlayer?.getVideoData?.()?.video_id !== track.videoId) || abs < track.start || (track.end && abs > track.end + 1)) {
+      p.last = null; return;
+    }
+    const now = performance.now();
+    const last = p.last;
+    if (last && abs === last.abs && now - last.now < 3000) return;
+    p.last = { abs, now };
+    if (!last) return;
+    const wall = (now - last.now) / 1000;
+    const delta = abs - last.abs;
+    const rate = track.platform === 'vk' ? 1 : (ytPlayer?.getPlaybackRate?.() || 1);
+    // Не засчитываем перемотки, паузы и пропуски таймера.
+    if (delta <= 0 || wall > 3 || delta > wall * rate + 0.35) return;
+    if (!p.started) p.started = playerEvent('vfp_play_start', track);
+    p.unreported += Math.min(wall, delta / rate);
+    if (p.unreported >= 30) flushWatch(p);
+    if (!track.duration) return;
+    const start = Math.max(track.start, last.abs), end = Math.min(track.start + track.duration, abs);
+    if (end <= start) return;
+    p.intervals.push([start, end]);
+    p.intervals.sort((a, b) => a[0] - b[0]);
+    const merged = [];
+    for (const interval of p.intervals) {
+      const tail = merged[merged.length - 1];
+      if (tail && interval[0] <= tail[1]) tail[1] = Math.max(tail[1], interval[1]);
+      else merged.push(interval);
+    }
+    p.intervals = merged;
+    const covered = merged.reduce((sum, [a, b]) => sum + b - a, 0);
+    for (const percent of [25, 50, 75, 100]) {
+      const threshold = track.duration * percent / 100 - (percent === 100 ? 1 : 0);
+      if (covered >= threshold && !p.milestones.has(percent) && playerEvent('vfp_progress', track, { progress_percent: percent })) p.milestones.add(percent);
+    }
+  }
+  window.addEventListener('pagehide', () => { flushWatch(); if (playback) playback.last = null; });
 
   function notify(msg) {
     const box = $('notice');
@@ -60,16 +148,18 @@
   }
 
   // --- YouTube IFrame Player API ---
- let ytApiLoaded = false;
+ let ytApiLoaded = false, ytApiRequested = false;
   let loadedVideoId = null;
 
   function initYouTubeApi() {
     if (window.YT?.Player) { ytApiLoaded = true; return; }
+    if (ytApiRequested) return;
+    ytApiRequested = true;
     const prev = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = () => {
       prev?.();
       ytApiLoaded = true;
-      if (pendingTrack && !ytPlayer) {
+      if (platform === 'youtube' && pendingTrack && !ytPlayer) {
         const t = pendingTrack;
         pendingTrack = null;
         createYTPlayer(t);
@@ -83,6 +173,7 @@
   }
 
   function createYTPlayer(initialTrack) {
+    const generation = mediaGeneration;
     loadedVideoId = initialTrack.videoId;
     ytPlayer = new YT.Player('vfp-yt-player', {
       host: 'https://www.youtube-nocookie.com',
@@ -96,6 +187,7 @@
       },
       events: {
         onReady: e => {
+          if (generation !== mediaGeneration || platform !== 'youtube') return;
           ytReady = true;
           if (pendingTrack) {
             const t = pendingTrack;
@@ -106,6 +198,7 @@
           }
         },
         onStateChange: e => {
+          if (generation !== mediaGeneration || platform !== 'youtube') return;
           const playing = e.data === YT.PlayerState.PLAYING;
           $('play').textContent = playing ? '⏸' : '▶';
           playing ? startTicker() : stopTicker();
@@ -115,6 +208,8 @@
           }
         },
         onError: e => {
+          if (generation !== mediaGeneration || platform !== 'youtube') return;
+          finishPlayback('error');
           const cur = queue[qIndex];
           $('error').textContent = `Не удалось встроить видео (код ${e.data}). Переходим дальше…`;
           clearTimeout(skipTimer);
@@ -134,6 +229,9 @@
     clearTimeout(skipTimer);
     endedFired = false;
 
+    if (t.platform === 'vk') { loadIntoVK(t); return; }
+    initYouTubeApi();
+
     if (!ytPlayer) {
       if (ytApiLoaded) createYTPlayer(t);
       else pendingTrack = t;
@@ -150,12 +248,120 @@
     }
   }
 
+  function resetMedia() {
+    ++mediaGeneration;
+    stopTicker();
+    clearTimeout(skipTimer);
+    pendingTrack = null;
+    try { ytPlayer?.destroy(); } catch {}
+    try { vkPlayer?.destroy(); } catch {}
+    ytPlayer = vkPlayer = null;
+    ytReady = vkReady = vkPlaying = false;
+    loadedVideoId = null;
+    const frame = document.querySelector('.vfp-frame-wrap');
+    frame.querySelectorAll('iframe, #vfp-yt-player').forEach(node => node.remove());
+    const host = document.createElement('div');
+    host.id = 'vfp-yt-player';
+    frame.prepend(host);
+    $('play').textContent = '▶';
+  }
+
+  function loadVkApi() {
+    if (window.VK?.VideoPlayer) return Promise.resolve(window.VK);
+    if (!vkApi) vkApi = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://vk.com/js/api/videoplayer.js';
+      script.onload = () => window.VK?.VideoPlayer ? resolve(window.VK) : reject(new Error('VK API unavailable'));
+      script.onerror = reject;
+      document.head.append(script);
+    }).catch(error => { vkApi = null; throw error; });
+    return vkApi;
+  }
+
+  async function loadIntoVK(t) {
+    resetMedia();
+    const generation = mediaGeneration;
+    const current = () => generation === mediaGeneration && platform === 'vk' && queue[qIndex]?.id === t.id;
+    const url = new URL(t.embedUrl);
+    url.searchParams.set('js_api', '1');
+    url.searchParams.set('muted', '0');
+    url.searchParams.set('loop', '0');
+    const frame = document.createElement('iframe');
+    frame.title = 'VK Видео';
+    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    frame.allowFullscreen = true;
+    const attach = () => {
+      frame.src = url.href;
+      $('yt-player').replaceWith(frame);
+    };
+    try {
+      const api = await loadVkApi();
+      if (!current()) return;
+      attach();
+      const player = vkPlayer = api.VideoPlayer(frame);
+      let initialized = false, started = false, adPlaying = false;
+      const setPlaying = value => {
+        if (!current()) return;
+        vkPlaying = value;
+        $('play').textContent = value ? '⏸' : '▶';
+        value ? startTicker() : stopTicker();
+      };
+      const unmute = () => { try { player.unmute(); } catch {} };
+      player.on('inited', () => {
+        if (!current()) return;
+        initialized = vkReady = true;
+        // URL содержит сопоставленный таймкод; API дополнительно гарантирует позицию.
+        try { player.seek(t.start); } catch {}
+        unmute();
+        try { player.play(); } catch {}
+      });
+      player.on('started', () => {
+        if (!current()) return;
+        vkReady = true;
+        if (!started) {
+          started = true;
+          if (!initialized || Number(player.getCurrentTime?.()) < t.start - 2) { try { player.seek(t.start); } catch {} }
+          unmute();
+        }
+        if (!adPlaying) setPlaying(true);
+      });
+      player.on('resumed', () => { if (!adPlaying) setPlaying(true); });
+      player.on('paused', () => setPlaying(false));
+      player.on('adStarted', () => { adPlaying = true; setPlaying(false); });
+      player.on('adCompleted', () => { adPlaying = false; });
+      player.on('timeupdate', state => {
+        if (current() && !adPlaying && state?.state === 'playing' && !vkPlaying) { vkReady = true; setPlaying(true); }
+      });
+      player.on('ended', () => {
+        if (!current() || endedFired) return;
+        setPlaying(false); endedFired = true; next(true);
+      });
+      player.on('error', () => {
+        if (!current()) return;
+        setPlaying(false); finishPlayback('error');
+        $('error').textContent = 'Не удалось воспроизвести видео VK. Можно открыть его на площадке.';
+      });
+    } catch {
+      if (!current()) return;
+      if (!frame.isConnected) attach();
+      $('error').textContent = 'Управление VK недоступно. Используйте кнопки самого видео.';
+    }
+  }
+
+  const mediaReady = () => platform === 'vk' ? vkReady : ytReady;
+  const mediaTime = () => Number(platform === 'vk' ? vkPlayer?.getCurrentTime?.() : ytPlayer?.getCurrentTime?.()) || 0;
+  const mediaPlaying = () => platform === 'vk' ? vkPlaying : ytPlayer?.getPlayerState?.() === window.YT?.PlayerState?.PLAYING;
+  function mediaPause() { if (platform === 'vk') vkPlayer?.pause(); else ytPlayer?.pauseVideo(); }
+  function mediaPlay() { if (platform === 'vk') vkPlayer?.play(); else ytPlayer?.playVideo(); }
+  function mediaSeek(seconds) { if (platform === 'vk') vkPlayer?.seek(seconds); else ytPlayer?.seekTo(seconds, true); }
+
   function startTicker() {
     stopTicker();
     ticker = setInterval(() => {
       const t = queue[qIndex];
-      if (!t || !ytReady || typeof ytPlayer.getCurrentTime !== 'function') return;
-      const abs = ytPlayer.getCurrentTime() || 0;
+      if (!t || !mediaReady() || !mediaPlaying()) return;
+      const abs = mediaTime();
+      samplePlayback(t, abs);
       const elapsed = Math.max(0, abs - t.start);
       if (!scrubbing) {
         $('elapsed').textContent = fmtTime(elapsed);
@@ -171,6 +377,7 @@
 
   function stopTicker() {
     if (ticker) { clearInterval(ticker); ticker = null; }
+    if (playback) playback.last = null;
   }
 
   // --- Управление очередью ---
@@ -199,17 +406,19 @@
     remaining = new Set(shuffle ? shuffledIndices() : queue.keys());
   }
 
-  function playAt(i, record = true) {
+  function playAt(i, record = true, reason = 'selection') {
     if (i < 0 || i >= queue.length) return;
     if (record && qIndex >= 0 && qIndex !== i) history.push(qIndex);
     qIndex = i;
     remaining.delete(i);
 
     const t = queue[i];
+    beginPlayback(t, reason);
     $('title').textContent = t.song;
-    $('meta').textContent = `${t.artist} · Эфир ${t.dateLabel}${t.exact ? '' : ' (до следующей песни)'}`;
+    $('meta').textContent = `${t.artist} · Эфир ${t.dateLabel}${t.exact ? '' : ' (приблизительная длительность)'}`;
     const ext = $('external');
     ext.href = t.url;
+    ext.textContent = t.platform === 'vk' ? 'Открыть в VK Видео ↗' : 'Открыть на YouTube ↗';
     ext.hidden = false;
     $('duration').textContent = fmtTime(t.duration);
     $('elapsed').textContent = '0:00';
@@ -224,34 +433,37 @@
 
   function next(auto = false) {
     if (qIndex < 0) return;
-    if (auto && repeat === 'one') { loadIntoYT(queue[qIndex]); return; }
+    if (auto && repeat === 'one') { beginPlayback(queue[qIndex], 'ended'); loadIntoYT(queue[qIndex]); return; }
     if (shuffle) {
       if (!remaining.size) {
-        if (auto && repeat !== 'all') return;
+        if (auto && repeat !== 'all') { mediaPause(); finishPlayback('ended'); return; }
         remaining = new Set(shuffledIndices());
         if (queue.length === 1) remaining.add(qIndex);
       }
       const nextIdx = [...remaining][0];
-      if (nextIdx !== undefined) playAt(nextIdx);
+      if (nextIdx !== undefined) playAt(nextIdx, true, auto ? 'ended' : 'next');
     } else if (qIndex + 1 < queue.length) {
-      playAt(qIndex + 1);
+      playAt(qIndex + 1, true, auto ? 'ended' : 'next');
     } else if (!auto || repeat === 'all') {
-      playAt(0);
+      playAt(0, true, auto ? 'ended' : 'next');
+    } else {
+      mediaPause();
+      finishPlayback('ended');
     }
   }
 
   function prev() {
     if (qIndex < 0) return;
     const t = queue[qIndex];
-    const abs = ytReady ? (ytPlayer.getCurrentTime?.() || 0) : 0;
-    if (abs - t.start > 4) { loadIntoYT(t); return; }
+    const abs = mediaReady() ? mediaTime() : 0;
+    if (abs - t.start > 4) { beginPlayback(t, 'restart'); loadIntoYT(t); return; }
     if (history.length) {
       if (shuffle) remaining = new Set([qIndex, ...remaining]);
-      playAt(history.pop(), false);
+      playAt(history.pop(), false, 'previous');
     } else if (!shuffle && qIndex > 0) {
-      playAt(qIndex - 1, false);
+      playAt(qIndex - 1, false, 'previous');
     } else {
-      loadIntoYT(t);
+      beginPlayback(t, 'restart'); loadIntoYT(t);
     }
   }
 
@@ -292,8 +504,7 @@
       if (!perfRes.ok) throw new Error('JSON недоступен');
       const streams = await perfRes.json();
 
-      tracks = [];
-      trackById.clear();
+      allTracks = [];
 
       for (const s of streams) {
         if (!/^[\w-]{11}$/.test(s.videoId)) continue;
@@ -317,6 +528,7 @@
 
           const track = {
             id,
+            platform: 'youtube',
             songKey,
             videoId: s.videoId,
             streamTitle: s.title || dateLabel,
@@ -331,16 +543,91 @@
             url: p.url || `https://www.youtube.com/watch?v=${s.videoId}&t=${p.seconds}s`,
             searchKey: norm([p.song, artist, p.sourceSong, p.sourceArtist, dateLabel].filter(Boolean).join(' '))
           };
-          tracks.push(track);
-          trackById.set(id, track);
+          allTracks.push(track);
         });
       }
 
-      renderCatalog();
+      archiveReady = true;
+      await applyPlatform(platform);
     } catch {
       $('status').textContent = 'Не удалось загрузить архив исполнений.';
     }
   }
+
+  function toVkTrack(t) {
+    const link = vkLinks.get(t.id);
+    if (!link || !Number.isSafeInteger(link.seconds)) return null;
+    const embed = new URL(link.url);
+    const vkId = `${embed.searchParams.get('oid')}_${embed.searchParams.get('id')}`;
+    if (embed.origin !== 'https://vkvideo.ru' || embed.pathname !== '/video_ext.php' || !/^-[0-9]+_[0-9]+$/.test(vkId)) return null;
+    const next = t.end ? vkLinks.get(`${t.videoId}:${t.end}`) : null;
+    const end = next && next.seconds > link.seconds ? next.seconds : t.duration > 0 ? link.seconds + t.duration : null;
+    const external = new URL(`https://vkvideo.ru/live${vkId}`);
+    external.searchParams.set('t', `${Math.floor(link.seconds / 3600)}h${Math.floor(link.seconds % 3600 / 60)}m${link.seconds % 60}s`);
+    return { ...t, platform: 'vk', videoId: vkId, youtubeId: t.videoId, start: link.seconds, end,
+      duration: end ? end - link.seconds : 0, exact: false, embedUrl: embed.href, url: external.href };
+  }
+
+  const platformButtons = [...document.querySelectorAll('[data-vfp-platform]')];
+  let platformGeneration = 0;
+  function syncPlatform() {
+    document.body.dataset.vfpPlatform = platform;
+    platformButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.vfpPlatform === platform)));
+    const picker = document.getElementById('video-platform-picker');
+    if (picker) picker.value = platform;
+    if (viewMode === 'mini') requestAnimationFrame(() => applyMiniPos(pos.x ?? 16, pos.y ?? 16));
+  }
+  async function applyPlatform(value) {
+    const generation = ++platformGeneration;
+    const changed = platform !== value;
+    const currentId = queue[qIndex]?.id;
+    const previousQueue = queue.map(t => t.id);
+    if (changed) {
+      finishPlayback('platform_change');
+      resetMedia();
+      setQueue([]);
+      $('placeholder').hidden = false;
+      $('title').textContent = 'Ничего не воспроизводится';
+      $('meta').textContent = '';
+      $('external').hidden = true;
+      $('duration').textContent = $('elapsed').textContent = '0:00';
+      $('seek').value = 0;
+      $('seek').disabled = true;
+      $('queue-toggle').textContent = '≡ 0';
+      $('error').textContent = '';
+      for (const id of ['versions-dialog', 'picker-dialog']) if ($(id).open) $(id).close();
+    }
+    platform = value;
+    syncPlatform();
+    if (changed) playerEvent('vfp_platform_change');
+    if (!archiveReady) return;
+    if (value === 'vk') {
+      $('status').textContent = 'Загрузка каталога VK…';
+      tracks = []; trackById = new Map(); groups = [];
+      $('list').replaceChildren();
+      $('play-all').disabled = $('mix-all').disabled = true;
+      $('more').hidden = true;
+      if (mode === 'playlists') renderPlaylists();
+      vkLinks = await window.NikaVideoPreference.loadLinks();
+      if (generation !== platformGeneration) return;
+    }
+    tracks = value === 'vk' ? allTracks.map(toVkTrack).filter(Boolean) : allTracks;
+    trackById = new Map(tracks.map(t => [t.id, t]));
+    renderCatalog();
+    if (mode === 'playlists') renderPlaylists();
+    if (changed && previousQueue.length) {
+      const available = previousQueue.map(id => trackById.get(id)).filter(Boolean);
+      setQueue(available);
+      const index = available.findIndex(t => t.id === currentId);
+      if (index >= 0) playAt(index, false, 'platform_change');
+      else if (available.length) notify('Текущая песня отсутствует на выбранной площадке. Выберите другую.');
+      else notify('В очереди нет исполнений на выбранной площадке.');
+    }
+    renderQueue();
+    if (value === 'vk' && !tracks.length) $('status').textContent = 'Нет доступных исполнений VK. Попробуйте YouTube.';
+  }
+  platformButtons.forEach(btn => btn.onclick = () => window.NikaVideoPreference?.set(btn.dataset.vfpPlatform));
+  document.addEventListener('clubnika:video-platform-change', e => applyPlatform(e.detail.platform));
 
   // --- Рендер строк и каталога ---
   function buildRow(t, { onPlay, versions = null, removeFromPl = null } = {}) {
@@ -513,7 +800,8 @@
     for (const pl of playlists) {
       const btn = el('button', 'vfp-pl-card');
       btn.type = 'button';
-      btn.append(el('strong', null, pl.name), el('small', null, `${pl.ids.length} трек(ов)`));
+      const available = pl.ids.filter(id => trackById.has(id)).length;
+      btn.append(el('strong', null, pl.name), el('small', null, `${available} из ${pl.ids.length} треков`));
       btn.onclick = () => { activePlId = pl.id; renderPlaylistDetail(); };
       box.append(btn);
     }
@@ -540,7 +828,7 @@
     const box = $('pl-tracks');
     box.replaceChildren();
     if (!list.length) {
-      box.append(el('p', 'vfp-empty', 'В плейлисте пусто. Добавьте фрагменты через кнопку «＋» в каталоге.'));
+      box.append(el('p', 'vfp-empty', pl.ids.length ? 'Нет исполнений на выбранной площадке.' : 'В плейлисте пусто. Добавьте фрагменты через кнопку «＋» в каталоге.'));
       return;
     }
     list.forEach((t, idx) => box.append(buildRow(t, {
@@ -561,6 +849,7 @@
     if (!name) return;
     playlists.unshift({ id: Date.now().toString(36), name, ids: [] });
     savePlaylists();
+    playerEvent('vfp_playlist_create');
     $('pl-name').value = '';
     renderPlaylists();
   };
@@ -600,6 +889,7 @@
     const pl = { id: Date.now().toString(36), name, ids: pickerTrackId ? [pickerTrackId] : [] };
     playlists.unshift(pl);
     savePlaylists();
+    playerEvent('vfp_playlist_create');
     $('picker-new').value = '';
     notify(`Создан плейлист «${name}»`);
     renderPicker();
@@ -640,8 +930,9 @@
   };
 
   $('play').onclick = () => {
-    if (!ytReady || qIndex < 0) return;
-    ytPlayer.getPlayerState() === YT.PlayerState.PLAYING ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+    if (!mediaReady() || qIndex < 0) return;
+    if (endedFired) { const t = queue[qIndex]; beginPlayback(t, 'restart'); loadIntoYT(t); return; }
+    mediaPlaying() ? mediaPause() : mediaPlay();
   };
   $('next').onclick = () => next(false);
   $('prev').onclick = prev;
@@ -665,8 +956,9 @@
   };
   $('seek').onchange = () => {
     scrubbing = false;
+    if (playback) playback.last = null;
     const t = queue[qIndex];
-    if (t?.duration && ytReady) ytPlayer.seekTo(t.start + (Number($('seek').value) / 100) * t.duration, true);
+    if (t?.duration && mediaReady()) mediaSeek(t.start + (Number($('seek').value) / 100) * t.duration);
   };
 // --- Режимы плеера (mini / controls / full) и перетаскивание ---
   const stage = $('stage');
@@ -694,7 +986,9 @@
   }
 
   function setViewMode(nextMode) {
+    const previousMode = viewMode;
     viewMode = ['collapsed', 'mini', 'controls', 'full'].includes(nextMode) ? nextMode : 'controls';
+    if (viewMode !== previousMode) playerEvent('vfp_mode', null, { player_mode: viewMode });
     stage.dataset.mode = viewMode;
     document.body.classList.toggle('vfp-mode-collapsed', viewMode === 'collapsed');
     document.body.classList.toggle('vfp-mode-mini', viewMode === 'mini');
@@ -767,6 +1061,7 @@
   });
 
   setViewMode('controls');
-  initYouTubeApi();
+  syncPlatform();
+  playerEvent('vfp_open');
   loadData();
 })();

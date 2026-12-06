@@ -108,6 +108,27 @@ html:has(.video-modal[open]) *::after {
   font-size: 13px;
   white-space: nowrap;
 }
+.video-modal-failure {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9;
+  width: min(360px, calc(100% - 32px));
+  box-sizing: border-box;
+  padding: 18px;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text);
+  text-align: center;
+  box-shadow: 0 8px 32px #000b;
+}
+.video-modal-failure[hidden] { display: none; }
+.video-modal-failure p { margin: 8px 0 14px; font-size: 13px; }
+.video-modal-failure-actions { display: flex; flex-direction: column; gap: 8px; }
+.video-modal-failure-actions button { cursor: pointer; font: inherit; font-size: 13px; }
+#video-modal-switch-vk { background: var(--gold); color: var(--accent-ink); border-color: var(--gold); }
 
 /* Полноэкранный по вертикали плеер (Shorts и Моменты эфиров) */
 .video-modal.is-short {

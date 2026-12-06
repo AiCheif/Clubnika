@@ -10,6 +10,15 @@
   <div class="video-modal-frame">
     <iframe id="video-modal-iframe" title="Видеопроигрыватель YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
+  <div class="video-modal-failure" id="video-modal-failure" role="status" hidden>
+    <strong id="video-modal-failure-text"></strong>
+    <p>Попробуйте VK Видео или повторите загрузку.</p>
+    <div class="video-modal-failure-actions">
+      <button type="button" class="outline" id="video-modal-switch-vk">Переключиться на VK</button>
+      <button type="button" class="outline" id="video-modal-retry">Повторить</button>
+      <button type="button" class="outline" id="video-modal-wait">Продолжить ожидание</button>
+    </div>
+  </div>
   <div class="video-modal-foot">
     <span>Если видео не запускается из-за ограничений автора, откройте его напрямую:</span>
     <a class="outline" id="video-modal-external" href="https://www.youtube.com/@nikamoiseeva" target="_blank" rel="noopener noreferrer">Открыть на YouTube ↗</a>
@@ -27,7 +36,79 @@
   let lastTrigger = null;
   let vkApi = null;
   let vkPlayer = null;
+  let youtubeApi = null;
+  let youtubePlayer = null;
+  let loadTimer = null;
+  let switchToVk = false;
   let playbackToken = 0;
+  const failure = document.getElementById('video-modal-failure');
+  const failureText = document.getElementById('video-modal-failure-text');
+
+  const isCurrent = token => token === playbackToken && modal.open;
+  function clearLoadTimer() {
+    clearTimeout(loadTimer);
+    loadTimer = null;
+  }
+  function showFailure(token, timedOut = false) {
+    if (!isCurrent(token)) return;
+    clearLoadTimer();
+    failureText.textContent = timedOut ? 'YouTube долго не отвечает' : 'Не удалось загрузить видео YouTube';
+    failure.hidden = false;
+  }
+  function watchLoading(token) {
+    clearLoadTimer();
+    loadTimer = setTimeout(() => showFailure(token, true), 15000);
+  }
+
+  function loadYoutubeApi() {
+    if (window.YT?.Player) return Promise.resolve(window.YT);
+    if (!youtubeApi) youtubeApi = new Promise((resolve, reject) => {
+      const previous = window.onYouTubeIframeAPIReady;
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      const timeout = setTimeout(fail, 15000);
+      function fail() {
+        clearTimeout(timeout);
+        script.remove();
+        if (window.onYouTubeIframeAPIReady === ready) window.onYouTubeIframeAPIReady = previous;
+        reject();
+      }
+      function ready() {
+        clearTimeout(timeout);
+        if (window.onYouTubeIframeAPIReady === ready) window.onYouTubeIframeAPIReady = previous;
+        try { previous?.(); } catch { /* Do not prevent our player from loading. */ }
+        if (window.YT?.Player) resolve(window.YT); else fail();
+      }
+      window.onYouTubeIframeAPIReady = ready;
+      script.onerror = fail;
+      document.head.append(script);
+    }).catch(() => { youtubeApi = null; return null; });
+    return youtubeApi;
+  }
+
+  async function connectYoutube(token, frame, isShort) {
+    const api = await loadYoutubeApi();
+    if (!isCurrent(token)) return;
+    if (!api) { showFailure(token, true); return; }
+    try {
+      youtubePlayer = new api.Player(frame, {events: {
+        onReady: () => {
+          if (!isCurrent(token)) return;
+          clearLoadTimer();
+          failure.hidden = true;
+        },
+        onStateChange: event => {
+          if (!isCurrent(token)) return;
+          if (event.data === 3) { watchLoading(token); return; }
+          clearLoadTimer();
+          if (event.data === 1) failure.hidden = true;
+          if (event.data === 0 && isShort) modal.close();
+        },
+        onAutoplayBlocked: () => { if (isCurrent(token)) clearLoadTimer(); },
+        onError: () => showFailure(token)
+      }});
+    } catch { showFailure(token, true); }
+  }
 
   function loadVkApi() {
     if (window.VK?.VideoPlayer) return Promise.resolve(window.VK);
@@ -41,7 +122,7 @@
     return vkApi;
   }
 
-  async function enableVkSound(token, frame) {
+  async function enableVkSound(token, frame, isShort) {
     const api = await loadVkApi();
     if (!api || token !== playbackToken || !modal.open) return;
     try {
@@ -58,6 +139,7 @@
       player.on('started', () => {
         if (!started) { started = true; unmute(); }
       });
+      if (isShort) player.on('ended', () => { if (isCurrent(token)) modal.close(); });
     } catch { /* Playback remains available without the API. */ }
   }
 
@@ -71,10 +153,11 @@
     } else if (!/^[\w-]{11}$/.test(videoId || '')) return false;
     const isShort = link.dataset.videoType === 'short';
     const start = Math.max(0, parseInt(link.dataset.start || '0', 10) || 0);
-    const params = new URLSearchParams({autoplay: '1', rel: '0', playsinline: '1'});
+    const params = new URLSearchParams({autoplay: '1', rel: '0', playsinline: '1', enablejsapi: '1', origin: location.origin});
     if (start > 0) params.set('start', String(start));
 
-    savedScrollY = window.scrollY;
+    if (!modal.open) savedScrollY = window.scrollY;
+    else resetPlayback();
     lastTrigger = link;
 
     modal.classList.toggle('is-short', isShort);
@@ -86,13 +169,15 @@
     externalEl.textContent = `Открыть в ${platformName} ↗`;
     iframe.title = `Видеоплеер ${platformName}`;
     const token = ++playbackToken;
+    failure.hidden = true;
     if (isVk) {
       vkUrl.searchParams.set('js_api', '1');
       vkUrl.searchParams.set('muted', '0');
     }
     iframe.src = isVk ? vkUrl.href : `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
-    modal.showModal();
-    if (isVk) enableVkSound(token, iframe);
+    if (!modal.open) modal.showModal();
+    if (isVk) enableVkSound(token, iframe, isShort);
+    else { watchLoading(token); connectYoutube(token, iframe, isShort); }
     return true;
   }
 
@@ -100,7 +185,7 @@
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[data-video-id], a[data-video-platform="vk"]');
     if (!link) return;
-    if (link.dataset.videoPlatform !== 'vk' && link.dataset.videoPlayer !== 'always' && window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (link.dataset.videoPlatform !== 'vk' && link.dataset.videoType !== 'short' && link.dataset.videoPlayer !== 'always' && window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     if (openPlayer(link)) event.preventDefault();
   });
 
@@ -108,22 +193,38 @@
   modal.addEventListener('click', event => {
     if (event.target === modal) modal.close();
   });
-  modal.addEventListener('close', () => {
+  function resetPlayback() {
     ++playbackToken;
-    if (vkPlayer) {
-      const replacement = iframe.cloneNode(false);
-      replacement.src = 'about:blank';
-      const container = iframe.parentNode;
-      try { vkPlayer.destroy(); } catch { /* Replace the old frame below. */ }
-      if (iframe.parentNode) iframe.replaceWith(replacement);
-      else container.append(replacement);
-      vkPlayer = null;
-      iframe = replacement;
-    }
-    iframe.src = 'about:blank';
+    clearLoadTimer();
+    failure.hidden = true;
+    const replacement = iframe.cloneNode(false);
+    replacement.src = 'about:blank';
+    const container = iframe.parentNode;
+    try { vkPlayer?.destroy(); } catch { /* Replace the old frame below. */ }
+    try { youtubePlayer?.destroy(); } catch { /* Replace the old frame below. */ }
+    if (iframe.parentNode) iframe.replaceWith(replacement);
+    else container.append(replacement);
+    vkPlayer = youtubePlayer = null;
+    iframe = replacement;
+  }
+  document.getElementById('video-modal-retry').addEventListener('click', () => {
+    if (lastTrigger) openPlayer(lastTrigger);
+  });
+  document.getElementById('video-modal-wait').addEventListener('click', () => { failure.hidden = true; });
+  document.getElementById('video-modal-switch-vk').addEventListener('click', () => {
+    switchToVk = true;
+    modal.close();
+  });
+  modal.addEventListener('close', () => {
+    resetPlayback();
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus({preventScroll: true});
     }
     window.scrollTo({top: savedScrollY, behavior: 'instant'});
+    if (switchToVk) {
+      switchToVk = false;
+      window.NikaVideoPreference?.set('vk');
+      if (!document.querySelector('[data-catalog-platform], [data-home-video-platform]')) location.href = 'videos.html';
+    }
   });
 })();

@@ -157,7 +157,6 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
     <script>
     (() => {
       const SUMMARY_URL = "./data/shorts-summary.json";
-      const VK_LINKS_URL = "./data/vk-clips.json";
       const MIN_YOUTUBE_VIEWS = 1000000;
       const MIN_VK_VIEWS = 500000;
       const SHORTS_DIR = "img/shorts";
@@ -360,13 +359,14 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
         if(picker)picker.value=selected;
         stopAutoplay();
         try {
-          const response = await fetch(vk ? VK_LINKS_URL : SUMMARY_URL, {cache:'no-store'});
-          if (!response.ok) throw new Error('Top catalog unavailable');
-          const data = await response.json();
-          let rows = data;
-          if (vk) {
-            rows = (data.items||[]).filter(entry=>/^-211665841_\d+$/.test(entry.id)&&entry.platform==='vk'&&entry.views>MIN_VK_VIEWS)
+          let rows;
+          if(vk){
+            rows=(await window.NikaVideoPreference.loadVkClips()).filter(entry=>entry.views>MIN_VK_VIEWS)
               .sort((a,b)=>b.views-a.views).map((x,i)=>({...x,rank:i+1}));
+          }else{
+            const response=await fetch(SUMMARY_URL,{cache:'no-store'});
+            if(!response.ok)throw new Error('Top catalog unavailable');
+            rows=await response.json();
           }
           const titles = await fetch('./data/shorts-titles.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
           if(token!==loadToken)return;

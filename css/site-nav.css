@@ -111,6 +111,9 @@ html.site-header-ready { scroll-padding-top: 80px; }
 }
 .top .site-settings-trigger:hover, .top .site-settings-trigger[aria-expanded="true"] { outline: 1px solid var(--line); background: var(--panel); }
 .site-settings-trigger span { display: none; }
+.top .header-platform-switch { display:inline-grid; place-items:center; flex:none; width:38px; min-height:38px; padding:5px; background:transparent; color:#ff0033; border:1px solid transparent; border-radius:9px; cursor:pointer; }
+.top .header-platform-switch[data-platform="vk"] { color:#0077ff; }
+.top .header-platform-switch:is(:hover,:focus-visible) { border-color:var(--gold); background:var(--panel); }
 .top .site-settings-panel {
   position: absolute; z-index: 25; top: calc(100% + 8px); right: 0;
   width: min(320px, calc(100vw - 32px)); max-height: calc(100dvh - 90px);

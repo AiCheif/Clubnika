@@ -79,7 +79,7 @@
        buttons[next].focus();buttons[next].click();
      });
    }
-   const controls=document.querySelector('.video-platform-controls');
+   const controls=document.querySelector('.video-catalog-nav');
    const header=document.querySelector('header.top');
    if(controls&&header){
      const measure=()=>controls.style.setProperty('--video-sticky-top',`${header.offsetHeight}px`);
@@ -120,7 +120,18 @@
    if(!clipPending)clipPending=fetch(new URL('data/vk-clip-links.json',baseUrl),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('VK clip links unavailable');return r.json();}).then(data=>(data.links||[]).filter(pair=>pair.evidence==='unique-exact-title'&&/^[\w-]{11}$/.test(pair.youtubeId)&&/^-[0-9]+_[0-9]+$/.test(pair.vkId))).catch(()=>{clipPending=null;return [];});
    return clipPending;
  };
- window.NikaVideoPreference={get,set,loadLinks,find,findMatch,loadClipPairs};
+ let vkCatalogPending=null;
+ const loadVkClips=()=>{
+   if(!vkCatalogPending)vkCatalogPending=fetch(new URL('data/vk-clips.json',baseUrl),{cache:'no-cache'}).then(response=>{
+     if(!response.ok)throw Error('VK catalog unavailable');
+     return response.json();
+   }).then(data=>{
+     if(!Array.isArray(data.items))throw Error('Invalid VK catalog');
+     return data.items.filter(item=>item&&item.platform==='vk'&&/^-211665841_\d+$/.test(item.id)&&item.title);
+   }).catch(error=>{vkCatalogPending=null;throw error;});
+   return vkCatalogPending;
+ };
+ window.NikaVideoPreference={get,set,loadLinks,find,findMatch,loadClipPairs,loadVkClips};
  const originals=new WeakMap();
  async function applySongPage(){
    if(document.querySelector('[data-song-inline]'))return;

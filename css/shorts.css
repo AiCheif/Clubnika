@@ -162,6 +162,10 @@
   font-size: 12px;
   font-weight: 800;
 }
+.short-card[data-video-platform="vk"] .short-badge{background:#0077ff;color:#fff}
+.short-skeleton{pointer-events:none;opacity:.65}
+.short-skeleton .short-preview,.short-skeleton .short-copy{background:color-mix(in srgb,var(--line) 45%,var(--panel))}
+.short-skeleton .short-copy{min-height:64px}
 .short-copy {
   padding: 14px;
   display: grid;

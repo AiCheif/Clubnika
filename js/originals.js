@@ -14,7 +14,7 @@
  const link=(label,href,cls='original-button')=>{const a=el('a',cls,label);a.href=href;return a};
  const buttons=[...document.querySelectorAll('[data-original-platform]')];
  const status=document.getElementById('original-platform-status');
- let vkPromise=null,renderToken=0;
+ let renderToken=0;
  function render(clips,platform){
  grid.replaceChildren();
  for(const title of songs){
@@ -42,8 +42,7 @@
    if(platform==='youtube'){if(status)status.hidden=true;render(youtubeClips,platform);}
    else {
      if(status){status.hidden=false;status.textContent='Загрузка клипов VK…';}
-     if(!vkPromise)vkPromise=fetch('data/vk-clips.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('VK catalog unavailable');return r.json();}).then(data=>data.items||[]).catch(error=>{vkPromise=null;throw error;});
-     try{const clips=await vkPromise;if(token!==renderToken)return;render(clips,platform);if(status)status.hidden=true;}
+     try{const clips=await window.NikaVideoPreference.loadVkClips();if(token!==renderToken)return;render(clips,platform);if(status)status.hidden=true;}
      catch{if(token!==renderToken)return;render([],platform);if(status){status.hidden=false;status.textContent='Не удалось загрузить клипы VK.';}}
    }
    if(location.hash==='#pismetso')requestAnimationFrame(()=>document.getElementById('pismetso')?.scrollIntoView({block:'center'}));

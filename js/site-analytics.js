@@ -28,7 +28,7 @@
     if(page==='release.html'){
       const releaseParams={song_title:releaseTitle};
       if(a.id==='boosty-prerelease-link'){track('release_prerelease_click',{...releaseParams,platform:'boosty',placement:'hero'});return;}
-      if(a.id==='release-listen-snippet'){track('release_snippet_click',{...releaseParams,platform:'youtube',snippet:'new',placement:'hero'});return;}
+      if(a.id==='release-listen-snippet'){track('release_snippet_click',{...releaseParams,platform:p,snippet:'new',placement:'hero'});return;}
       if(a.id==='presave-inline-link'){track('presave',{...releaseParams,platform:'bandlink',placement:'inline'});return;}
       if(a.matches('.fan-curated-clip')){track('release_fan_video_click',{...releaseParams,platform:p,placement:'fan_clips',video_id:a.dataset.videoId});return;}
       if(a.matches('.fan-curated-cta')){track('release_create_click',{...releaseParams,placement:'fan_clips'});return;}

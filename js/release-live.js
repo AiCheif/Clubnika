@@ -169,6 +169,29 @@
     if (url) a.href = url;
   }
   for (const card of document.querySelectorAll('.snippet-card')) card.hidden = !card.querySelector('.snippet-link:not([hidden])');
+  function syncSnippetPlatform(){
+    const vk=window.NikaVideoPreference?.get()==='vk';
+    for(const card of document.querySelectorAll('.snippet-card')){
+      const preview=card.querySelector('.snippet-preview');
+      const links=card.querySelector('.snippet-platforms');
+      const preferred=links?.querySelector(`.snippet-link[data-snippet^="${vk?'vk':'youtube'}"]:not([hidden])`);
+      if(preview&&preferred){preview.href=preferred.href;preview.setAttribute('aria-label',`Смотреть ${card.querySelector('h3')?.textContent||'сниппет'} на ${vk?'VK Видео':'YouTube'}`);links.prepend(preferred);}
+    }
+    if(snippetButton&&!snippetButton.hidden){
+      const vkLink=httpsUrl(release.snippets?.vkNew);
+      const match=vkLink&&new URL(vkLink).pathname.match(/^\/clip(-\d+)_(\d+)\/?$/);
+      const vkEmbed=match?`https://vkvideo.ru/video_ext.php?${new URLSearchParams({oid:match[1],id:match[2],autoplay:'1'})}`:null;
+      if(vkEmbed)snippetButton.dataset.vkUrl=vkEmbed;
+      const useVk=vk&&Boolean(vkEmbed);
+      snippetButton.href=useVk?vkEmbed:snippetUrl;
+      snippetButton.dataset.videoPlatform=useVk?'vk':'youtube';
+      snippetButton.setAttribute('aria-label',`Смотреть новый сниппет на ${useVk?'VK Видео':'YouTube'}`);
+      const icon=snippetButton.querySelector('svg rect');if(icon)icon.setAttribute('fill',useVk?'#0077ff':'#ff0033');
+      const label=snippetButton.querySelector('span');if(label)label.textContent=useVk?'Отрывок · VK':'Отрывок';
+    }
+  }
+  syncSnippetPlatform();
+  document.addEventListener('clubnika:video-platform-change',syncSnippetPlatform);
   const snippetSection = document.querySelector('.release-snippet');
   snippetSection.hidden = !snippetSection.querySelector('.snippet-card:not([hidden])');
   for (const img of document.querySelectorAll('.snippet-preview img')) {

@@ -70,7 +70,7 @@
       make('span', 'moment-date', date)
     );
 
-    link.append(head, make('span', 'moment-description', item.description));
+    link.append(head, make('span', 'moment-description', item.description),make('span','moment-platform',isVk()?'VK Видео':'YouTube'));
     const node = privateApi?.wrapRow ? privateApi.wrapRow(link, item) : link;
     node.dataset.momentId = itemKey(item);
     return node;

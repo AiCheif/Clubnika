@@ -20,11 +20,8 @@
   function loadVkClips() {
     if (vkReady) return Promise.resolve();
     vkError = false;
-    if (!vkPending) vkPending = fetch('data/vk-clips.json', {cache:'no-cache'}).then(r => {
-      if (!r.ok) throw new Error('VK clips unavailable');
-      return r.json();
-    }).then(data => {
-      vkClips = (data.items || []).filter(entry => /^-211665841_\d+$/.test(entry.id) && entry.platform==='vk' && entry.title);
+    if (!vkPending) vkPending = window.NikaVideoPreference.loadVkClips().then(items => {
+      vkClips = items;
       vkReady = true;
     }).catch(()=>{vkPending=null;vkError=true;});
     return vkPending;
@@ -203,7 +200,7 @@
     }
   }
 
-  function render() {
+  function render(animate = false) {
     const available = isVk() ? vkClips : displayed;
     if (tabCount) tabCount.textContent = isVk()&&!vkReady ? '…' : new Intl.NumberFormat('ru-RU').format(available.length);
     if (platformNotice) {
@@ -227,19 +224,24 @@
 
     grid.replaceChildren();
     renderedCount = 0;
+    grid.setAttribute('aria-busy',String(isVk()&&!vkReady&&!vkError));
 
     if (isVk() && !vkReady) {
       loadMoreWrap.hidden = true;
+      if(!vkError)for(let i=0;i<5;i++){
+        const skeleton=make('div','short-card short-skeleton');skeleton.setAttribute('aria-hidden','true');
+        skeleton.append(make('div','short-preview'),make('div','short-copy'));grid.append(skeleton);
+      }
     } else if (!currentResult.length) {
       grid.append(make('p', 'empty', 'Ничего не найдено. Попробуйте изменить запрос.'));
       loadMoreWrap.hidden = true;
     } else if (!filters) {
       grid.append(...currentResult.map(item => card(item, false)));
     } else {
-      appendNextBatch(false);
+      appendNextBatch(animate);
     }
 
-    if (count) count.textContent = `Найдено: ${currentResult.length} из ${available.length}`;
+    if (count) count.textContent = isVk()&&!vkReady?'':`Найдено: ${currentResult.length} из ${available.length}`;
   }
 
   filters?.addEventListener('click', event => {
@@ -252,13 +254,15 @@
 
   search?.addEventListener('input', () => render());
   sort?.addEventListener('change', () => render());
+  let platformRenderToken=0;
   async function syncPlatform(){
+    const token=++platformRenderToken;
     const channelLink=document.getElementById('shorts-channel-link');
     if(channelLink){channelLink.href=isVk()?'https://vk.ru/nikamoiseevaa':'https://www.youtube.com/@nikamoiseeva/shorts';channelLink.textContent=isVk()?'Сообщество Ники в VK →':'Все Shorts на YouTube →';}
     if(unclassified)unclassified.hidden=!isVk();
     if(!isVk()&&filter==='unclassified'){filter='all';syncFilters();}
-    if (isVk()) { render(); await loadVkClips(); }
-    render();
+    if (isVk()&&!vkReady) { render(); await loadVkClips(); }
+    if(token===platformRenderToken)render(true);
   }
   if (tabCount) {
     document.addEventListener('clubnika:video-platform-change',syncPlatform);

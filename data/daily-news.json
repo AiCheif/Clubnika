@@ -2,6 +2,43 @@
   "schemaVersion": 1,
   "posts": [
     {
+      "id": "daily-stats-2026-12-07",
+      "type": "statistics",
+      "category": "release",
+      "date": "2026-12-07",
+      "title": "До премьеры «Окаянной» — 4 дня!",
+      "views": 112640,
+      "daysToRelease": 4,
+      "paragraphs": [
+        "🍓 Ремиксы на «Окаянную» уже набрали 112 640 просмотров!",
+        "Спасибо за вашу поддержку! ❤️"
+      ]
+    },
+    {
+      "id": "short-ePV8OTcu2k4-4m",
+      "type": "statistics",
+      "category": "shorts-milestone",
+      "date": "2026-12-07",
+      "title": "Shorts Ники — 4 млн просмотров!",
+      "views": 4000000,
+      "milestones": [
+        {
+          "id": "short-ePV8OTcu2k4-4m",
+          "kind": "video",
+          "videoId": "ePV8OTcu2k4",
+          "videoTitle": "Вот это песня! Неожиданный перевод 🤭",
+          "millionaireCount": 16,
+          "threshold": 4000000,
+          "title": "«Вот это песня! Неожиданный перевод 🤭» — 4 000 000 просмотров!",
+          "url": "https://www.youtube.com/shorts/ePV8OTcu2k4"
+        }
+      ],
+      "paragraphs": [
+        "🎉 Ролик «Вот это песня! Неожиданный перевод 🤭» преодолел отметку в 4 000 000 просмотров!"
+      ],
+      "url": "https://www.youtube.com/shorts/ePV8OTcu2k4"
+    },
+    {
       "id": "daily-stats-2026-12-06",
       "type": "statistics",
       "category": "release",

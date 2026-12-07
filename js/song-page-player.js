@@ -16,12 +16,12 @@
       return url.origin==='https://vkvideo.ru'&&url.pathname==='/video_ext.php'?url:null;
     }catch{return null;}
   }
-  function platform(){return preference?.get()==='vk'&&vkUrl()?'vk':'youtube';}
+  function platform(){return (selected.dataset.vkOnly==='true'||preference?.get()==='vk')&&vkUrl()?'vk':'youtube';}
   function update(){
     const vk=vkUrl(), effective=platform();
     controls.hidden=false;
     for(const button of buttons){
-      button.disabled=button.dataset.songPlatform==='vk'&&!vk;
+      button.disabled=(button.dataset.songPlatform==='vk'&&!vk)||(button.dataset.songPlatform==='youtube'&&selected.dataset.vkOnly==='true');
       button.setAttribute('aria-pressed',String(button.dataset.songPlatform===effective));
     }
     if(effective==='vk'){
@@ -43,7 +43,7 @@
     frame?.remove();frame=null;player.classList.remove('is-playing');update();
   }
   function play(scroll=false){
-    if(!/^[\w-]{11}$/.test(selected.dataset.videoId))return;
+    if(selected.dataset.vkOnly==='true'? !vkUrl():!/^[\w-]{11}$/.test(selected.dataset.videoId))return;
     stop();
     const short=selected.dataset.videoType==='short';
     const url=platform()==='vk'?vkUrl():new URL('https://www.youtube-nocookie.com/embed/'+selected.dataset.videoId);

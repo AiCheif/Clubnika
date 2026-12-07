@@ -18012,7 +18012,8 @@
       "vkIds": [
         "-211665841_456239266"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/zvezdnyi-vecher.html"
     },
     {
       "id": "song-d0503dc22a085d42",
@@ -18438,7 +18439,8 @@
           "endSeconds": null,
           "date": "2023-05-01T16:53:44Z"
         }
-      ]
+      ],
+      "page": "music/zimnii-son.html"
     },
     {
       "id": "song-15b691d65247f744",
@@ -24479,7 +24481,8 @@
           "endSeconds": null,
           "date": "2023-08-19T16:37:54Z"
         }
-      ]
+      ],
+      "page": "music/lesnik.html"
     },
     {
       "id": "song-626be31b13def914",
@@ -34826,7 +34829,8 @@
           "endSeconds": null,
           "date": "2024-10-31T16:17:26Z"
         }
-      ]
+      ],
+      "page": "music/novogodnyaya.html"
     },
     {
       "id": "song-3487c242e56339fc",
@@ -35696,7 +35700,8 @@
       "vkIds": [
         "-211665841_456239288"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/odinokii-golub.html"
     },
     {
       "id": "song-2a182fa08839f0b8",
@@ -48823,7 +48828,8 @@
           "endSeconds": null,
           "date": "2023-12-05T16:36:13Z"
         }
-      ]
+      ],
+      "page": "music/sansara.html"
     },
     {
       "id": "song-5b457397c40ad76e",
@@ -49389,8 +49395,8 @@
       "title": "Синие лебеди",
       "artist": "Наташа Королёва",
       "artistVariants": [
-        "Н. Королёва",
-        "Наташа Королёва"
+        "Наташа Королёва",
+        "Н. Королёва"
       ],
       "titleVariants": [
         "Синие лебеди"
@@ -49503,7 +49509,8 @@
           "endSeconds": null,
           "date": "2023-06-06T16:36:25Z"
         }
-      ]
+      ],
+      "page": "music/sinie-lebedi.html"
     },
     {
       "id": "song-e302f0dd474d28aa",
@@ -53635,7 +53642,8 @@
           "endSeconds": null,
           "date": "2023-10-06T16:40:12Z"
         }
-      ]
+      ],
+      "page": "music/trava-u-doma.html"
     },
     {
       "id": "song-a171386a524f1cba",
@@ -54639,7 +54647,8 @@
       "vkIds": [
         "-211665841_456239567"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/ty-znaesh-mama.html"
     },
     {
       "id": "song-d4aece1a7e121936",
@@ -59551,7 +59560,8 @@
           "endSeconds": null,
           "date": "2023-05-01T16:53:44Z"
         }
-      ]
+      ],
+      "page": "music/chistyi-list.html"
     },
     {
       "id": "song-35e763fd9e4fda1f",
@@ -65377,7 +65387,8 @@
       "vkIds": [
         "-211665841_456240036"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/blinding-lights.html"
     },
     {
       "id": "song-8f88cee1a73a7470",
@@ -65433,7 +65444,8 @@
       "vkIds": [
         "-211665841_456240137"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/bring-me-to-life.html"
     },
     {
       "id": "song-3766423b4dda70f9",
@@ -65745,7 +65757,8 @@
       "vkIds": [
         "-211665841_456239970"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/coco-jamboo.html"
     },
     {
       "id": "song-966697fc7f7a9155",
@@ -66007,7 +66020,9 @@
       "id": "song-7521cbd6ba45f2f2",
       "title": "Forever Young",
       "artist": "Alphaville",
-      "artistVariants": [],
+      "artistVariants": [
+        "Alphaville"
+      ],
       "titleVariants": [
         "Forever Young"
       ],
@@ -66018,7 +66033,8 @@
       "vkIds": [
         "-211665841_456240202"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/forever-young.html"
     },
     {
       "id": "song-cc2b83a65c49f1f7",
@@ -66320,7 +66336,8 @@
       "vkIds": [
         "-211665841_456240043"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/je-reviens-te-chercher.html"
     },
     {
       "id": "song-7d5c71134830dce5",
@@ -67620,7 +67637,8 @@
       "vkIds": [
         "-211665841_456239978"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/numb.html"
     },
     {
       "id": "song-6b39f06abce95e3e",
@@ -68082,7 +68100,8 @@
       "vkIds": [
         "-211665841_456239387"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/snowman.html"
     },
     {
       "id": "song-608f33f98ff41265",
@@ -68101,7 +68120,8 @@
       "vkIds": [
         "-211665841_456240176"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/somebody-that-i-used-to-know.html"
     },
     {
       "id": "song-e3d30710638bc43f",
@@ -68218,7 +68238,8 @@
       "vkIds": [
         "-211665841_456240108"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/supermassive-black-hole.html"
     },
     {
       "id": "song-09f85506423aa15a",
@@ -69273,7 +69294,8 @@
       "vkIds": [
         "-211665841_456239151"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/youre-my-heart-youre-my-soul.html"
     },
     {
       "id": "song-904e940c44f2dfeb",

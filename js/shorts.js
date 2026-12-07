@@ -253,6 +253,8 @@
   search?.addEventListener('input', () => render());
   sort?.addEventListener('change', () => render());
   async function syncPlatform(){
+    const channelLink=document.getElementById('shorts-channel-link');
+    if(channelLink){channelLink.href=isVk()?'https://vk.ru/nikamoiseevaa':'https://www.youtube.com/@nikamoiseeva/shorts';channelLink.textContent=isVk()?'Сообщество Ники в VK →':'Все Shorts на YouTube →';}
     if(unclassified)unclassified.hidden=!isVk();
     if(!isVk()&&filter==='unclassified'){filter='all';syncFilters();}
     if (isVk()) { render(); await loadVkClips(); }

@@ -125,7 +125,7 @@ CORE.push('./js/performances.js?v=10','./css/performances.css?v=8','./js/stream-
 CORE.push('./js/performances.js?v=11','./js/stream-highlights.js?v=6','./data/vk-highlight-links.json');
 APP_PAGES.add(new URL('./video-player.html',BASE).pathname);
 CORE.push('./video-player.html','./css/video-fragment-player.css?v=7','./js/video-fragment-player.js?v=9');
-CORE.push('./js/site-video-player.js?v=6','./css/site-video-player.css?v=3','./js/site-settings.js?v=2','./js/performances.js?v=13','./js/stream-highlights.js?v=7','./data/vk-performance-links.json','./data/vk-highlight-links.json');
+CORE.push('./js/site-video-player.js?v=6','./css/site-video-player.css?v=3','./js/site-settings.js?v=2','./js/performances.js?v=13','./js/stream-highlights.js?v=7','./js/shorts.js?v=23','./data/vk-performance-links.json','./data/vk-highlight-links.json');
 async function cacheEntry(cache,url){try{const response=await fetch(url,{cache:'reload'});if(response.ok&&response.type!=='opaque')await cache.put(url,response)}catch{}}
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.all(CORE.map(p=>cacheEntry(cache,relativeURL(p))));await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('nika-catalog-pwa-')&&name!==CACHE)await caches.delete(name);await self.clients.claim()})()));

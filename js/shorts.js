@@ -26,7 +26,7 @@
     }).catch(()=>{vkPending=null;vkError=true;});
     return vkPending;
   }
-  const category = item => !item.type ? 'VK Клип' : item.type === 'personal' ? 'Личное' : item.type === 'original' ? 'Авторская песня' : item.type === 'cover' ? 'Кавер' : 'Перевод песни';
+  const category = item => !item.type ? 'Без категории' : item.type === 'personal' ? 'Личное' : item.type === 'original' ? 'Авторская песня' : item.type === 'cover' ? 'Кавер' : 'Перевод песни';
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -202,6 +202,7 @@
 
   function render(animate = false) {
     const available = isVk() ? vkClips : displayed;
+    if(unclassified)unclassified.hidden=!available.some(item=>!item.type);
     if(tabCount)window.NikaVideoPreference?.setCatalogCounts('translations',{youtube:displayed.length,vk:vkReady?vkClips.length:null});
     if (tabCount) tabCount.textContent = isVk()&&!vkReady ? '…' : new Intl.NumberFormat('ru-RU').format(available.length);
     if (platformNotice) {
@@ -260,8 +261,7 @@
     const token=++platformRenderToken;
     const channelLink=document.getElementById('shorts-channel-link');
     if(channelLink){channelLink.href=isVk()?'https://vk.ru/nikamoiseevaa':'https://www.youtube.com/@nikamoiseeva/shorts';channelLink.textContent=isVk()?'Сообщество Ники в VK →':'Все Shorts на YouTube →';}
-    if(unclassified)unclassified.hidden=!isVk();
-    if(!isVk()&&filter==='unclassified'){filter='all';syncFilters();}
+    if(filter==='unclassified'){filter='all';syncFilters();}
     if (isVk()&&!vkReady) { render(); await loadVkClips(); }
     if(token===platformRenderToken)render(true);
   }

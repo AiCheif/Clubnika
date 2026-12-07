@@ -156,7 +156,7 @@
 
 .vfp-row {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
   gap: 10px;
   align-items: center;
   cursor: pointer;
@@ -170,6 +170,16 @@
 
 .vfp-row-info small {
   opacity: 0.72;
+}
+.vfp-row [data-favorite][aria-pressed="true"] { color: var(--pink, #ff6584); }
+.vfp-shortcuts { font-size: .85rem; margin-block: 8px; }
+.vfp-shortcuts summary { cursor: pointer; }
+.vfp-stage[data-mode="mini"] .vfp-shortcuts,
+.vfp-stage[data-mode="collapsed"] .vfp-shortcuts,
+.vfp-stage[data-mode="mini"] #vfp-resume,
+.vfp-stage[data-mode="collapsed"] #vfp-resume { display: none; }
+@media (max-width: 480px) {
+  .vfp-row .vfp-icon-btn { width: 28px; min-width: 0; padding-inline: 0; }
 }
 
 .vfp-ver-btn {

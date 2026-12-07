@@ -14,10 +14,10 @@
   <link rel="stylesheet" href="css/site-common.css?v=13">
   <link rel="stylesheet" href="css/site-cookie-consent.css?v=1">
   <script src="js/site-cookie-consent.js?v=2" defer></script>
-  <link rel="stylesheet" href="css/video-fragment-player.css?v=7">
+  <link rel="stylesheet" href="css/video-fragment-player.css?v=8">
   <link rel="stylesheet" href="css/site-video-player.css?v=6">
   <script src="js/site-config.js?v=16"></script>
-  <script src="js/video-fragment-player.js?v=9" defer></script>
+  <script src="js/video-fragment-player.js?v=10" defer></script>
 </head>
 <body class="vfp-body" data-mascot="off">
 <script src="js/site-header.js?v=21" data-page="videos.html"></script>
@@ -73,6 +73,8 @@
     </div>
 
     <p id="vfp-error" class="vfp-error" role="status"></p>
+    <button type="button" id="vfp-resume" class="outline" hidden>▶ Продолжить просмотр</button>
+    <details class="vfp-shortcuts"><summary>Горячие клавиши</summary><small>Пробел — пауза · ←/→ — 5 сек · N/P — следующий/предыдущий · M — звук · F — полный экран · S — перемешать</small></details>
 
     <section id="vfp-queue-panel" class="vfp-queue-panel" hidden>
       <header class="vfp-queue-head">
@@ -116,6 +118,11 @@
           <button type="submit" class="primary">+ Создать</button>
         </form>
         <div id="vfp-pl-cards" class="vfp-list"></div>
+        <div class="vfp-actions">
+          <button type="button" id="vfp-pl-export" class="outline">Экспорт JSON</button>
+          <button type="button" id="vfp-pl-import" class="outline">Импорт JSON</button>
+          <input type="file" id="vfp-pl-file" accept=".json,application/json" hidden>
+        </div>
       </div>
 
       <div id="vfp-pl-detail" hidden>

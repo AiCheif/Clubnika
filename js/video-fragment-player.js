@@ -25,6 +25,32 @@
   let playlists = [];
   try { playlists = JSON.parse(localStorage.getItem(PL_KEY) || '[]'); } catch { playlists = []; }
   const savePlaylists = () => { try { localStorage.setItem(PL_KEY, JSON.stringify(playlists)); } catch {} };
+  const readLocal = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+  const writeLocal = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+  const PERSONAL = 'clubnika-vfp-personal';
+  const SESSION = 'clubnika-vfp-session';
+  const validIds = ids => Array.isArray(ids) ? [...new Set(ids.filter(id => typeof id === 'string' && /^[\w-]{11}:\d+$/.test(id)))] : [];
+  const personal = readLocal(PERSONAL, {});
+  let favorites = validIds(personal.favorites), recent = validIds(personal.recent).slice(0, 100);
+  const savePersonal = () => writeLocal(PERSONAL, { favorites, recent });
+  let resume = readLocal(SESSION, null), lastCheckpoint = 0;
+  let resumeOffset = 0;
+  function checkpoint(offset = resumeOffset) {
+    const t = queue[qIndex];
+    if (!t) return;
+    resume = { ids: queue.map(x => x.id), id: t.id, offset: Math.max(0, offset), shuffle, repeat };
+    writeLocal(SESSION, resume);
+  }
+  function toggleFavorite(id) {
+    favorites = favorites.includes(id) ? favorites.filter(x => x !== id) : [id, ...favorites];
+    savePersonal();
+    document.querySelectorAll('[data-favorite]').forEach(btn => {
+      const selected = favorites.includes(btn.dataset.favorite);
+      btn.textContent = selected ? '♥' : '♡';
+      btn.setAttribute('aria-pressed', String(selected));
+    });
+    if (mode === 'playlists') renderPlaylists();
+  }
 
   // --- Состояние ---
   let tracks = [];          // плоский список всех исполнений
@@ -398,6 +424,11 @@
       const abs = mediaTime();
       samplePlayback(t, abs);
       const elapsed = Math.max(0, abs - t.start);
+      if (abs >= t.start && (!t.end || abs < t.end)) {
+        resumeOffset = elapsed;
+        if (recent[0] !== t.id) { recent = [t.id, ...recent.filter(id => id !== t.id)].slice(0, 100); savePersonal(); }
+        if (Date.now() - lastCheckpoint > 5000) { checkpoint(elapsed); lastCheckpoint = Date.now(); }
+      }
       if (!scrubbing) {
         $('elapsed').textContent = fmtTime(elapsed);
         $('seek').value = t.duration > 0 ? Math.min(100, (elapsed / t.duration) * 100) : 0;
@@ -441,7 +472,7 @@
     remaining = new Set(shuffle ? shuffledIndices() : queue.keys());
   }
 
-  function playAt(i, record = true, reason = 'selection') {
+  function playAt(i, record = true, reason = 'selection', offset = 0) {
     if (i < 0 || i >= queue.length) return;
     if (platform === 'youtube' && viewMode === 'collapsed' && !document.hidden && reason !== 'ended') setViewMode('controls');
     if (record && qIndex >= 0 && qIndex !== i) history.push(qIndex);
@@ -449,6 +480,9 @@
     remaining.delete(i);
 
     const t = queue[i];
+    resumeOffset = Math.min(Math.max(0, Number(offset) || 0), Math.max(0, t.duration - 1));
+    $('resume').hidden = true;
+    checkpoint(resumeOffset);
     beginPlayback(t, reason);
     $('title').textContent = t.song;
     $('meta').textContent = `${t.artist} · Эфир ${t.dateLabel}${t.exact ? '' : ' (приблизительная длительность)'}`;
@@ -457,12 +491,12 @@
     ext.textContent = t.platform === 'vk' ? 'Открыть в VK Видео ↗' : 'Открыть на YouTube ↗';
     ext.hidden = false;
     $('duration').textContent = fmtTime(t.duration);
-    $('elapsed').textContent = '0:00';
-    $('seek').value = 0;
+    $('elapsed').textContent = fmtTime(resumeOffset);
+    $('seek').value = t.duration ? resumeOffset / t.duration * 100 : 0;
     $('seek').disabled = !(t.duration > 0);
     $('queue-toggle').textContent = `≡ ${i + 1} / ${queue.length}`;
 
-    loadIntoYT(t);
+    loadIntoYT(resumeOffset ? { ...t, start: t.start + resumeOffset } : t);
     markCurrent();
     renderQueue();
   }
@@ -649,6 +683,10 @@
     }
     tracks = value === 'vk' ? allTracks.map(toVkTrack).filter(Boolean) : allTracks;
     trackById = new Map(tracks.map(t => [t.id, t]));
+    if (qIndex < 0 && !previousQueue.length) {
+      $('resume').hidden = !resume || !trackById.has(resume.id);
+      if (!$('resume').hidden) $('resume').textContent = `▶ Продолжить: ${trackById.get(resume.id).song} · ${fmtTime(resume.offset)}`;
+    }
     renderCatalog();
     if (mode === 'playlists') renderPlaylists();
     if (changed && previousQueue.length) {
@@ -699,7 +737,14 @@
       removeFromPl ? removeFromPl(t.id) : openPicker(t);
     };
 
-    row.append(playBtn, info, nextBtn, plBtn);
+    const fav = el('button', 'vfp-icon-btn', favorites.includes(t.id) ? '♥' : '♡');
+    fav.type = 'button';
+    fav.dataset.favorite = t.id;
+    fav.title = 'Избранное';
+    fav.setAttribute('aria-label', 'Избранное');
+    fav.setAttribute('aria-pressed', String(favorites.includes(t.id)));
+    fav.onclick = () => toggleFavorite(t.id);
+    row.append(playBtn, info, fav, nextBtn, plBtn);
     row.onclick = e => { if (!e.target.closest('button')) onPlay(); };
     return row;
   }
@@ -823,17 +868,14 @@
   $('versions-close').onclick = () => $('versions-dialog').close();
 
   // --- Пользовательские плейлисты ---
+  const personalLists = () => [{ id: '@favorites', name: '♥ Избранное', ids: favorites }, { id: '@recent', name: 'Недавно просмотренные', ids: recent }];
   function renderPlaylists() {
     if (activePlId) { renderPlaylistDetail(); return; }
     $('pl-index').hidden = false;
     $('pl-detail').hidden = true;
     const box = $('pl-cards');
     box.replaceChildren();
-    if (!playlists.length) {
-      box.append(el('p', 'vfp-empty', 'Плейлистов пока нет. Создайте первый выше или нажмите «＋» на любой песне.'));
-      return;
-    }
-    for (const pl of playlists) {
+    for (const pl of [...personalLists(), ...playlists]) {
       const btn = el('button', 'vfp-pl-card');
       btn.type = 'button';
       const available = pl.ids.filter(id => trackById.has(id)).length;
@@ -844,11 +886,13 @@
   }
 
   function renderPlaylistDetail() {
-    const pl = playlists.find(p => p.id === activePlId);
+    const pl = [...personalLists(), ...playlists].find(p => p.id === activePlId);
     if (!pl) { activePlId = null; renderPlaylists(); return; }
     $('pl-index').hidden = true;
     $('pl-detail').hidden = false;
     $('pl-title').textContent = pl.name;
+    const system = pl.id.startsWith('@');
+    $('pl-delete').hidden = system;
 
     const list = pl.ids.map(id => trackById.get(id)).filter(Boolean);
     $('pl-play').disabled = $('pl-shuffle').disabled = !list.length;
@@ -870,8 +914,9 @@
     list.forEach((t, idx) => box.append(buildRow(t, {
       onPlay: () => { setQueue(list); setShuffle(false); playAt(idx); },
       removeFromPl: id => {
-        pl.ids = pl.ids.filter(x => x !== id);
-        savePlaylists();
+        if (pl.id === '@favorites') { toggleFavorite(id); return; }
+        if (pl.id === '@recent') { recent = recent.filter(x => x !== id); savePersonal(); }
+        else { pl.ids = pl.ids.filter(x => x !== id); savePlaylists(); }
         renderPlaylistDetail();
       }
     })));
@@ -879,6 +924,27 @@
   }
 
   $('pl-back').onclick = () => { activePlId = null; renderPlaylists(); };
+  $('pl-export').onclick = () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify({ version: 1, playlists, favorites }, null, 2)], { type: 'application/json' }));
+    const a = el('a'); a.href = url; a.download = 'clubnika-playlists.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  $('pl-import').onclick = () => $('pl-file').click();
+  $('pl-file').onchange = async () => {
+    const file = $('pl-file').files?.[0]; $('pl-file').value = '';
+    if (!file) return;
+    try {
+      if (file.size > 2000000) throw new Error();
+      const data = JSON.parse(await file.text());
+      if (data.version !== 1 || !Array.isArray(data.playlists) || !Array.isArray(data.favorites) || !data.playlists.every(p => p && typeof p.name === 'string' && Array.isArray(p.ids))) throw new Error();
+      for (const p of data.playlists) {
+        const name = p.name.trim().slice(0, 40); if (!name) continue;
+        const existing = playlists.find(x => x.name === name);
+        if (existing) existing.ids = validIds([...existing.ids, ...p.ids]);
+        else playlists.push({ id: `import-${Date.now()}-${playlists.length}`, name, ids: validIds(p.ids) });
+      }
+      favorites = validIds([...favorites, ...data.favorites]); savePersonal(); savePlaylists(); renderPlaylists(); renderCatalog(); notify('Плейлисты импортированы');
+    } catch { notify('Не удалось импортировать файл плейлистов'); }
+  };
   $('pl-create').onsubmit = e => {
     e.preventDefault();
     const name = $('pl-name').value.trim();
@@ -970,6 +1036,16 @@
     if (endedFired) { const t = queue[qIndex]; beginPlayback(t, 'restart'); loadIntoYT(t); return; }
     mediaPlaying() ? mediaPause() : mediaPlay();
   };
+  $('resume').onclick = () => {
+    if (!resume) return;
+    const saved = resume;
+    const list = validIds(saved.ids).map(id => trackById.get(id)).filter(Boolean);
+    const index = list.findIndex(t => t.id === saved.id);
+    if (index < 0) return;
+    setQueue(list); setShuffle(!!saved.shuffle);
+    if (['off', 'all', 'one'].includes(saved.repeat)) { repeat = saved.repeat; $('repeat').setAttribute('aria-pressed', String(repeat !== 'off')); $('repeat').textContent = repeat === 'one' ? '↻1' : '↻'; }
+    playAt(index, false, 'resume', saved.offset);
+  };
   $('next').onclick = () => next(false);
   $('prev').onclick = prev;
   $('shuffle').onclick = () => setShuffle(!shuffle);
@@ -994,7 +1070,10 @@
     scrubbing = false;
     if (playback) playback.last = null;
     const t = queue[qIndex];
-    if (t?.duration && mediaReady()) mediaSeek(t.start + (Number($('seek').value) / 100) * t.duration);
+    if (t?.duration && mediaReady()) {
+      resumeOffset = Number($('seek').value) / 100 * t.duration;
+      mediaSeek(t.start + resumeOffset); checkpoint();
+    }
   };
 // --- Режимы плеера (mini / controls / full) и перетаскивание ---
   const stage = $('stage');
@@ -1102,9 +1181,29 @@
     observer.observe(document.querySelector('.vfp-frame-wrap'));
   }
 
+  let keyboardMuted = false;
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && viewMode === 'full') setViewMode('controls');
+    if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.target.closest?.('input, textarea, select, button, a, [contenteditable], dialog') || document.querySelector('dialog[open]')) return;
+    const key = e.code;
+    const t = queue[qIndex];
+    if (key === 'Space') $('play').click();
+    else if (key === 'KeyN') next();
+    else if (key === 'KeyP') prev();
+    else if (key === 'KeyS') setShuffle(!shuffle);
+    else if (key === 'KeyF') setViewMode(viewMode === 'full' ? 'controls' : 'full');
+    else if (key === 'KeyM' && mediaReady()) {
+      const player = platform === 'vk' ? vkPlayer : ytPlayer;
+      keyboardMuted = !(typeof player?.isMuted === 'function' ? player.isMuted() : keyboardMuted);
+      if (keyboardMuted) player?.mute?.();
+      else if (platform === 'vk') player?.unmute?.();
+      else player?.unMute?.();
+    }
+    else if (['ArrowLeft', 'ArrowRight'].includes(key) && t?.duration && mediaReady()) mediaSeek(Math.max(t.start, Math.min(t.end - 0.1, mediaTime() + (key === 'ArrowLeft' ? -5 : 5))));
+    else return;
+    e.preventDefault();
   });
+  window.addEventListener('pagehide', () => checkpoint());
 
   setViewMode('controls');
   syncPlatform();

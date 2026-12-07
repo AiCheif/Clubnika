@@ -202,6 +202,7 @@
 
   function render(animate = false) {
     const available = isVk() ? vkClips : displayed;
+    if(tabCount)window.NikaVideoPreference?.setCatalogCounts('translations',{youtube:displayed.length,vk:vkReady?vkClips.length:null});
     if (tabCount) tabCount.textContent = isVk()&&!vkReady ? '…' : new Intl.NumberFormat('ru-RU').format(available.length);
     if (platformNotice) {
       platformNotice.hidden = !isVk() || vkReady || document.getElementById('translations')?.hidden;
@@ -270,5 +271,6 @@
   }
   syncFilters();
   syncPlatform();
+  if(tabCount&&!isVk())loadVkClips().then(()=>window.NikaVideoPreference?.setCatalogCounts('translations',{youtube:displayed.length,vk:vkReady?vkClips.length:null}));
   fetch('data/shorts-titles.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(titles=>{for(const [id,title] of Object.entries(titles||{}))if(typeof title==='string'&&title.trim())manualTitles[id]=title.trim();render();}).catch(()=>{});
 })();

@@ -55,10 +55,34 @@
  };
  const set=value=>{
    if(!valid(value))return;
+   const changed=value!==platform;
    try{localStorage.setItem(key,value);}catch{}
    updateUrl(value,true);
    apply(value);
+   if(changed)notifyPlatform(value);
  };
+ let toastTimer=0;
+ function notifyPlatform(value){
+   if(!document.body)return;
+   let toast=document.getElementById('video-platform-toast');
+   if(!toast){toast=document.createElement('div');toast.id='video-platform-toast';toast.className='video-platform-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.append(toast);}
+   toast.textContent=`Теперь видео открываются на ${value==='vk'?'VK Видео':'YouTube'}`;
+   toast.classList.add('is-visible');
+   clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('is-visible'),1800);
+ }
+ const catalogCounts=new Map();
+ function updateCatalogCounts(){
+   const panel=document.querySelector('.video-tabs [aria-selected="true"]')?.getAttribute('aria-controls');
+   const counts=catalogCounts.get(panel)||{};
+   for(const button of document.querySelectorAll('[data-catalog-platform]')){
+     const badge=button.querySelector('.platform-catalog-count');
+     if(!badge)continue;
+     const count=counts[button.dataset.catalogPlatform];
+     badge.textContent=Number.isSafeInteger(count)?new Intl.NumberFormat('ru-RU').format(count):'…';
+   }
+ }
+ const setCatalogCounts=(panel,counts)=>{catalogCounts.set(panel,counts);updateCatalogCounts();};
+ document.addEventListener('video-tab-change',updateCatalogCounts);
  window.addEventListener('storage',event=>{
    if(event.storageArea!==localStorage||(event.key!==key&&event.key!==null))return;
    const value=event.newValue==='vk'?'vk':'youtube';
@@ -88,6 +112,7 @@
      else window.addEventListener('resize',measure);
    }
  });
+ let linksReady=false;
  const loadLinks=()=>{
    if(!pending)pending=fetch(new URL('data/vk-performance-links.json',baseUrl),{cache:'no-cache'}).then(response=>{
      if(!response.ok)throw new Error('VK links unavailable');
@@ -108,7 +133,7 @@
          map.set(`${stream.youtubeId}:${entry.youtubeSeconds}`,{url:playerUrl.href,time:entry.vkTime,seconds});
        }
      }
-     links=map;
+     links=map;linksReady=true;
      return links;
    }).catch(()=>{pending=null;return links;});
    return pending;
@@ -131,7 +156,7 @@
    }).catch(error=>{vkCatalogPending=null;throw error;});
    return vkCatalogPending;
  };
- window.NikaVideoPreference={get,set,loadLinks,find,findMatch,loadClipPairs,loadVkClips};
+ window.NikaVideoPreference={get,set,loadLinks,find,findMatch,loadClipPairs,loadVkClips,setCatalogCounts,linksReady:()=>linksReady};
  const originals=new WeakMap();
  async function applySongPage(){
    if(document.querySelector('[data-song-inline]'))return;

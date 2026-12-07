@@ -38,12 +38,16 @@
   nav.insertAdjacentHTML('beforeend',`<button type="button" class="site-settings-trigger" id="site-settings-trigger" aria-label="Настройки сайта" title="Настройки сайта" aria-expanded="false" aria-controls="site-settings-panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 2.8 2.2 1.3 2.8-.8 2 3.5-2.1 2v2.4l2.1 2-2 3.5-2.8-.8-2.2 1.3L14 22h-4l-.7-2.8-2.2-1.3-2.8.8-2-3.5 2.1-2v-2.4l-2.1-2 2-3.5 2.8.8 2.2-1.3z"/><circle cx="12" cy="12" r="3"/></svg><span>Настройки</span></button>`);
   header.querySelector('.nav').insertAdjacentHTML('beforeend',`<div class="site-settings-panel" id="site-settings-panel" hidden><div class="site-settings-heading"><strong>Настройки сайта</strong><button type="button" class="site-settings-close" aria-label="Закрыть настройки">×</button></div><div class="site-settings-controls"><label class="theme-picker" for="theme-picker"><span>Тема</span><select id="theme-picker" aria-label="Тема сайта"><option value="scarlet">Алое золото</option><option value="berry">Клубничная</option><option value="winter">Зимняя сказка</option><option value="lavender">Лавандовая</option><option value="honey">Медовая</option><option value="lime">Лаймовая</option><option value="coral">Коралловая</option></select></label><label class="mascot-picker" for="mascot-picker"><span>Персонаж</span><select id="mascot-picker" aria-label="Выбор персонажа"><option value="off">Откл.</option><option value="default">Казачок</option><option value="second">Красавица</option></select></label></div></div>`);
   const settings=header.querySelector('#site-settings-panel');
+  settings.querySelector('.site-settings-controls').insertAdjacentHTML('beforeend',`<label class="video-platform-picker" for="video-platform-picker"><span>Платформа видео</span><select id="video-platform-picker" aria-label="Платформа видео"><option value="youtube">YouTube</option><option value="vk">VK Видео</option></select></label>`);
+  const videoPicker=settings.querySelector('#video-platform-picker');
+  videoPicker.addEventListener('change',()=>window.NikaVideoPreference?.set(videoPicker.value));
   const platformButton=document.createElement('button');
   platformButton.type='button';
   platformButton.className='header-platform-switch';
   platformButton.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>';
   const syncHeaderPlatform=()=>{
     const vk=window.NikaVideoPreference?.get()==='vk';
+    videoPicker.value=vk?'vk':'youtube';
     platformButton.dataset.platform=vk?'vk':'youtube';
     platformButton.innerHTML=vk?'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="currentColor"/><path d="m9 6 9 6-9 6z" fill="white"/></svg>':'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="currentColor"/><path d="m10 8 6 4-6 4z" fill="white"/></svg>';
     const label=vk?'VK Видео. Переключиться на YouTube':'YouTube. Переключиться на VK Видео';

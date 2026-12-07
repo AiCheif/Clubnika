@@ -79,6 +79,7 @@
 
   function render() {
     if (!loaded) return;
+    window.NikaVideoPreference?.setCatalogCounts('performances',{youtube:groups.length,vk:window.NikaVideoPreference.linksReady()?groups.filter(group=>group.entries.some(entry=>window.NikaVideoPreference.findMatch(entry.videoId,entry.seconds))).length:null});
     const isVk = window.NikaVideoPreference?.get()==='vk';
     const available = isVk ? groups.map(group=>{
       const entries=group.entries.filter(entry=>window.NikaVideoPreference.find(entry.videoId,entry.seconds));
@@ -133,7 +134,7 @@
       const response = await fetch('data/performances.json',{cache:'no-cache'});
       if (!response.ok) throw new Error('Archive unavailable');
       const streams = await response.json();
-      if(window.NikaVideoPreference?.get()==='vk')await window.NikaVideoPreference.loadLinks();
+      await window.NikaVideoPreference?.loadLinks();
       const map = new Map();
       for (const stream of streams) {
         if (!/^[\w-]{11}$/.test(stream.videoId)) continue;

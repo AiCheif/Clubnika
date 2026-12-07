@@ -153,6 +153,8 @@
 
   function render({ resetLimit = false, preserveScroll = false } = {}) {
     if (!loaded) return;
+    const publicItems=privateApi?.isDeleted?items.filter(item=>!privateApi.isDeleted(item)):items;
+    window.NikaVideoPreference?.setCatalogCounts('moments',{youtube:publicItems.length,vk:vkLoaded?publicItems.filter(item=>vkLinks.has(vkKey(item))).length:null});
     const anchors = preserveScroll ? captureScrollAnchors() : [];
     const fallbackY = preserveScroll ? window.scrollY : 0;
 

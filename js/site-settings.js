@@ -66,7 +66,7 @@
    apply(value);
  });
  document.addEventListener('DOMContentLoaded',()=>{
-   const groups=document.querySelectorAll('.platform-switch');
+   const groups=document.querySelectorAll('.platform-switch,.video-modal-platforms');
    for(const group of groups){
      group.setAttribute('aria-label','Смотреть на');
      const buttons=[...group.querySelectorAll('button')];

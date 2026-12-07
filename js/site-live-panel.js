@@ -126,6 +126,16 @@ const announceBoxEl=el('live-announce-preview'),announceCoverEl=el('live-announc
 const carouselEl=el('live-prompt-carousel'),promptTextEl=el('live-prompt-text'),promptNextBtn=el('live-prompt-next');
 const replayBoxEl=el('live-replay-actions');
 if(!panel||!clockEl||!dateEl||!ctaEl||!labelEl||!titleTextEl)return;
+function syncPreferredPlatform(){
+  const vk=window.NikaVideoPreference?.get()==='vk';
+  const links=panel.querySelector('.site-live-links');
+  const preferred=el(vk?'watch-vkLive':'watch-youtube');
+  if(preferred&&links)links.prepend(preferred);
+  const replay=el(vk?'live-replay-vk':'live-replay-yt');
+  if(replay&&replayBoxEl)replayBoxEl.prepend(replay);
+}
+document.addEventListener('clubnika:video-platform-change',syncPreferredPlatform);
+syncPreferredPlatform();
 
 const fmtDayKey=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'});
 const fmtLocalDayKey=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'});

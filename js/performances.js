@@ -53,7 +53,8 @@
       link.href = vk?.url || `https://www.youtube.com/watch?v=${entry.videoId}&t=${entry.seconds}s`;
       link.target = '_blank'; link.rel = 'noopener noreferrer';
       link.dataset.videoPlatform = vk ? 'vk' : 'youtube';
-      if(!vk){link.dataset.videoId = entry.videoId;link.dataset.start = String(entry.seconds);}
+      link.dataset.videoId = entry.videoId;link.dataset.start = String(entry.seconds);
+      link.dataset.videoType = 'stream';
       link.dataset.videoTitle = `${group.song} — ${group.artist}`;
       link.dataset.videoMeta = `Эфир от ${date}`;
       link.setAttribute('aria-label', `${group.song}: смотреть исполнение (${date})`);

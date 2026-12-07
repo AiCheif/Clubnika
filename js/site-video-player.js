@@ -1,4 +1,4 @@
-/* Shared YouTube modal player. Desktop opens ordinary video links directly unless explicitly requested. */
+/* Shared video modal with verified same-video platform alternatives. */
 (() => {
   if (document.getElementById('video-modal')) return;
   document.body.insertAdjacentHTML('beforeend', `<dialog class="video-modal" id="video-modal" aria-labelledby="video-modal-title">
@@ -12,7 +12,7 @@
   </div>
   <div class="video-modal-failure" id="video-modal-failure" role="status" hidden>
     <strong id="video-modal-failure-text"></strong>
-    <p>Попробуйте VK Видео или повторите загрузку.</p>
+    <p id="video-modal-failure-hint">Повторите загрузку или откройте видео напрямую.</p>
     <div class="video-modal-failure-actions">
       <button type="button" class="outline" id="video-modal-switch-vk">Переключиться на VK</button>
       <button type="button" class="outline" id="video-modal-retry">Повторить</button>
@@ -20,6 +20,8 @@
     </div>
   </div>
   <div class="video-modal-foot">
+    <div id="video-modal-platforms" class="video-modal-platforms" role="group" aria-label="Площадка просмотра" hidden><button type="button" data-modal-platform="youtube">YouTube</button><button type="button" data-modal-platform="vk">VK Видео</button></div>
+    <small id="video-modal-platform-only"></small>
     <span>Если видео не запускается из-за ограничений автора, откройте его напрямую:</span>
     <a class="outline" id="video-modal-external" href="https://www.youtube.com/@nikamoiseeva" target="_blank" rel="noopener noreferrer">Открыть на YouTube ↗</a>
   </div>
@@ -39,10 +41,51 @@
   let youtubeApi = null;
   let youtubePlayer = null;
   let loadTimer = null;
-  let switchToVk = false;
+  let currentLink = null, alternatives = {}, pairPending = false;
   let playbackToken = 0;
   const failure = document.getElementById('video-modal-failure');
   const failureText = document.getElementById('video-modal-failure-text');
+  const platformControls = document.getElementById('video-modal-platforms');
+  const platformOnly = document.getElementById('video-modal-platform-only');
+  const switchButton = document.getElementById('video-modal-switch-vk');
+  const activePlatform = () => currentLink?.dataset.videoPlatform === 'vk' ? 'vk' : 'youtube';
+  function syncAlternatives() {
+    const active = activePlatform(), other = active === 'vk' ? 'youtube' : 'vk';
+    const hasOther = !!alternatives[other];
+    platformControls.hidden = !hasOther;
+    platformOnly.textContent = pairPending ? '' : hasOther ? '' : `Только ${active === 'vk' ? 'VK Видео' : 'YouTube'}`;
+    platformOnly.hidden = !platformOnly.textContent;
+    for (const button of platformControls.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.modalPlatform === active));
+    switchButton.hidden = !hasOther;
+    switchButton.textContent = `Переключиться на ${other === 'vk' ? 'VK Видео' : 'YouTube'}`;
+    document.getElementById('video-modal-failure-hint').textContent = hasOther ? 'Попробуйте другую площадку или повторите загрузку.' : 'Повторите загрузку или откройте видео напрямую.';
+  }
+  const snapshot = link => ({href:link.href,dataset:{...link.dataset},textContent:link.textContent});
+  function vkEmbed(id) {
+    const [oid,videoId] = id.split('_');
+    return `https://vkvideo.ru/video_ext.php?${new URLSearchParams({oid,id:videoId,autoplay:'1'})}`;
+  }
+  async function resolveAlternatives(link, token) {
+    const preference = window.NikaVideoPreference, data = link.dataset;
+    const active = activePlatform();
+    const found = {[active]:link};
+    const start = Number(data.start || 0);
+    const youtube = (id, seconds = 0) => ({...link, href:`https://www.youtube.com/watch?v=${id}${seconds ? `&t=${seconds}s` : ''}`,dataset:{...data,videoId:id,videoPlatform:'youtube',start:String(seconds)}});
+    const vk = url => ({...link,href:url,dataset:{...data,videoPlatform:'vk'}});
+    if (data.vkUrl && /^[\w-]{11}$/.test(data.videoId || '')) {
+      found.youtube = youtube(data.videoId,start); found.vk = vk(data.vkUrl);
+    } else if (data.videoType === 'short' && !data.start && preference) {
+      const pairs = await preference.loadClipPairs();
+      const pair = pairs.find(p => active === 'vk' ? p.vkId === data.videoId : p.youtubeId === data.videoId);
+      if (pair) { found.youtube = youtube(pair.youtubeId); found.vk = vk(vkEmbed(pair.vkId)); }
+    } else if (data.videoType === 'stream' && /^[\w-]{11}$/.test(data.videoId || '') && data.start && preference) {
+      await preference.loadLinks();
+      const match = preference.findMatch(data.videoId,start);
+      if (match) { found.youtube = youtube(data.videoId,start); found.vk = vk(match.url); }
+    }
+    if (!isCurrent(token)) return;
+    alternatives = found; pairPending = false; syncAlternatives();
+  }
 
   const isCurrent = token => token === playbackToken && modal.open;
   function clearLoadTimer() {
@@ -52,7 +95,8 @@
   function showFailure(token, timedOut = false) {
     if (!isCurrent(token)) return;
     clearLoadTimer();
-    failureText.textContent = timedOut ? 'YouTube долго не отвечает' : 'Не удалось загрузить видео YouTube';
+    const name = activePlatform() === 'vk' ? 'VK Видео' : 'YouTube';
+    failureText.textContent = timedOut ? `${name} долго не отвечает` : `Не удалось загрузить видео: ${name}`;
     failure.hidden = false;
   }
   function watchLoading(token) {
@@ -164,7 +208,7 @@
     } catch { /* Playback remains available without the API. */ }
   }
 
-  function openPlayer(link) {
+  function openPlayer(link, trigger = null, switching = false) {
     const isVk = link.dataset.videoPlatform === 'vk';
     const videoId = link.dataset.videoId;
     let vkUrl;
@@ -179,7 +223,8 @@
 
     if (!modal.open) savedScrollY = window.scrollY;
     else resetPlayback();
-    lastTrigger = link;
+    if (trigger) lastTrigger = trigger;
+    currentLink = snapshot(link);
 
     modal.classList.toggle('is-short', isShort);
     titleEl.textContent = link.dataset.videoTitle || link.textContent.trim();
@@ -190,6 +235,8 @@
     externalEl.textContent = `Открыть в ${platformName} ↗`;
     iframe.title = `Видеоплеер ${platformName}`;
     const token = ++playbackToken;
+    if (!switching) { alternatives = {[isVk ? 'vk' : 'youtube']:currentLink}; pairPending = true; }
+    syncAlternatives();
     failure.hidden = true;
     if (isVk) {
       vkUrl.searchParams.set('js_api', '1');
@@ -200,6 +247,7 @@
     if (!modal.open) modal.showModal();
     if (isVk) enableVkSound(token, iframe, isShort);
     else { watchLoading(token); connectYoutube(token, iframe, isShort); }
+    if (!switching) resolveAlternatives(currentLink, token);
     return true;
   }
 
@@ -207,8 +255,7 @@
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[data-video-id], a[data-video-platform="vk"]');
     if (!link) return;
-    if (link.dataset.videoPlatform !== 'vk' && link.dataset.videoType !== 'short' && link.dataset.videoPlayer !== 'always' && window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    if (openPlayer(link)) event.preventDefault();
+    if (openPlayer(link, link)) event.preventDefault();
   });
 
   closeBtn.addEventListener('click', () => modal.close());
@@ -230,23 +277,21 @@
     iframe = replacement;
   }
   document.getElementById('video-modal-retry').addEventListener('click', () => {
-    if (lastTrigger) openPlayer(lastTrigger);
+    if (currentLink) openPlayer(currentLink, null, !pairPending);
   });
   document.getElementById('video-modal-wait').addEventListener('click', () => { failure.hidden = true; });
-  document.getElementById('video-modal-switch-vk').addEventListener('click', () => {
-    switchToVk = true;
-    modal.close();
-  });
+  function switchPlatform(platform) {
+    if (platform === activePlatform() || !alternatives[platform]) return;
+    if (openPlayer(alternatives[platform], null, true)) window.NikaVideoPreference?.set(platform);
+  }
+  platformControls.addEventListener('click', event => {const button=event.target.closest('[data-modal-platform]');if(button)switchPlatform(button.dataset.modalPlatform);});
+  switchButton.addEventListener('click', () => switchPlatform(activePlatform() === 'vk' ? 'youtube' : 'vk'));
   modal.addEventListener('close', () => {
     resetPlayback();
-    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+    if (lastTrigger?.isConnected && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus({preventScroll: true});
     }
     window.scrollTo({top: savedScrollY, behavior: 'instant'});
-    if (switchToVk) {
-      switchToVk = false;
-      window.NikaVideoPreference?.set('vk');
-      if (!document.querySelector('[data-catalog-platform], [data-home-video-platform]')) location.href = 'videos.html';
-    }
+    currentLink=null; alternatives={}; pairPending=false;
   });
 })();

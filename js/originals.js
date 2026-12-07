@@ -30,7 +30,7 @@
   const info=history[title];if(info){const date=el('time','original-date',info.date);date.dateTime=info.datetime;copy.append(date,el('p','original-description',info.description));}
   const actions=el('div','original-card-actions');if(premiere){if(release.presave){const presave=link('Поддержать премьеру',release.presave,'original-button primary');presave.target='_blank';presave.rel='noopener noreferrer';presave.dataset.analyticsPresave='true';actions.append(presave);}if(videos.length)actions.append(link('▶ Сниппеты ('+videos.length+')',shortsURL));actions.append(link('О премьере','release.html'));}else{if(videos.length)actions.append(link('▶ Сниппеты ('+videos.length+')',shortsURL));actions.append(link('♫ Заказать','songs.html?filter=original&q='+encodeURIComponent(title),'original-button primary'));}
   if(listenLinks[title]){const listen=link('Слушать',listenLinks[title]);listen.target='_blank';listen.rel='noopener noreferrer';actions.append(listen);}
-  if(info?.video){const video=link(platform==='vk'?'Видео на YouTube':'Видео',info.video);video.target='_blank';video.rel='noopener noreferrer';actions.append(video);}
+  if(info?.video){const video=link(platform==='vk'?'Только YouTube':'Видео',info.video);video.target='_blank';video.rel='noopener noreferrer';Object.assign(video.dataset,{videoId:new URL(info.video).searchParams.get('v'),videoPlatform:'youtube',videoType:'stream',videoTitle:title,videoPlayer:'always'});actions.append(video);}
   copy.append(actions);card.append(cover,copy);grid.append(card);
  }
  }

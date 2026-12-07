@@ -42,6 +42,7 @@
   const videoPicker=settings.querySelector('#video-platform-picker');
   videoPicker.value=window.NikaVideoPreference?.get()||'youtube';
   videoPicker.addEventListener('change',()=>window.NikaVideoPreference?.set(videoPicker.value));
+  document.addEventListener('clubnika:video-platform-change',event=>{videoPicker.value=event.detail.platform;});
   const gear=header.querySelector('#site-settings-trigger');
   const summary=menu.querySelector('summary');
   const phone=matchMedia('(max-width:740px)');

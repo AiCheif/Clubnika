@@ -108,6 +108,12 @@ html:has(.video-modal[open]) *::after {
   font-size: 13px;
   white-space: nowrap;
 }
+.video-modal-platforms { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--gold); border-radius: 999px; background: var(--panel); }
+.video-modal-platforms[hidden], #video-modal-platform-only[hidden], #video-modal-switch-vk[hidden] { display: none; }
+.video-modal-platforms button { border: 0; border-radius: 999px; padding: 6px 10px; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.video-modal-platforms button[aria-pressed="true"] { background: var(--gold); color: var(--accent-ink); }
+.video-modal.is-short .video-modal-foot { max-width: calc(100vw - 28px); justify-content: flex-end; }
+.video-modal.is-short #video-modal-platform-only { color: white; background: #171217dc; padding: 5px 8px; border-radius: 999px; }
 .video-modal-failure {
   position: absolute;
   top: 50%;

@@ -47,17 +47,18 @@
     link.rel = 'noopener noreferrer';
     const date = item.date.split('-').reverse().join('.');
     link.dataset.videoId = item.videoId;
-    link.dataset.videoType = 'short';
+    link.dataset.videoType = 'stream';
     link.dataset.start = String(item.start);
-    if(isVk()){
-      const match=vkLinks.get(vkKey(item));
+    const match=vkLinks.get(vkKey(item));
+    if(match){
       const [oid,id]=match.vkId.split('_');
       const seconds=match.vkStart;
       const t=`${Math.floor(seconds/3600)}h${Math.floor(seconds%3600/60)}m${seconds%60}s`.replace(/^0h/,'');
-      link.href=`https://vkvideo.ru/video_ext.php?${new URLSearchParams({oid,id,t,autoplay:'1'})}`;
-      link.dataset.videoPlatform='vk';
-      link.dataset.start=String(seconds);
-      link.dataset.videoType='stream';
+      link.dataset.vkUrl=`https://vkvideo.ru/video_ext.php?${new URLSearchParams({oid,id,t,autoplay:'1'})}`;
+      if(isVk()){
+        link.href=link.dataset.vkUrl;
+        link.dataset.videoPlatform='vk';
+      }
     }
     link.dataset.videoTitle = item.title;
     link.dataset.videoMeta = date;

@@ -32,6 +32,7 @@
 /* Performance links use the real timestamp of the selected platform. */
 (()=>{
  const key='nika.video.platform';
+ const baseUrl=new URL('../',document.currentScript.src);
  let platform='youtube', links=new Map(), pending=null;
  try{if(localStorage.getItem(key)==='vk')platform='vk';}catch{}
  const get=()=>platform;
@@ -42,7 +43,7 @@
    document.dispatchEvent(new CustomEvent('clubnika:video-platform-change',{detail:{platform}}));
  };
  const loadLinks=()=>{
-   if(!pending)pending=fetch('data/vk-performance-links.json',{cache:'no-cache'}).then(response=>{
+   if(!pending)pending=fetch(new URL('data/vk-performance-links.json',baseUrl),{cache:'no-cache'}).then(response=>{
      if(!response.ok)throw new Error('VK links unavailable');
      return response.json();
    }).then(data=>{
@@ -66,8 +67,14 @@
    }).catch(()=>{pending=null;return links;});
    return pending;
  };
- const find=(videoId,seconds)=>platform==='vk'?links.get(`${videoId}:${seconds}`)||null:null;
- window.NikaVideoPreference={get,set,loadLinks,find};
+ const findMatch=(videoId,seconds)=>links.get(`${videoId}:${seconds}`)||null;
+ const find=(videoId,seconds)=>platform==='vk'?findMatch(videoId,seconds):null;
+ let clipPending=null;
+ const loadClipPairs=()=>{
+   if(!clipPending)clipPending=fetch(new URL('data/vk-clip-links.json',baseUrl),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('VK clip links unavailable');return r.json();}).then(data=>(data.links||[]).filter(pair=>pair.evidence==='unique-exact-title'&&/^[\w-]{11}$/.test(pair.youtubeId)&&/^-[0-9]+_[0-9]+$/.test(pair.vkId))).catch(()=>{clipPending=null;return [];});
+   return clipPending;
+ };
+ window.NikaVideoPreference={get,set,loadLinks,find,findMatch,loadClipPairs};
  const originals=new WeakMap();
  async function applySongPage(){
    if(document.querySelector('[data-song-inline]'))return;
@@ -85,6 +92,8 @@
      const vk=find(original.id,original.seconds);
      anchor.href=vk?.url||original.href;
      anchor.dataset.videoPlatform=vk?'vk':'youtube';
+     anchor.dataset.videoId=original.id;
+     anchor.dataset.start=String(original.seconds);
      if(original.aria)anchor.setAttribute('aria-label',vk?original.aria.replace(/YouTube/g,'VK Видео'):original.aria);
      if(vk)anchor.title='Смотреть в VK Видео';else if(original.label!==null)anchor.title=original.label;else anchor.removeAttribute('title');
      const time=anchor.querySelector('small');if(time&&original.time!=null)time.textContent=vk?.time||original.time;

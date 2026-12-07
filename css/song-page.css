@@ -11,7 +11,7 @@
 .song-video.is-playing .song-video-facade{display:none}
 .song-page [hidden]{display:none!important}
 .song-platforms{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.song-platforms button[aria-pressed=true],.song-recording.is-active{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.song-platforms button[aria-pressed=true],.song-recording.is-active,.song-clip-group .is-active{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .song-platforms button:disabled{opacity:.5;cursor:not-allowed}
 .song-recordings-more{margin-top:12px}
 .song-recordings-more summary{cursor:pointer;width:fit-content;margin-bottom:12px}

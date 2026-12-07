@@ -64,8 +64,8 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-anim.css?v=3">
 <script src="js/site-anim.js?v=5" defer></script>
 <link rel="stylesheet" href="css/shorts.css?v=4">
-<link rel="stylesheet" href="css/site-video-player.css?v=3">
-<link rel="stylesheet" href="css/performances.css?v=9">
+<link rel="stylesheet" href="css/site-video-player.css?v=4">
+<link rel="stylesheet" href="css/performances.css?v=10">
 <link rel="stylesheet" href="css/stream-highlights.css?v=2">
 <script src="js/site-config.js?v=16"></script>
 <script src="js/site-analytics.js?v=8" defer></script>
@@ -77,7 +77,7 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <main class="wrap shorts-page">
 <script src="js/site-premiere.js?v=11"></script>
 <p><a class="outline" href="music/index.html">♫ Музыкальный каталог — песни и их истории →</a></p>
-<div class="video-platform-controls" role="group" aria-label="Площадка просмотра"><span>Площадка просмотра:</span><button type="button" data-catalog-platform="youtube" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg>YouTube</button><button type="button" data-catalog-platform="vk" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0077ff"/><path d="M12 0H19Q24 0 24 5V19Q24 24 19 24H12Q4 24 4 17V7Q4 0 12 0Z" fill="#ff2442"/><path d="m11 7 7 5-7 5z" fill="#fff"/></svg>VK Видео</button></div>
+<div class="video-platform-controls"><span class="platform-switch-label">Смотреть на:</span><div class="platform-switch" role="group" aria-label="Смотреть на"><button type="button" data-catalog-platform="youtube" aria-pressed="false">YouTube</button><button type="button" data-catalog-platform="vk" aria-pressed="false">VK Видео</button></div></div>
 <div class="video-tabs" role="tablist" aria-label="Мои видео"><button id="video-tab-shorts" type="button" role="tab" aria-selected="true" aria-controls="translations">Шортсы <span class="video-tab-count" id="shorts-tab-count">…</span></button><button id="video-tab-performances" type="button" role="tab" aria-selected="false" aria-controls="performances" tabindex="-1">Песни из эфиров <span class="video-tab-count" id="performances-tab-count">…</span></button><button id="video-tab-moments" type="button" role="tab" aria-selected="false" aria-controls="moments" tabindex="-1">Моменты эфиров <span class="video-tab-count" id="moments-tab-count">…</span></button></div>
 <p id="video-platform-notice" class="shorts-count" role="status" hidden>Для этой вкладки каталог VK Видео ещё не подготовлен. Пока доступны записи YouTube.</p>
 <section class="shorts-section" id="translations" role="tabpanel" aria-labelledby="video-tab-shorts">

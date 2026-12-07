@@ -675,13 +675,7 @@ html.anim-ready:not([data-anim="off"]) .home-sign-card:active {
   color: inherit;
   transition: color 0.2s ease;
 }
-.shorts-heading-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.shorts-heading-row h2{min-width:0}
-.home-video-platform{display:flex;align-items:center;gap:4px;flex:none}
-.home-video-platform button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:5px 8px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
-.home-video-platform button svg{width:22px;height:22px;flex:none}
-.home-video-platform button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:var(--bg)}
-.home-video-platform button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.home-video-platform{margin-top:10px}
 
 .home-feature-pair #translations .shorts-active-info[hidden] {
   display: none;

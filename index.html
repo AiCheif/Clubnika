@@ -95,8 +95,8 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
 <link rel="stylesheet" href="css/site-common.css?v=13">
 <link rel="stylesheet" href="css/site-anim.css?v=3">
 
-<link rel="stylesheet" href="css/index.css?v=17">
-<link rel="stylesheet" href="css/site-video-player.css?v=3">
+<link rel="stylesheet" href="css/index.css?v=18">
+<link rel="stylesheet" href="css/site-video-player.css?v=4">
 <script src="js/site-video-player.js?v=6" defer></script>
 <link rel="stylesheet" href="css/site-premiere.css?v=16">
 <link rel="stylesheet" href="css/site-live-panel.css?v=12">
@@ -123,13 +123,12 @@ if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener
       <div class="sectionhead">
         <div>
           <div class="eyebrow">ПЕРЕВОДЫ И КАВЕРЫ</div>
-          <div class="shorts-heading-row"><h2>Песни без границ</h2>
-            <div class="home-video-platform" role="group" aria-label="Площадка просмотра">
-              <button type="button" data-home-video-platform="youtube" aria-pressed="false" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg></button>
-              <button type="button" data-home-video-platform="vk" aria-pressed="false" aria-label="VK Видео" title="VK Видео"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0077ff"/><path d="M12 0H19Q24 0 24 5V19Q24 24 19 24H12Q4 24 4 17V7Q4 0 12 0Z" fill="#ff2442"/><path d="m11 7 7 5-7 5z" fill="#fff"/></svg></button>
-            </div>
-          </div>
+          <h2>Песни без границ</h2>
           <p>Мировые хиты на русском и любимые песни в новом исполнении.</p>
+          <div class="home-platform-controls"><span class="platform-switch-label">Смотреть на:</span><div class="home-video-platform platform-switch" role="group" aria-label="Смотреть на">
+            <button type="button" data-home-video-platform="youtube" aria-pressed="false">YouTube</button>
+            <button type="button" data-home-video-platform="vk" aria-pressed="false">VK Видео</button>
+          </div></div>
         </div>
       </div>
 

@@ -34,14 +34,60 @@
  const key='nika.video.platform';
  const baseUrl=new URL('../',document.currentScript.src);
  let platform='youtube', links=new Map(), pending=null;
+ const valid=value=>value==='youtube'||value==='vk';
  try{if(localStorage.getItem(key)==='vk')platform='vk';}catch{}
+ const requested=new URL(location.href).searchParams.get('p');
+ if(valid(requested)){
+   platform=requested;
+   try{localStorage.setItem(key,platform);}catch{}
+ }
  const get=()=>platform;
- const set=value=>{
-   if(!['youtube','vk'].includes(value)||value===platform)return;
+ const updateUrl=(value,force=false)=>{
+   const url=new URL(location.href);
+   if(!force&&!url.searchParams.has('p'))return;
+   url.searchParams.set('p',value);
+   if(url.href!==location.href)history.replaceState(history.state,'',url);
+ };
+ const apply=value=>{
+   if(!valid(value)||value===platform)return;
    platform=value;
-   try{localStorage.setItem(key,value);}catch{}
    document.dispatchEvent(new CustomEvent('clubnika:video-platform-change',{detail:{platform}}));
  };
+ const set=value=>{
+   if(!valid(value))return;
+   try{localStorage.setItem(key,value);}catch{}
+   updateUrl(value,true);
+   apply(value);
+ };
+ window.addEventListener('storage',event=>{
+   if(event.storageArea!==localStorage||(event.key!==key&&event.key!==null))return;
+   const value=event.newValue==='vk'?'vk':'youtube';
+   updateUrl(value);
+   apply(value);
+ });
+ document.addEventListener('DOMContentLoaded',()=>{
+   const groups=document.querySelectorAll('.platform-switch');
+   for(const group of groups){
+     group.setAttribute('aria-label','Смотреть на');
+     const buttons=[...group.querySelectorAll('button')];
+     group.addEventListener('keydown',event=>{
+       if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+       const index=buttons.indexOf(document.activeElement);
+       if(index<0)return;
+       event.preventDefault();
+       const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
+       buttons[next].focus();buttons[next].click();
+     });
+   }
+   const controls=document.querySelector('.video-platform-controls');
+   const header=document.querySelector('header.top');
+   if(controls&&header){
+     const measure=()=>controls.style.setProperty('--video-sticky-top',`${header.offsetHeight}px`);
+     measure();
+     if('ResizeObserver' in window)new ResizeObserver(measure).observe(header);
+     else window.addEventListener('resize',measure);
+   }
+ });
  const loadLinks=()=>{
    if(!pending)pending=fetch(new URL('data/vk-performance-links.json',baseUrl),{cache:'no-cache'}).then(response=>{
      if(!response.ok)throw new Error('VK links unavailable');

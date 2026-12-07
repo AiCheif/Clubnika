@@ -108,10 +108,19 @@ html:has(.video-modal[open]) *::after {
   font-size: 13px;
   white-space: nowrap;
 }
-.video-modal-platforms { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--gold); border-radius: 999px; background: var(--panel); }
-.video-modal-platforms[hidden], #video-modal-platform-only[hidden], #video-modal-switch-vk[hidden] { display: none; }
-.video-modal-platforms button { border: 0; border-radius: 999px; padding: 6px 10px; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
-.video-modal-platforms button[aria-pressed="true"] { background: var(--gold); color: var(--accent-ink); }
+/* One shared segmented control for the catalog, homepage and player. */
+:is(.platform-switch,.video-modal-platforms) { display:inline-flex; align-items:center; gap:3px; padding:3px; max-width:100%; box-sizing:border-box; border:1px solid var(--line); border-radius:999px; background:var(--panel); vertical-align:middle; }
+:is(.platform-switch,.video-modal-platforms)[hidden], #video-modal-platform-only[hidden], #video-modal-switch-vk[hidden] { display:none; }
+:is(.platform-switch,.video-modal-platforms) button { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:40px; padding:6px 10px; border:1px solid transparent; border-radius:999px; background:transparent; color:var(--text); font:inherit; font-size:13px; font-weight:700; white-space:nowrap; cursor:pointer; }
+:is(.platform-switch,.video-modal-platforms) button::before { content:""; display:block; width:20px; height:20px; flex:none; background:center/contain no-repeat; }
+:is(.platform-switch,.video-modal-platforms) button:is([data-home-video-platform="youtube"],[data-catalog-platform="youtube"],[data-original-platform="youtube"],[data-modal-platform="youtube"])::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='4' width='22' height='16' rx='5' fill='%23ff0033'/%3E%3Cpath d='m10 8 6 4-6 4z' fill='white'/%3E%3C/svg%3E"); }
+:is(.platform-switch,.video-modal-platforms) button:is([data-home-video-platform="vk"],[data-catalog-platform="vk"],[data-original-platform="vk"],[data-modal-platform="vk"])::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230077ff'/%3E%3Cpath d='m9 6 9 6-9 6z' fill='white'/%3E%3C/svg%3E"); }
+:is(.platform-switch,.video-modal-platforms) button[aria-pressed="true"] { border-color:var(--gold); background:var(--gold); color:var(--accent-ink); }
+.platform-switch-label { color:var(--muted); font-size:13px; font-weight:600; }
+.home-platform-controls { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.home-platform-controls .home-video-platform { margin-top:0; }
+:is(.platform-switch,.video-modal-platforms) button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+@media(max-width:360px) { :is(.platform-switch,.video-modal-platforms) button { padding-inline:8px; gap:4px; } }
 .video-modal.is-short .video-modal-foot { max-width: calc(100vw - 28px); justify-content: flex-end; }
 .video-modal.is-short #video-modal-platform-only { color: white; background: #171217dc; padding: 5px 8px; border-radius: 999px; }
 .video-modal-failure {

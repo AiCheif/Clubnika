@@ -8,7 +8,7 @@
 <link rel="preload" href="fonts/manrope-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="js/site-settings.js?v=1"></script>
-<link rel="stylesheet" href="css/site-video-player.css?v=3">
+<link rel="stylesheet" href="css/site-video-player.css?v=4">
 <script src="js/site-video-player.js?v=6" defer></script>
 <link rel="stylesheet" href="css/site-fonts.css?v=2">
 <title>Авторские песни — Ника Моисеева</title>
@@ -37,8 +37,7 @@
 <style>.original-premiere{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 5px 20px color-mix(in srgb,var(--gold) 18%,transparent)}.original-premiere .original-cover img{object-position:center}.original-premiere-badge{align-self:flex-start;color:var(--accent-ink);background:var(--gold);border-radius:5px;padding:3px 9px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}</style>
 <style>@media(max-width:540px){.original-premiere.original-card{grid-template-columns:minmax(0,1fr)}.original-premiere .original-cover{aspect-ratio:1/1;height:auto;min-height:0}.original-premiere .original-cover img{object-fit:contain}}</style>
 <script src="js/site-config.js?v=16"></script>
-<style>.original-platform-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 14px;color:var(--muted);font-size:13px}.original-platform-controls .original-button{background:var(--panel);border-color:var(--line);color:var(--text);min-height:40px;padding:7px 12px;cursor:pointer}.original-platform-controls .original-button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:var(--bg)}#original-platform-status{color:var(--muted);font-size:13px;margin:6px 0 12px}</style>
-<style>.original-platform-controls button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.original-platform-controls button svg{width:20px;height:20px;flex:none}@media(max-width:400px){.original-platform-controls>span{display:none}.original-platform-controls{flex-wrap:nowrap}}</style>
+<style>.original-platform-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;color:var(--muted);font-size:13px}#original-platform-status{color:var(--muted);font-size:13px;margin:6px 0 12px}</style>
 <script src="js/site-analytics.js?v=8" defer></script>
 <link rel="stylesheet" href="css/site-premiere.css?v=16">
 </head>
@@ -47,7 +46,7 @@
 <main class="wrap originals-page">
 <script src="js/site-premiere.js?v=11"></script>
 <section class="originals-hero"><div class="eyebrow">МОЁ ТВОРЧЕСТВО</div><h1>Авторские песни</h1><p>В каждой песне — частичка моей души. Здесь собраны мои собственные композиции, музыкальные видео и любимые песни, которые мы поём вместе на эфирах.</p><div class="originals-quick"><a class="original-button" href="videos.html?type=original">Сниппеты моих песен</a></div></section>
-<section class="original-list"><h2>Мои песни</h2><div class="original-platform-controls" role="group" aria-label="Площадка просмотра сниппетов"><span>Сниппеты:</span><button type="button" class="original-button" data-original-platform="youtube" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033"/><path d="m10 8 6 4-6 4z" fill="#fff"/></svg>YouTube</button><button type="button" class="original-button" data-original-platform="vk" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#0077ff"/><path d="M12 0H19Q24 0 24 5V19Q24 24 19 24H12Q4 24 4 17V7Q4 0 12 0Z" fill="#ff2442"/><path d="m11 7 7 5-7 5z" fill="#fff"/></svg>VK Видео</button></div><p id="original-platform-status" role="status" hidden></p><div id="original-grid" class="original-grid" aria-label="Авторские песни"></div></section>
+<section class="original-list"><h2>Мои песни</h2><div class="original-platform-controls"><span class="platform-switch-label">Смотреть на:</span><div class="platform-switch" role="group" aria-label="Смотреть на"><button type="button" data-original-platform="youtube" aria-pressed="false">YouTube</button><button type="button" data-original-platform="vk" aria-pressed="false">VK Видео</button></div></div><p id="original-platform-status" role="status" hidden></p><div id="original-grid" class="original-grid" aria-label="Авторские песни"></div></section>
 </main>
 <script src="js/site-footer.js?v=7"></script>
 <script src="data/shorts-data.js?v=9"></script><script src="js/originals.js?v=7"></script>

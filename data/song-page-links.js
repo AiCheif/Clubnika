@@ -36,12 +36,40 @@ window.NikaSongPages = {
   "3TioJSQMKVw": "music/lambada.html",
   "j5vYIdHNu8c": "music/cambio-dolor.html",
   "rasLf9pDDus": "music/right-here-waiting.html",
-  "VHbA0ehzJwo": "music/dragostea-din-tei.html"
+  "VHbA0ehzJwo": "music/dragostea-din-tei.html",
+  "tdOAXWflQ1k": "music/cause-you-are-young.html",
+  "f7BGVHSArd8": "music/cause-you-are-young.html",
+  "1oMGiYhcXlY": "music/tic-tic-tac.html",
+  "57H9YFKYrUQ": "music/po-pyani.html",
+  "qVHkt727bFU": "music/po-pyani.html",
+  "CRuU754zJcg": "music/nikto-s-soboy-ne-zaberet.html",
+  "zePPlEyPTa4": "music/asereje.html",
+  "QHPxs1_-KAY": "music/asereje.html",
+  "M7JSr6UEoo8": "music/whenever-wherever.html",
+  "ej_udK9X3FU": "music/sweet-dreams.html",
+  "laTLFGqKr2M": "music/say-youll-never.html",
+  "FOYz0rFaSLA": "music/barbie-girl.html",
+  "rRDE0g7ExP0": "music/blue-da-ba-dee.html",
+  "rhl_vVcPiJg": "music/waka-waka.html",
+  "Zv6DJEu5Ny8": "music/l-italiano.html",
+  "bSD2r7A6-84": "music/holding-out-for-a-hero.html",
+  "lCngRrABmKU": "music/the-show-must-go-on.html",
+  "xG1KITYXlBw": "music/tu-es-foutu.html",
+  "Q6oeGAxFCZo": "music/gulyai.html",
+  "TsYn4OTsaMs": "music/felicita.html",
+  "blWN5ADlDJ4": "music/livin-la-vida-loca.html",
+  "54-isayzpwc": "music/pesni-na-kassete.html",
+  "fsIGICEwKVw": "music/pesni-na-kassete.html",
+  "F320kHczMEY": "music/tsenim-zhizn.html"
 };
 window.NikaPerformancePages = {
   "id:в королев|давай под капучино": "music/davai-pod-kapuchino.html",
   "id:jazzdauren|дарите женщинам цветы": "music/darite-zhenshchinam-tsvety.html",
   "id:zeleno|ля ты какая": "music/lya-ty-kakaya.html",
   "id:sevenrose|черная смородина": "music/chernaya-smorodina.html",
-  "id:dj unix anna|avatar": "music/avatar.html"
+  "id:dj unix anna|avatar": "music/avatar.html",
+  "id:г байларкызы|по пьяни": "music/po-pyani.html",
+  "id:э геворгян|никто с собой не заберет": "music/nikto-s-soboy-ne-zaberet.html",
+  "id:mirolybova|гуляй": "music/gulyai.html",
+  "id:м бандоровский|ценим жизнь": "music/tsenim-zhizn.html"
 };

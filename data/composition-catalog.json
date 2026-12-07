@@ -11839,8 +11839,7 @@
       "title": "Гуляй",
       "artist": "MIROLYBOVA",
       "artistVariants": [
-        "MIROLYBOVA",
-        "Mirolybova"
+        "MIROLYBOVA"
       ],
       "titleVariants": [
         "Гуляй"
@@ -11899,7 +11898,8 @@
           "endSeconds": null,
           "date": "2024-04-20T16:46:43Z"
         }
-      ]
+      ],
+      "page": "music/gulyai.html"
     },
     {
       "id": "song-a8457d8106e931c6",
@@ -34440,14 +34440,15 @@
     },
     {
       "id": "song-97c4fc4c57e75667",
-      "title": "Никто с собой не заберет",
-      "artist": "Э. Геворгян",
+      "title": "Никто с собой не заберёт",
+      "artist": "Эрнест Геворгян",
       "artistVariants": [
+        "Эрнест Геворгян",
         "Э. Геворгян"
       ],
       "titleVariants": [
-        "Никто с собой не заберет",
-        "Никто с собой не заберёт"
+        "Никто с собой не заберёт",
+        "Никто с собой не заберет"
       ],
       "needsReview": false,
       "youtubeIds": [
@@ -34551,7 +34552,8 @@
           "endSeconds": null,
           "date": "2024-08-17T16:51:44Z"
         }
-      ]
+      ],
+      "page": "music/nikto-s-soboy-ne-zaberet.html"
     },
     {
       "id": "song-770dc8208f471633",
@@ -38910,7 +38912,8 @@
         "fsIGICEwKVw"
       ],
       "vkIds": [],
-      "performances": []
+      "performances": [],
+      "page": "music/pesni-na-kassete.html"
     },
     {
       "id": "song-2528ff1e6689c251",
@@ -40410,8 +40413,9 @@
     {
       "id": "song-87cab98bdd171986",
       "title": "По пьяни",
-      "artist": "Г. Байларкызы",
+      "artist": "Гюнай Байларкызы",
       "artistVariants": [
+        "Гюнай Байларкызы",
         "Г. Байларкызы"
       ],
       "titleVariants": [
@@ -40538,7 +40542,8 @@
           "endSeconds": null,
           "date": "2023-12-09T17:03:40Z"
         }
-      ]
+      ],
+      "page": "music/po-pyani.html"
     },
     {
       "id": "song-a04e8f2c952580e9",
@@ -57686,44 +57691,6 @@
       ]
     },
     {
-      "id": "song-ed0f7b6afe2cce07",
-      "title": "Ценим жизнь",
-      "artist": "М. Бандоровский",
-      "artistVariants": [
-        "М. Бандоровский"
-      ],
-      "titleVariants": [
-        "Ценим жизнь"
-      ],
-      "needsReview": false,
-      "youtubeIds": [
-        "F320kHczMEY"
-      ],
-      "vkIds": [
-        "-211665841_456239121"
-      ],
-      "performances": [
-        {
-          "videoId": "LLWdBx8JRNA",
-          "seconds": 6686,
-          "endSeconds": null,
-          "date": "2026-06-09T17:10:16Z"
-        },
-        {
-          "videoId": "5zEUVSRw6QE",
-          "seconds": 2255,
-          "endSeconds": null,
-          "date": "2025-04-15T16:51:16Z"
-        },
-        {
-          "videoId": "cHiyb0vrylA",
-          "seconds": 320,
-          "endSeconds": null,
-          "date": "2024-11-02T15:51:21Z"
-        }
-      ]
-    },
-    {
       "id": "song-4d1c2ec259267c1b",
       "title": "Ценим жизнь",
       "artist": "М.Бандеровский",
@@ -57766,6 +57733,46 @@
           "date": "2024-08-15T16:46:32Z"
         }
       ]
+    },
+    {
+      "id": "song-ed0f7b6afe2cce07",
+      "title": "Ценим жизнь",
+      "artist": "Михаил Бандоровский",
+      "artistVariants": [
+        "Михаил Бандоровский",
+        "М. Бандоровский"
+      ],
+      "titleVariants": [
+        "Ценим жизнь"
+      ],
+      "needsReview": false,
+      "youtubeIds": [
+        "F320kHczMEY"
+      ],
+      "vkIds": [
+        "-211665841_456239121"
+      ],
+      "performances": [
+        {
+          "videoId": "LLWdBx8JRNA",
+          "seconds": 6686,
+          "endSeconds": null,
+          "date": "2026-06-09T17:10:16Z"
+        },
+        {
+          "videoId": "5zEUVSRw6QE",
+          "seconds": 2255,
+          "endSeconds": null,
+          "date": "2025-04-15T16:51:16Z"
+        },
+        {
+          "videoId": "cHiyb0vrylA",
+          "seconds": 320,
+          "endSeconds": null,
+          "date": "2024-11-02T15:51:21Z"
+        }
+      ],
+      "page": "music/tsenim-zhizn.html"
     },
     {
       "id": "song-ac1b9cdde9cac8d5",
@@ -64784,7 +64791,8 @@
         "-211665841_456239866",
         "-211665841_456239180"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/asereje.html"
     },
     {
       "id": "song-c44b1b816e311148",
@@ -65273,7 +65281,8 @@
       "vkIds": [
         "-211665841_456240065"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/barbie-girl.html"
     },
     {
       "id": "song-b70f700f9c83839c",
@@ -65387,7 +65396,8 @@
       "vkIds": [
         "-211665841_456240027"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/blue-da-ba-dee.html"
     },
     {
       "id": "song-6026703970c7cdbb",
@@ -65665,15 +65675,16 @@
       ],
       "needsReview": false,
       "youtubeIds": [
-        "f7BGVHSArd8",
-        "tdOAXWflQ1k"
+        "tdOAXWflQ1k",
+        "f7BGVHSArd8"
       ],
       "vkIds": [
         "-211665841_456240017",
         "-211665841_456239796",
         "-211665841_456239142"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/cause-you-are-young.html"
     },
     {
       "id": "song-f83e2c4bc2983f05",
@@ -65976,7 +65987,9 @@
       "id": "song-f6edbb6518c5403a",
       "title": "Felicità",
       "artist": "Al Bano & Romina Power",
-      "artistVariants": [],
+      "artistVariants": [
+        "Al Bano & Romina Power"
+      ],
       "titleVariants": [
         "Felicità"
       ],
@@ -65987,7 +66000,8 @@
       "vkIds": [
         "-211665841_456240290"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/felicita.html"
     },
     {
       "id": "song-7521cbd6ba45f2f2",
@@ -66136,7 +66150,8 @@
       "vkIds": [
         "-211665841_456239982"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/holding-out-for-a-hero.html"
     },
     {
       "id": "song-b161f023d992f042",
@@ -66324,7 +66339,8 @@
       "vkIds": [
         "-211665841_456240281"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/l-italiano.html"
     },
     {
       "id": "song-7d68f7106cc8b567",
@@ -66856,7 +66872,8 @@
       "vkIds": [
         "-211665841_456239905"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/livin-la-vida-loca.html"
     },
     {
       "id": "song-9bb8ff1ea47b5d4a",
@@ -68023,7 +68040,8 @@
           "endSeconds": null,
           "date": "2025-09-05T17:16:02Z"
         }
-      ]
+      ],
+      "page": "music/say-youll-never.html"
     },
     {
       "id": "song-cd788567512ae231",
@@ -68290,7 +68308,9 @@
       "id": "song-cb24f0cd2d97206d",
       "title": "Sweet Dreams (Are Made of This)",
       "artist": "Eurythmics",
-      "artistVariants": [],
+      "artistVariants": [
+        "Eurythmics"
+      ],
       "titleVariants": [
         "Sweet Dreams (Are Made of This)"
       ],
@@ -68301,7 +68321,8 @@
       "vkIds": [
         "-211665841_456239987"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/sweet-dreams.html"
     },
     {
       "id": "song-e30aadbf19a08c38",
@@ -68472,7 +68493,8 @@
       "vkIds": [
         "-211665841_456239846"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/the-show-must-go-on.html"
     },
     {
       "id": "song-70716beaf15fc837",
@@ -68915,7 +68937,9 @@
       "id": "song-dc4ca9800aa27149",
       "title": "Tic, Tic, Tac",
       "artist": "Carrapicho",
-      "artistVariants": [],
+      "artistVariants": [
+        "Carrapicho"
+      ],
       "titleVariants": [
         "Tic, Tic, Tac"
       ],
@@ -68926,7 +68950,8 @@
       "vkIds": [
         "-211665841_456239817"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/tic-tic-tac.html"
     },
     {
       "id": "song-3de47ca7e5a9040d",
@@ -69003,7 +69028,8 @@
       "vkIds": [
         "-211665841_456239454"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/tu-es-foutu.html"
     },
     {
       "id": "song-cbd3782a6acd38c3",
@@ -69082,7 +69108,8 @@
       "vkIds": [
         "-211665841_456239857"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/waka-waka.html"
     },
     {
       "id": "song-30acebd449c35acf",
@@ -69101,7 +69128,8 @@
       "vkIds": [
         "-211665841_456240102"
       ],
-      "performances": []
+      "performances": [],
+      "page": "music/whenever-wherever.html"
     },
     {
       "id": "song-66367d2016fa6f3c",

@@ -81,6 +81,8 @@ window.NikaSongPages = {
   "nqjQbnBL7Qc": "music/ty-znaesh-mama.html",
   "5HVn6wMzdRU": "music/sinie-lebedi.html",
   "TFFA-mc0p34": "music/odinokii-golub.html",
+  "dNoCASaQy-s": "music/in-the-shadows.html",
+  "-211665841_456240341": "music/in-the-shadows.html",
   "-211665841_456239266": "music/zvezdnyi-vecher.html",
   "-211665841_456239058": "music/lesnik.html",
   "-211665841_456239288": "music/odinokii-golub.html",

@@ -66267,6 +66267,26 @@
       "page": "music/i-will-survive.html"
     },
     {
+      "id": "song-1f529cbd99a5b55b",
+      "title": "In the Shadows",
+      "artist": "The Rasmus",
+      "artistVariants": [
+        "The Rasmus"
+      ],
+      "titleVariants": [
+        "In the Shadows"
+      ],
+      "needsReview": false,
+      "youtubeIds": [
+        "dNoCASaQy-s"
+      ],
+      "vkIds": [
+        "-211665841_456240341"
+      ],
+      "performances": [],
+      "page": "music/in-the-shadows.html"
+    },
+    {
       "id": "song-90aebae296f85387",
       "title": "It Must Have Been Love",
       "artist": "Roxette",
